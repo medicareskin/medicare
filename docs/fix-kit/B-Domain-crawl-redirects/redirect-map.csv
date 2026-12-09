@@ -1,0 +1,9 @@
+old_url,new_url,type,status,notes
+https://medicareskin.in/,https://medicareskin.com/,301,to do,Whole domain moves; path is kept by the .in rule
+https://www.medicareskin.in/,https://medicareskin.com/,301,to do,Covered by the same rule
+http://medicareskin.in/,https://medicareskin.com/,301,to do,Covered by the same rule
+https://www.medicareskin.com/,https://medicareskin.com/,301,to do,www -> non-www (rule 1 in htaccess-for-medicareskin.com)
+http://medicareskin.com/,https://medicareskin.com/,301,to do,http -> https (rule 1)
+https://medicareskin.com/about-us/,https://medicareskin.com/dr-sujay-m/,301,to do,Old WordPress page seen in Google's index
+https://medicareskin.com/privacy-policy/,https://medicareskin.com/privacy-policy/,keep (200),to do,Same URL; replace the content with the new privacy policy
+REPLACE: every other old WordPress URL,the closest new page,301,to do,"Get the list from Search Console > Pages (Indexed) or WordPress > Pages/Posts. Map each to the closest new page; never send everything to the homepage."

@@ -159,6 +159,8 @@ export function BookingForm({ initialConcern, className = '' }: BookingFormProps
 
       setReference(json.reference || `MS-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
       setSubmitted(true);
+      // Picked up by ConversionEvents (GA4 generate_lead). No personal or health data is sent.
+      document.dispatchEvent(new CustomEvent('clinic:lead', { detail: { form: 'booking', method: 'form' } }));
     } catch (err) {
       setError(
         err instanceof Error
@@ -351,12 +353,12 @@ Concerns: ${selectedConcerns.join(', ')}`;
               placeholder="Your full name"
               style={{
                 width: '100%',
-                height: '46px',
+                height: '48px',
                 padding: '10px 16px',
                 background: '#FFFFFF',
                 border: '1px solid #D8CCC5',
                 borderRadius: '8px',
-                fontSize: '0.95rem',
+                fontSize: '16px',
                 color: '#2B1B4D',
                 outline: 'none',
                 transition: 'border-color 0.2s',
@@ -386,15 +388,17 @@ Concerns: ${selectedConcerns.join(', ')}`;
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="10-digit mobile number"
-              maxLength={10}
+              inputMode="tel"
+              autoComplete="tel-national"
+              maxLength={16}
               style={{
                 width: '100%',
-                height: '46px',
+                height: '48px',
                 padding: '10px 16px',
                 background: '#FFFFFF',
                 border: '1px solid #D8CCC5',
                 borderRadius: '8px',
-                fontSize: '0.95rem',
+                fontSize: '16px',
                 color: '#2B1B4D',
                 outline: 'none',
                 transition: 'border-color 0.2s',
@@ -436,12 +440,12 @@ Concerns: ${selectedConcerns.join(', ')}`;
               onChange={(e) => setDate(e.target.value)}
               style={{
                 width: '100%',
-                height: '46px',
+                height: '48px',
                 padding: '10px 16px',
                 background: '#FFFFFF',
                 border: '1px solid #D8CCC5',
                 borderRadius: '8px',
-                fontSize: '0.95rem',
+                fontSize: '16px',
                 color: '#2B1B4D',
                 outline: 'none',
                 boxSizing: 'border-box',
@@ -469,12 +473,12 @@ Concerns: ${selectedConcerns.join(', ')}`;
               onChange={(e) => setTimeSlot(e.target.value)}
               style={{
                 width: '100%',
-                height: '46px',
+                height: '48px',
                 padding: '10px 16px',
                 background: '#FFFFFF',
                 border: '1px solid #D8CCC5',
                 borderRadius: '8px',
-                fontSize: '0.95rem',
+                fontSize: '16px',
                 color: '#2B1B4D',
                 outline: 'none',
                 boxSizing: 'border-box',

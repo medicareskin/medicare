@@ -20,7 +20,7 @@ const comparisonFaqs = [
   },
   {
     q: 'Which treatment has social downtime?',
-    a: 'HydraFacial has zero downtime—you can resume social activities immediately. Laser toning also has virtually no downtime (mild transient warmth for 30 minutes). Fractional ablative lasers, however, require 3 to 5 days of micro-crusting and barrier repair.'
+    a: 'HydraFacial usually needs little or no downtime; mild redness can last a few hours. Laser toning also has virtually no downtime (mild transient warmth for 30 minutes). Fractional ablative lasers, however, require 3 to 5 days of micro-crusting and barrier repair.'
   }
 ];
 
@@ -117,7 +117,7 @@ export default function LaserVsHydraFacialPage() {
             <tr style={{ borderBottom: '1px solid #E5E7EB', background: '#F9FAFB' }}>
               <td style={{ padding: '12px 16px', fontWeight: 600, color: '#374151' }}>Social Downtime</td>
               <td style={{ padding: '12px 16px' }}>None for toning; 3–5 days micro-crusting for fractional</td>
-              <td style={{ padding: '12px 16px' }}>Zero downtime; immediate makeup application</td>
+              <td style={{ padding: '12px 16px' }}>Usually little or no downtime; mild redness for a few hours</td>
             </tr>
             <tr style={{ borderBottom: '1px solid #E5E7EB' }}>
               <td style={{ padding: '12px 16px', fontWeight: 600, color: '#374151' }}>Medical Supervision</td>

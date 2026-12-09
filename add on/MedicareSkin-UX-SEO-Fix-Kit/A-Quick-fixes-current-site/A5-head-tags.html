@@ -1,0 +1,68 @@
+<!-- =====================================================================
+     A5  |  Corrected <head> block for the CURRENT medicareskin.in homepage
+     ---------------------------------------------------------------------
+     Replace everything in index.html from <meta charset> down to (and
+     including) the old <script type="application/ld+json"> block with
+     the lines below. Keep the existing Google tag scripts as they are.
+
+     Before uploading:
+       1. Upload C-New-pages-and-components/img/share-1200x630.jpg to
+          /img/share-1200x630.jpg  (WhatsApp/Facebook previews need a
+          JPG/PNG at an absolute URL - today og:image is a relative
+          path to a small .webp logo, so previews break)
+       2. Export the lotus logo as favicon.ico (32px), icon.svg and
+          apple-touch-icon.png (180x180) into the web root.
+     When the site moves to medicareskin.com, change "medicareskin.in"
+     to "medicareskin.com" in the canonical and og:url/og:image lines.
+     ===================================================================== -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- 57 characters: fits in Google results, no "No 1" claim -->
+<title>Dermatologist in Yelachenahalli, Kanakapura Rd | Medicare</title>
+
+<!-- 147 characters (old one was 206 and got cut off) -->
+<meta name="description" content="Skin, hair and nail treatment by Dr. Sujay M (MBBS, DDVL), near Yelachenahalli Metro, Kanakapura Road, Bengaluru. Call or WhatsApp +91 92428 55707.">
+
+<!-- Missing today. Tells Google which address is the real one. -->
+<link rel="canonical" href="https://medicareskin.in/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1c0443">
+
+<!-- Link previews (WhatsApp, Facebook, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Medicare Skin &amp; Cosmetic Clinic">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://medicareskin.in/">
+<meta property="og:title" content="Dermatologist in Yelachenahalli, Kanakapura Road">
+<meta property="og:description" content="Dr. Sujay M (MBBS, DDVL). 2 minutes from Yelachenahalli Metro. Call or WhatsApp +91 92428 55707.">
+<meta property="og:image" content="https://medicareskin.in/img/share-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Medicare Skin &amp; Cosmetic Clinic, dermatologist in Yelachenahalli, Kanakapura Road">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Icons (today only a .webp favicon, which some browsers and iPhones ignore) -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Fonts: 3 files instead of 7. The Caveat script font is dropped (it is only
+     used for "Clearer Skin, Healthier Hair" and "Healthy Skin, Confident You",
+     both replaced in A1). Browsers map weight 500 to 400 and 700 to 800 -
+     check the headings once, and add a weight back only if something looks off.
+     Self-hosting is faster still: see C-New-pages-and-components/fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;display=swap">
+
+<!-- DELETE the old <meta http-equiv="Content-Security-Policy" ...> tag.
+     It allows 'unsafe-inline', 'unsafe-eval' and every https: source, so it
+     protects nothing and only adds bytes. Security headers belong in
+     .htaccess (B-Domain-crawl-redirects/htaccess-for-medicareskin.com.txt). -->
+
+<!-- Structured data: paste the whole content of A6-schema-for-current-site.json here -->
+<script type="application/ld+json">
+  PASTE A6-schema-for-current-site.json HERE
+</script>

@@ -347,7 +347,7 @@ export const treatments: Treatment[] = [
       'Post-treatment soothing gel and sunscreen application',
     ],
     benefits: [
-      'Long-term hair reduction of 70% to 90% over a complete course',
+      'Long-term hair reduction over a course of usually 6 to 8 sessions',
       'Elimination of painful ingrown hairs and razor bumps',
       'Smoother skin texture over successive sessions',
     ],
@@ -499,12 +499,12 @@ export const treatments: Treatment[] = [
     process: [
       'Skin suitability and barrier check',
       'Vortex cleansing and gentle lactic/glycolic acid exfoliation',
-      'Painless vacuum extraction of blackheads and sebum',
+      'Vacuum extraction of blackheads and sebum',
       'Infusion of hyaluronic acid, antioxidants, and protective peptides',
     ],
     benefits: [
       'Noticeable instant radiance and refined skin texture',
-      'Painless blackhead and pore clearing',
+      'Gentle blackhead and pore clearing',
       'Zero required downtime—resume normal activities immediately',
     ],
     risks: [

@@ -21,7 +21,7 @@ export function Footer() {
             />
           </Link>
           <p className="footer-lead-text">
-            Medicare Skin &amp; Cosmetic Clinic is South Bangalore&apos;s premier dermatology and cosmetic aesthetic center. Guided by <strong>Dr. Sujay M (MBBS, DDVL)</strong> with over 18+ years of clinical excellence.
+            Dermatology clinic in Yelachenahalli, Kanakapura Road, run by <strong>Dr. Sujay M (MBBS, DDVL)</strong>, in practice since 2005.
           </p>
           <div className="footer-gold-badges-list">
             <div className="footer-gold-badge-item">
@@ -29,7 +29,7 @@ export function Footer() {
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="9 12 11 14 15 10" />
               </svg>
-              <span>US-FDA Cleared Laser Systems</span>
+              <span>KMC Reg. No. 63284</span>
             </div>
             <div className="footer-gold-badge-item">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D49A3D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

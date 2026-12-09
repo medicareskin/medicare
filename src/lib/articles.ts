@@ -138,7 +138,7 @@ export const articles: Article[] = [
     keyTakeaways: [
       'In melanin-rich skin, competitive epidermal absorption requires longer pulse durations and active sapphire contact cooling to prevent burns.',
       'Diode (808nm) and long-pulsed Nd:YAG (1064nm) wavelengths bypass epidermal melanin safely to reach the deep hair bulb and bulge stem cells.',
-      'A series of 6 to 8 sessions spaced according to the anagen growth cycle achieves 70% to 90% permanent follicle reduction.'
+      'A series of 6 to 8 sessions spaced according to the anagen growth cycle gives long-term hair reduction, not permanent removal.'
     ],
     sections: [
       {
@@ -181,8 +181,8 @@ export const articles: Article[] = [
     imageAlt: 'Medical-Grade HydraFacial Fluidic Infusion versus Salon Steaming',
     keyTakeaways: [
       'Salon facials rely on aggressive manual extractions and hot steam that frequently cause broken capillaries, micro-tears, and bacterial spread.',
-      'HydraFacial uses closed-loop vortex suction with salicylic and glycolic solutions to dissolve sebum and unclog pores painlessly.',
-      'Simultaneous infusion of hyaluronic acid, antioxidants, and peptides delivers immediate dermal plumping with zero downtime.'
+      'HydraFacial uses closed-loop vortex suction with salicylic and glycolic solutions to dissolve sebum and unclog pores.',
+      'Simultaneous infusion of hyaluronic acid, antioxidants, and peptides gives short-term hydration, usually with little or no downtime.'
     ],
     sections: [
       {
@@ -406,7 +406,7 @@ export const articles: Article[] = [
           'At the four-week mark, aggressive procedures are discontinued to eliminate any risk of unexpected purpura or prolonged erythema. Gentle low-fluence Q-switched laser toning sessions shatter superficial melanin to brighten the complexion, while mild lactic or arginine peels smooth skin texture and improve makeup glide.'
       },
       {
-        title: 'The Final 7 Days: Pure Hydration with Zero Downtime',
+        title: 'The Final 7 Days: Hydration with Little Downtime',
         body:
           'During the final week before Sangeet or Muhurtham ceremonies, skin safety is paramount. Do not introduce new serums, retinoids, or harsh scrubs. A medical-grade HydraFacial performed 4 to 5 days before functions gently unclogs pores and infuses plumping hyaluronic acid, ensuring bridal makeup adheres seamlessly without flaking.'
       }
@@ -489,7 +489,7 @@ export const articles: Article[] = [
     keyTakeaways: [
       'Acne scar revision costs in Bengaluru typically range from ₹2,500 to ₹12,000 per session depending on scar grading and procedural modalities chosen.',
       'Standalone ablative laser treatments often fail for rolling scars because laser cannot sever deep subcutaneous fibrous bands.',
-      'Blunt cannula subcision combined with fractional MNRF delivers 60% to 80% scar elevation with zero downtime or pigment rebound on Indian skin.',
+      'Blunt cannula subcision combined with fractional MNRF can improve the depth of rolling scars over several sessions; mild redness and swelling for a few days is common.',
       'Transparent clinical packages customized to scar morphology prevent wasted expenditure on ineffective salon facials.'
     ],
     sections: [
@@ -525,7 +525,7 @@ export const articles: Article[] = [
       },
       {
         question: 'How many sessions are typically needed to see permanent improvement?',
-        answer: 'Most patients achieve 60% to 80% permanent structural improvement within 3 to 5 sessions spaced 4 to 6 weeks apart.'
+        answer: 'Most people need 3 to 6 sessions spaced 4 to 6 weeks apart. Improvement varies from person to person and cannot be guaranteed.'
       }
     ]
   },
@@ -695,7 +695,7 @@ export const articles: Article[] = [
     keyTakeaways: [
       'True glass skin is the optical reflection of a compact, well-hydrated stratum corneum, not heavy cosmetics or bleaching.',
       'Dermatologists recommend multi-molecular hyaluronic acid layered on damp skin and locked in with lipid-rich ceramides.',
-      'Medical HydraFacial vortex suction purifies congested pores and infuses antioxidant peptides with zero downtime.'
+      'Medical HydraFacial vortex suction purifies congested pores and infuses antioxidant peptides, usually with little or no downtime.'
     ],
     sections: [
       {

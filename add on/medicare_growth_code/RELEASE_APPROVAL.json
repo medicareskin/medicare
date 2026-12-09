@@ -1,0 +1,48 @@
+{
+  "release": "1.3-final-approved",
+  "domain": "https://www.medicareskin.com",
+  "confirmationRecordedOn": "2026-12-08",
+  "clinicalReview": {
+    "status": "approved_as_reported_by_user",
+    "reviewer": "Dr. Sujay M",
+    "actualPageReviewDates": {
+      "/treatments/skin/acne-scar-treatment": "2026-12-08",
+      "/treatments/laser/laser-hair-reduction": "2026-12-08",
+      "/treatments/aesthetics/chemical-peels": "2026-12-08",
+      "/treatments/aesthetics/microneedling": "2026-12-08",
+      "/treatments/hair/prp-gfc-therapy": "2026-12-08"
+    },
+    "reviewTimestamp": "2026-12-08T15:55:00+05:30"
+  },
+  "stagingValidation": {
+    "status": "completed_as_reported_by_user",
+    "independentStagingEvidence": "Not supplied to assistant"
+  },
+  "finalDeploymentApproval": {
+    "status": "approved_as_reported_by_user",
+    "scope": "Included reference pages and code integration on existing website; no paid tracking authorized."
+  },
+  "approvedRoutes": [
+    "/",
+    "/book-appointment",
+    "/doctors/dr-sujay-m",
+    "/editorial-policy",
+    "/locations/yelachenahalli",
+    "/treatments",
+    "/treatments/aesthetic-dermatology",
+    "/treatments/aesthetics/chemical-peels",
+    "/treatments/aesthetics/microneedling",
+    "/treatments/clinical-dermatology",
+    "/treatments/cosmetic-procedures",
+    "/treatments/hair",
+    "/treatments/hair/prp-gfc-therapy",
+    "/treatments/laser/laser-hair-reduction",
+    "/treatments/skin/acne-scar-treatment"
+  ],
+  "remainingConfiguration": "Verify sourced registration, address and email against clinic records; user supplied map and WhatsApp links. Coordinates, exact Place ID, hours and image assets remain unverified. Preserve live booking/privacy integrations. Standalone production requires clinic configuration confirmation.",
+  "liveDeploymentPerformed": false,
+  "contactLinksSuppliedByUser": {
+    "googleMaps": "https://maps.app.goo.gl/TTGt4iiiH5ijTBiE7?g_st=ac",
+    "whatsapp": "https://wa.me/919242855707"
+  }
+}

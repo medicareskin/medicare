@@ -3,6 +3,7 @@ import {site,indexingEnabled} from '@/lib/site';
 import {Header} from '@/components/Header';
 import {Footer,MobileActions} from '@/components/Footer';
 import {FloatingWidgets} from '@/components/FloatingWidgets';
+import {ConversionEvents} from '@/components/ConversionEvents';
 import './globals.css';
 export const metadata:Metadata={
   metadataBase:new URL(site.url),
@@ -21,5 +22,5 @@ export const metadata:Metadata={
   openGraph:{siteName:site.name,locale:'en_IN',type:'website'},
   robots:{index:indexingEnabled(),follow:indexingEnabled()}
 };
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-IN"><body><a className="skip" href="#main">Skip to main content</a><Header/><main id="main">{children}</main><Footer/><MobileActions/><FloatingWidgets/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-IN"><body><a className="skip" href="#main">Skip to main content</a><Header/><main id="main">{children}</main><Footer/><MobileActions/><FloatingWidgets/><ConversionEvents/></body></html>}
 

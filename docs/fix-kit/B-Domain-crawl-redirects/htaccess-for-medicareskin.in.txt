@@ -1,0 +1,27 @@
+# =====================================================================
+#  .htaccess for medicareskin.in  -> moves everything to medicareskin.com
+#  Rename to  .htaccess  and put it in the web root of medicareskin.in
+#
+#  DO THESE FIRST (or you will lose leads):
+#   1. The new design is live on https://medicareskin.com
+#   2. The booking form on .com posts to a handler on .com
+#      (a 301 turns a form POST into a GET and the lead is lost)
+#   3. Google Ads final URLs are changed from medicareskin.in to
+#      medicareskin.com (ads pointing at a redirect can be disapproved)
+#   4. GA4 / Google Ads tags are on the .com pages
+#  Then upload this file, and in Google Search Console use
+#  Settings > Change of address  (from medicareskin.in to medicareskin.com).
+#  Keep the .in domain registered for at least 1-2 years so links keep working.
+# =====================================================================
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Every URL, with or without www, http or https, goes to the SAME PATH on .com
+RewriteCond %{HTTP_HOST} ^(www\.)?medicareskin\.in$ [NC]
+RewriteRule ^(.*)$ https://medicareskin.com/$1 [L,R=301,NE]
+</IfModule>
+
+# Note: "#sections" (e.g. medicareskin.in/#faq) are never sent to the
+# server, so they arrive on the .com homepage; keep the same id="faq",
+# id="reviews" etc. on the new homepage and the browser will jump there.

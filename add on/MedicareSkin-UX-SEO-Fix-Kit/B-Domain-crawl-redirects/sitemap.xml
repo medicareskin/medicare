@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml for https://medicareskin.com  (template)
+  - List ONLY pages that are live and return 200. Remove a line until its page exists.
+  - Update <lastmod> when a page's content really changes (YYYY-MM-DD).
+  - If the site is built with WordPress + Rank Math/Yoast, let the plugin generate this
+    instead and delete this file.
+  - After uploading: Google Search Console > Sitemaps > add "sitemap.xml".
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://medicareskin.com/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/dr-sujay-m/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/contact/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/fees/</loc><lastmod>2026-12-15</lastmod></url>
+
+  <url><loc>https://medicareskin.com/skin-allergy-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/pigmentation-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/acne-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/acne-scar-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/hair-fall-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/laser-hair-reduction/</loc><lastmod>2026-12-15</lastmod></url>
+
+  <url><loc>https://medicareskin.com/fungal-infection-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/dandruff-scalp-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/wart-skin-tag-mole-removal/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/vitiligo-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/eczema-treatment/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/chemical-peels/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/skin-tightening-hifu-rf/</loc><lastmod>2026-12-15</lastmod></url>
+
+  <url><loc>https://medicareskin.com/privacy-policy/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/terms/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://medicareskin.com/medical-disclaimer/</loc><lastmod>2026-12-15</lastmod></url>
+</urlset>

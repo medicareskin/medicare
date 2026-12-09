@@ -89,15 +89,15 @@ export default function Home() {
             name: 'What is HydraFacial and how does it differ from a regular beauty parlour facial?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'HydraFacial is a medical device treatment combining vortex vacuum suction, gentle chemical exfoliation, painless extraction, and concentrated antioxidant-peptide infusion. Unlike salon facials that involve manual steaming and physical pinching that can cause micro-tears or broken capillaries, HydraFacial uses calibrated fluidics to purify pores and restore dewy hydration with minimal social downtime.'
+              text: 'HydraFacial is a medical device treatment combining vortex vacuum suction, gentle chemical exfoliation, extraction, and concentrated antioxidant-peptide infusion. Unlike salon facials that involve manual steaming and physical pinching that can cause micro-tears or broken capillaries, HydraFacial uses calibrated fluidics to purify pores and restore dewy hydration with minimal social downtime.'
             }
           },
           {
             '@type': 'Question',
-            name: 'Is Laser Hair Reduction permanent and safe for Indian skin tones?',
+            name: 'Is laser hair reduction permanent, and does it suit Indian skin tones?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Laser hair reduction achieves significant long-term reduction (typically 70% to 90% over a recommended series of 6 to 8 sessions). Our clinic utilizes US-FDA cleared Diode Laser technology operating at 808nm with integrated sapphire contact cooling, specifically calibrated to protect Indian skin phototypes (Fitzpatrick III to V) while targeting melanin in actively growing follicles.'
+              text: 'Laser hair reduction gives long-term reduction, not permanent removal. Most people need 6 to 8 sessions, and settings are adjusted for your skin type. Mild redness for a few hours is common; Dr. Sujay explains the risks for your skin before you decide.'
             }
           },
           {
@@ -113,7 +113,7 @@ export default function Home() {
             name: 'How does Growth Factor Therapy (GFT) treat severe hair fall?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'GFT concentrates natural autologous growth factors from your own blood plasma and micro-infuses them into dormant hair follicles, halting shedding and triggering thick hair shaft regrowth within 3 to 4 clinical sessions.'
+              text: 'Growth factor therapy uses growth factors concentrated from your own blood and can help some types of hair thinning. Dr. Sujay first finds the cause of hair fall (with blood tests if needed) and tells you whether it suits you. Results, if any, take months.'
             }
           },
           {
@@ -121,7 +121,7 @@ export default function Home() {
             name: 'Do I need a prior appointment before visiting Medicare Skin Clinic?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'While walk-ins are accommodated based on doctor availability, prior booking via our website or WhatsApp (+91 92428 55707) is strongly recommended to eliminate waiting times and guarantee your dedicated consultation slot with Dr. Sujay M.'
+              text: 'While walk-ins are accommodated based on doctor availability, prior booking via our website or WhatsApp (+91 92428 55707) is recommended to reduce waiting time and reserve a consultation slot with Dr. Sujay M.'
             }
           }
         ]
@@ -139,7 +139,7 @@ export default function Home() {
       {/* 1st Section: Specialised Dermatology Protocols & Checkups Hero Slide */}
       <HeroFeatureSlides asHero={true} />
 
-      {/* 2nd Section: India's Premier Skin & Cosmetic Clinic Banner */}
+      {/* 2nd Section: Clinic introduction (H1) */}
       <PremierHeroBanner isH1={true} />
 
       {/* 3rd Section: Meet Your Dermatologist Dr. Sujay M */}
@@ -151,10 +151,10 @@ export default function Home() {
       <section className="homepage-booking-section" id="book-consultation">
         <div className="container">
           <div className="section-head center">
-            <span className="eyebrow-pill">INSTANT CONSULTATION</span>
-            <h2 className="section-title">Doctor Assessment in 60 Secs</h2>
+            <span className="eyebrow-pill">REQUEST AN APPOINTMENT</span>
+            <h2 className="section-title">Request an appointment</h2>
             <p className="hero-lede center-block">
-              Doctor-led medical and aesthetic dermatology by Dr. Sujay M (MBBS, DDVL) with 18+ years of clinical mastery. Personalized, US FDA-approved solutions for acne scars, laser hair removal, hair restoration &amp; anti-aging at Kanakapura Road, Bangalore.
+              Send your details and we call you back to confirm a time. Every consultation is with Dr. Sujay M (MBBS, DDVL), near Yelachenahalli Metro, Kanakapura Road.
             </p>
           </div>
 
@@ -163,8 +163,8 @@ export default function Home() {
             <div className="booking-trust-pillar">
               <span className="pillar-badge-icon" aria-hidden="true">🛡️</span>
               <div>
-                <strong>US FDA Approved</strong>
-                <span>Gold-standard laser technologies</span>
+                <strong>KMC Reg. No. 63284</strong>
+                <span>Karnataka Medical Council</span>
               </div>
             </div>
             <div className="booking-trust-pillar">
@@ -184,8 +184,8 @@ export default function Home() {
             <div className="booking-trust-pillar">
               <span className="pillar-badge-icon" aria-hidden="true">⚡</span>
               <div>
-                <strong>Minimal Downtime</strong>
-                <span>Painless, walk-in procedures</span>
+                <strong>Risks explained first</strong>
+                <span>Downtime and fees told before any procedure</span>
               </div>
             </div>
           </div>

@@ -1,0 +1,250 @@
+/* =====================================================================
+   medicareskin.in  |  QUICK-FIX PATCH (CSS)                Kit file A3
+   ---------------------------------------------------------------------
+   HOW TO USE
+   1. Upload this file as  /assets/css/patch.css
+   2. In index.html <head>, add it AFTER the main stylesheet:
+        <link rel="stylesheet" href="/assets/css/styles.css?v=18">
+        <link rel="stylesheet" href="/assets/css/patch.css?v=1">   <-- new
+   3. Hard-refresh on a phone and check the items below.
+
+   Every selector below exists in the live build (checked 9 Dec 2026).
+   When you fix an item properly in the HTML (file A1), delete its block.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1) FORMS - 16px text stops iPhones zooming in when a field is tapped.
+      48px tall fields are easy to hit with a thumb.
+      (Measured: 13.4px / 38px in the hero form, 14.4px in the modal.)
+   --------------------------------------------------------------------- */
+.fauna-triage-input,
+#heroTriageForm select,
+#modalAppointmentForm input:not([type="hidden"]):not([name="b_website"]),
+#modalAppointmentForm select {
+  font-size: 16px !important;
+  min-height: 48px !important;
+}
+
+/* Time drop-down: the text ran under the chevron ("10:00 AM - 11:0v") */
+#modalTime,
+.fauna-appointment-modal__select {
+  padding-right: 44px !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Placeholder text is the only visible label today, so it must be readable */
+.fauna-triage-input::placeholder,
+#modalAppointmentForm input::placeholder {
+  color: #5d6678;
+  opacity: 1;
+}
+
+/* Helpers used by patch.js (A4) */
+.mq-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+.mq-error {
+  color: #b42318;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 6px 0 0;
+}
+#heroTriageForm [aria-invalid="true"],
+#modalAppointmentForm [aria-invalid="true"] {
+  border-color: #b42318 !important;
+  box-shadow: inset 0 0 0 1px #b42318 !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   2) ONE PERSISTENT BOOKING ACTION, NOT THREE
+      Phones showed: header "Book" + round calendar button + bottom bar.
+      The round button sat on top of paragraph text. The bottom bar
+      (mobile) and the header button (desktop) are enough.
+   --------------------------------------------------------------------- */
+.fauna-floating-whatsapp,
+.medicare-floating-wa {
+  display: none !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   3) TAP TARGETS - at least 48 x 48 px
+      (Measured: WhatsApp icon on each treatment card 18 x 32 px,
+       menu button 35 x 38 px.)
+   --------------------------------------------------------------------- */
+.fauna-navbar__toggle,
+#mobileDrawerClose,
+.medicare-service-card__btn-wa {
+  min-width: 48px !important;
+  min-height: 48px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.medicare-service-card__btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+.medicare-tab-btn,
+.medicare-arrow-btn {
+  min-height: 44px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4) SMALL TEXT - nothing below 13px (some labels were 9.6-11.5px)
+   --------------------------------------------------------------------- */
+.fauna-brand__tagline,
+.fauna-hero-v2__badge-text,
+.fauna-hero-v2__stat-label,
+.fauna-triage-card__subtitle,
+.fauna-triage-label,
+.fauna-triage-timing-badge,
+.fauna-triage-subtext,
+.medicare-service-card__badge {
+  font-size: 13px !important;
+  letter-spacing: 0.01em !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   5) COLOUR CONTRAST (WCAG AA needs 4.5:1 for normal text)
+   --------------------------------------------------------------------- */
+/* (The "Doctor Assessment in 60 Secs" subtitle sits on the dark card
+    header, so its light grey is fine - leave it.) */
+.fauna-timings-card__status-badge--open {      /* was 3.58:1  -> 7.3:1  */
+  color: #065f46 !important;
+}
+#skin-treatments .fauna-hero-v2__badge-text {  /* was 1.12:1 (invisible) -> 11:1 */
+  color: #5b1a4f !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   6) HERO PHOTO - the "Trusted Clinic" pill covered the doctor's
+      name plate on phones. Remove it (also see A1: use a clean photo).
+   --------------------------------------------------------------------- */
+.fauna-hero-v2__mobile-card-trusted {
+  display: none !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   7) STATS - 2 x 2 on phones instead of 3 + 1 orphan card
+      (A1 replaces the stats themselves with factual items.)
+   --------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .fauna-hero-v2__stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   8) TREATMENTS ON PHONES - a scannable list instead of a one-card
+      carousel (10 of 11 treatments were hidden off-screen).
+      The filter tabs keep working: main.js still sets display:none
+      on cards that don't match, and we never override display here.
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  #treatmentsSliderViewport {
+    overflow: visible !important;
+  }
+  #treatmentsSliderTrack {
+    transform: none !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  #treatmentsSliderTrack > .medicare-service-card-item,
+  #treatmentsSliderTrack > .medicare-service-card {
+    flex: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex-direction: row !important;
+    align-items: flex-start;
+  }
+  #treatmentsSliderTrack .medicare-service-card__thumb {
+    flex: 0 0 72px !important;
+    width: 72px !important;
+    height: 72px !important;
+    margin: 16px 0 0 16px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  #treatmentsSliderTrack .medicare-service-card__thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+  #treatmentsSliderTrack .medicare-service-card__body {
+    flex: 1 1 auto !important;
+    min-width: 0;
+    padding: 14px 16px 16px !important;
+  }
+  #treatmentsSliderTrack .medicare-service-card__badge,
+  #treatmentsSliderTrack .medicare-service-card__features {
+    display: none !important;
+  }
+  #treatmentsSliderTrack .medicare-service-card__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #treatmentsSliderTrack .medicare-service-card__footer {
+    gap: 8px !important;
+  }
+  #treatmentsSliderTrack .medicare-service-card__btn {
+    white-space: nowrap;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  #treatmentsSliderTrack .medicare-service-card__btn i {
+    display: none !important;   /* the arrow icon made "Book Treatment" wrap */
+  }
+  .medicare-arrow-btn,
+  .fauna-services-nav__dots,
+  #treatmentsDots {
+    display: none !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   9) VISIBLE KEYBOARD FOCUS - two-tone ring works on light and dark
+   --------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #7a1a61 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #ffffff !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   10) RESPECT "REDUCE MOTION" (phone accessibility setting)
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

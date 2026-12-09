@@ -13,29 +13,29 @@ export function PremierHeroBanner({ isH1 = false }: PremierHeroBannerProps) {
         {/* Top Badges Row */}
         <div className="premier-hero-badge-row">
           <span className="premier-eyebrow-pill">
-            BANGALORE&apos;S #1 SKIN &amp; HAIR CLINIC • 18+ YRS EXP
+            DERMATOLOGY CLINIC • IN PRACTICE SINCE 2005
           </span>
           <span className="premier-response-pill">
-            ⚡ Average response: Under 5 mins during clinic hours
+            We reply on WhatsApp during clinic hours
           </span>
         </div>
 
         {/* Headline & Subtitle */}
         {isH1 ? (
           <h1 className="premier-hero-title">
-            India&apos;s Premier Skin &amp; Cosmetic Clinic
-            <span className="premier-hero-subtitle">Clearer Skin, Healthier Hair</span>
+            Dermatologist in Yelachenahalli, Kanakapura Road
+            <span className="premier-hero-subtitle">Skin, hair and nail care by Dr. Sujay M</span>
           </h1>
         ) : (
           <h2 className="premier-hero-title">
-            India&apos;s Premier Skin &amp; Cosmetic Clinic
-            <span className="premier-hero-subtitle">Clearer Skin, Healthier Hair</span>
+            Dermatologist in Yelachenahalli, Kanakapura Road
+            <span className="premier-hero-subtitle">Skin, hair and nail care by Dr. Sujay M</span>
           </h2>
         )}
 
         {/* Descriptive Lede */}
         <p className="premier-hero-desc">
-          Doctor-led medical and aesthetic dermatology by <strong>Dr. Sujay M (MBBS, DDVL)</strong> with <strong>18+ years of clinical mastery</strong>. Personalized, US FDA-approved solutions for acne scars, laser hair removal, hair restoration &amp; anti-aging at Kanakapura Road, Bangalore.
+          Skin, hair and nail care by <strong>Dr. Sujay M (MBBS, DDVL)</strong>, practising since 2005. Two minutes&apos; walk from Yelachenahalli Metro, Kanakapura Road, Bengaluru.
         </p>
 
         {/* Quick Nav Anchors */}
@@ -50,30 +50,30 @@ export function PremierHeroBanner({ isH1 = false }: PremierHeroBannerProps) {
             <span>Meet Dr. Sujay M</span>
           </a>
           <a href="#reviews" className="hero-nav-chip">
-            <span>Patient Reviews</span>
+            <span>Google Reviews</span>
           </a>
           <Link href="/book-appointment/" className="hero-nav-chip accent-chip">
             <span>Book Consultation →</span>
           </Link>
         </div>
 
-        {/* 4 Trust Metrics Grid */}
+        {/* 4 factual items (NMC guidelines, 6 Oct 2026: no patient counts, success rates or ratings) */}
         <div className="premier-metrics-grid">
           <div className="premier-metric-card">
-            <strong className="metric-number">18+ Yrs</strong>
-            <span className="metric-label">Clinical Mastery</span>
+            <strong className="metric-number">Since 2005</strong>
+            <span className="metric-label">In clinical practice</span>
           </div>
           <div className="premier-metric-card">
-            <strong className="metric-number">15,000+</strong>
-            <span className="metric-label">Happy Patients</span>
+            <strong className="metric-number">MBBS, DDVL</strong>
+            <span className="metric-label">Bangalore Medical College</span>
           </div>
           <div className="premier-metric-card">
-            <strong className="metric-number">99%</strong>
-            <span className="metric-label">Success Rate</span>
+            <strong className="metric-number">KMC 63284</strong>
+            <span className="metric-label">Medical registration</span>
           </div>
           <div className="premier-metric-card">
-            <strong className="metric-number">4.9 ★</strong>
-            <span className="metric-label">Google Rating</span>
+            <strong className="metric-number">2 min</strong>
+            <span className="metric-label">From Yelachenahalli Metro</span>
           </div>
         </div>
       </div>

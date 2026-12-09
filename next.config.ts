@@ -1,5 +1,25 @@
 import type { NextConfig } from 'next';
 
+
+// Fix Kit (9 Dec 2026) page-plan URLs -> existing canonical routes, so links written
+// from the kit's page plan (Google Business Profile, Ads, directories) never 404.
+const FIX_KIT_REDIRECTS: [string, string][] = [
+  ['/dr-sujay-m', '/doctors/dr-sujay-m/'],
+  ['/fees', '/treatment-cost-guide/'],
+  ['/skin-allergy-treatment', '/treatments/medical-dermatology/skin-allergies/'],
+  ['/pigmentation-treatment', '/treatments/skin/pigmentation-treatment/'],
+  ['/acne-treatment', '/treatments/skin/acne-treatment/'],
+  ['/acne-scar-treatment', '/treatments/skin/acne-scar-treatment/'],
+  ['/hair-fall-treatment', '/treatments/hair/hair-loss-treatment/'],
+  ['/laser-hair-reduction', '/treatments/laser/laser-hair-reduction/'],
+  ['/fungal-infection-treatment', '/treatments/medical-dermatology/fungal-infections/'],
+  ['/dandruff-scalp-treatment', '/treatments/hair/dandruff-scalp/'],
+  ['/wart-skin-tag-mole-removal', '/treatments/medical-dermatology/mole-evaluation/'],
+  ['/vitiligo-treatment', '/treatments/medical-dermatology/vitiligo/'],
+  ['/eczema-treatment', '/treatments/medical-dermatology/eczema/'],
+  ['/chemical-peels', '/treatments/skin/chemical-peels/'],
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
@@ -8,6 +28,7 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: [
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'DENY' },
@@ -18,6 +39,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...FIX_KIT_REDIRECTS.flatMap(([from, to]) => [
+        { source: from, destination: to, permanent: true },
+        { source: `${from}/`, destination: to, permanent: true },
+      ]),
       // Legacy .com & .in URL migrations to official canonical paths (P0-04)
       {
         source: '/q-switched-laser-melasma-pigmentation-bangalore',

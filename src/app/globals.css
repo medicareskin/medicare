@@ -9180,3 +9180,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     transition: none;
   }
 }
+
+/* Patient reviews: link to Google instead of on-site testimonials (Fix Kit P0-03 / P0-07) */
+.google-reviews-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #7a1a61;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.google-reviews-link:hover,
+.google-reviews-link:focus-visible { color: #22123a; }

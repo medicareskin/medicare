@@ -116,7 +116,7 @@ export function DoctorConsultingCard({
                     </svg>
                   </div>
                   <div>
-                    <strong>15,000+ Treated:</strong> Successful Clinical Cases Evaluated
+                    <strong>KMC Reg. No. 63284:</strong> Karnataka Medical Council
                   </div>
                 </li>
 
@@ -127,7 +127,7 @@ export function DoctorConsultingCard({
                     </svg>
                   </div>
                   <div>
-                    <strong>4.9 ★ Rating:</strong> 500+ Verified Patient Reviews on Google
+                    <strong>Every consultation:</strong> With Dr. Sujay M personally
                   </div>
                 </li>
 

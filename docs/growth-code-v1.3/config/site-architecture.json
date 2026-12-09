@@ -1,0 +1,341 @@
+{
+  "canonicalOrigin": "https://www.medicareskin.com",
+  "urlPolicy": "Preserve existing verified live routes and canonical format; planned URLs are proposals, not claims that pages exist. Only generate or link approved routes.",
+  "localPolicy": "One real clinic; use a single location hub with verified travel/access facts. No near-duplicate neighborhood pages or invented branches.",
+  "internalLinking": {
+    "hub": "Link to each approved child; no orphan pages.",
+    "spoke": "Link to its approved parent, doctor, appointment and two relevant approved sibling pages where available.",
+    "local": "Link to actual clinic and relevant treatment hubs.",
+    "language": "Only add reciprocal en-IN and kn-IN hreflang when equivalent reviewed translations exist.",
+    "anchor": "Descriptive natural text; no repetitive keyword stuffing."
+  },
+  "routes": [
+    {
+      "slug": "/",
+      "h1": "Dermatologist in South Bengaluru",
+      "pillar": "Local",
+      "keywords": [
+        "best dermatologist in Bangalore",
+        "best skin clinic in Bangalore",
+        "dermatologist near me",
+        "skin specialist near me",
+        "dermatologist in South Bangalore"
+      ],
+      "parent": "/treatments",
+      "status": "reference"
+    },
+    {
+      "slug": "/locations/yelachenahalli",
+      "h1": "Dermatologist near Yelachenahalli Metro Station",
+      "pillar": "Local",
+      "keywords": [
+        "dermatologist in Yelachenahalli",
+        "skin clinic Kanakapura Road",
+        "dermatologist near Yelachenahalli Metro Station",
+        "dermatologist in JP Nagar",
+        "dermatologist in Jayanagar"
+      ],
+      "parent": "/",
+      "status": "reference"
+    },
+    {
+      "slug": "/doctors/dr-sujay-m",
+      "h1": "Dr. Sujay M – Dermatologist & Cosmetologist",
+      "pillar": "Doctor",
+      "keywords": [],
+      "parent": "/",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments",
+      "h1": "Skin, Hair and Dermatology Treatments",
+      "pillar": "Hub",
+      "keywords": [],
+      "parent": "/",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/clinical-dermatology",
+      "h1": "Clinical Dermatology in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [],
+      "parent": "/treatments",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/aesthetic-dermatology",
+      "h1": "Aesthetic Dermatology in Bengaluru",
+      "pillar": "Aesthetic Dermatology",
+      "keywords": [],
+      "parent": "/treatments",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/cosmetic-procedures",
+      "h1": "Cosmetic Procedures in Bengaluru",
+      "pillar": "Cosmetic Procedures",
+      "keywords": [],
+      "parent": "/treatments",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/hair",
+      "h1": "Hair and Scalp Care in Bengaluru",
+      "pillar": "Hair",
+      "keywords": [],
+      "parent": "/treatments",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/skin/acne-scar-treatment",
+      "h1": "Acne Scar Revision in Bengaluru",
+      "pillar": "Cosmetic Procedures",
+      "keywords": [
+        "acne scar treatment Bangalore",
+        "MNRF treatment Bangalore",
+        "laser skin treatment Bangalore"
+      ],
+      "parent": "/treatments/cosmetic-procedures",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/laser/laser-hair-reduction",
+      "h1": "Laser Hair Reduction in Bengaluru",
+      "pillar": "Aesthetic Dermatology",
+      "keywords": [
+        "laser hair reduction Bangalore",
+        "laser hair removal Bangalore"
+      ],
+      "parent": "/treatments/aesthetic-dermatology",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/aesthetics/chemical-peels",
+      "h1": "Medical Chemical Peels in Bengaluru",
+      "pillar": "Aesthetic Dermatology",
+      "keywords": [
+        "chemical peel Bangalore"
+      ],
+      "parent": "/treatments/aesthetic-dermatology",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/aesthetics/microneedling",
+      "h1": "Microneedling in Bengaluru",
+      "pillar": "Aesthetic Dermatology",
+      "keywords": [
+        "microneedling Bangalore"
+      ],
+      "parent": "/treatments/aesthetic-dermatology",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/hair/prp-gfc-therapy",
+      "h1": "PRP and GFC Hair Therapy in Bengaluru",
+      "pillar": "Hair",
+      "keywords": [
+        "PRP hair treatment Bangalore",
+        "GFC hair treatment Bangalore"
+      ],
+      "parent": "/treatments/hair",
+      "status": "reference"
+    },
+    {
+      "slug": "/treatments/skin/acne-treatment",
+      "h1": "Acne Treatment in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "acne treatment Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/skin/psoriasis-treatment",
+      "h1": "Psoriasis Treatment in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "psoriasis treatment Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/skin/eczema-treatment",
+      "h1": "Eczema Treatment in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "eczema treatment Bangalore",
+        "skin allergy specialist Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/skin/vitiligo-treatment",
+      "h1": "Vitiligo Treatment in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "vitiligo treatment Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/skin/fungal-infection-treatment",
+      "h1": "Fungal Infection Treatment in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "fungal infection treatment Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/skin/melasma-treatment",
+      "h1": "Melasma Treatment in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "melasma treatment Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/skin/pigmentation-treatment",
+      "h1": "Pigmentation Treatment in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "pigmentation treatment Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/skin/skin-biopsy",
+      "h1": "Skin Biopsy in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "skin biopsy Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/skin/rosacea-treatment",
+      "h1": "Rosacea Treatment in Bengaluru",
+      "pillar": "Clinical Dermatology",
+      "keywords": [
+        "rosacea treatment Bangalore"
+      ],
+      "parent": "/treatments/clinical-dermatology",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/hair/hair-loss-treatment",
+      "h1": "Hair Loss and Thinning Assessment in Bengaluru",
+      "pillar": "Hair",
+      "keywords": [
+        "hair fall treatment Bangalore",
+        "hair specialist Bangalore",
+        "hair thinning treatment Bangalore",
+        "alopecia dermatologist Bangalore"
+      ],
+      "parent": "/treatments/hair",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/hair/dandruff-treatment",
+      "h1": "Dandruff and Scalp Assessment in Bengaluru",
+      "pillar": "Hair",
+      "keywords": [
+        "dandruff treatment Bangalore",
+        "scalp specialist Bangalore"
+      ],
+      "parent": "/treatments/hair",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/cosmetic/mole-removal",
+      "h1": "Mole Assessment and Removal in Bengaluru",
+      "pillar": "Cosmetic Procedures",
+      "keywords": [
+        "mole removal Bangalore"
+      ],
+      "parent": "/treatments/cosmetic-procedures",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/cosmetic/vitiligo-surgery",
+      "h1": "Vitiligo Surgery in Bengaluru",
+      "pillar": "Cosmetic Procedures",
+      "keywords": [
+        "vitiligo surgery Bangalore"
+      ],
+      "parent": "/treatments/cosmetic-procedures",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/cosmetic/ear-lobe-repair",
+      "h1": "Ear Lobe Repair in Bengaluru",
+      "pillar": "Cosmetic Procedures",
+      "keywords": [
+        "ear lobe repair Bangalore"
+      ],
+      "parent": "/treatments/cosmetic-procedures",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/cosmetic/anti-wrinkle-treatment",
+      "h1": "Anti-Wrinkle Treatment in Bengaluru",
+      "pillar": "Cosmetic Procedures",
+      "keywords": [
+        "anti-wrinkle treatment Bangalore"
+      ],
+      "parent": "/treatments/cosmetic-procedures",
+      "status": "planned"
+    },
+    {
+      "slug": "/treatments/cosmetic/dermal-fillers",
+      "h1": "Dermal Fillers in Bengaluru",
+      "pillar": "Cosmetic Procedures",
+      "keywords": [
+        "dermal fillers Bangalore"
+      ],
+      "parent": "/treatments/cosmetic-procedures",
+      "status": "planned"
+    },
+    {
+      "slug": "/skin-health",
+      "h1": "Skin Health Knowledge Centre",
+      "pillar": "Education",
+      "keywords": [],
+      "parent": "/",
+      "status": "planned"
+    },
+    {
+      "slug": "/editorial-policy",
+      "h1": "Editorial and Medical Review Policy",
+      "pillar": "Trust",
+      "keywords": [],
+      "parent": "/",
+      "status": "reference"
+    },
+    {
+      "slug": "/book-appointment",
+      "h1": "Request a Dermatology Appointment",
+      "pillar": "Conversion",
+      "keywords": [],
+      "parent": "/",
+      "status": "reference"
+    },
+    {
+      "slug": "/kn",
+      "h1": "ಕನ್ನಡದಲ್ಲಿ ಚರ್ಮರೋಗ ಮಾಹಿತಿ",
+      "pillar": "Kannada",
+      "keywords": [],
+      "parent": "/",
+      "status": "planned"
+    }
+  ]
+}

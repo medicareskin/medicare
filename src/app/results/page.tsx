@@ -58,7 +58,7 @@ const CASES: ResultCase[] = [
     procedure: 'Medical HydraFacial + Gentle Laser Toning',
     image: '/slide-img/glow_transformation_clean.jpg',
     description:
-      'Pore impurities and congestion extracted painlessly via negative fluidic pressure, followed by intensive hyaluronic peptide infusion for lasting hydration.'
+      'Pore impurities and congestion extracted gently via negative fluidic pressure, followed by intensive hyaluronic peptide infusion for lasting hydration.'
   }
 ];
 
@@ -148,10 +148,10 @@ export default function ResultsPage() {
 
             <div className="doc-badge-circle-item">
               <div className="badge-ring gold">
-                <span className="badge-abbr">US-FDA</span>
-                <span className="badge-sub">Lasers</span>
+                <span className="badge-abbr">KMC</span>
+                <span className="badge-sub">63284</span>
               </div>
-              <span className="badge-title">Certified Safety</span>
+              <span className="badge-title">Medical Registration</span>
             </div>
 
             <div className="doc-badge-circle-item">
@@ -188,7 +188,7 @@ export default function ResultsPage() {
             <span className="eyebrow-pill">CLINICAL DEPARTMENTS</span>
             <h2 className="section-title">Comprehensive Skin Care Solutions</h2>
             <p className="hero-lede center-block">
-              Tailored clinical dermatology, advanced US-FDA lasers, and doctor-supervised surgical protocols designed for Indian skin phototypes.
+              Clinical dermatology, laser and procedural treatment by Dr. Sujay M, with settings adjusted for Indian skin types.
             </p>
           </div>
 
@@ -366,7 +366,7 @@ export default function ResultsPage() {
 
               <div className="doc-trust-pills-row">
                 <span className="trust-check-chip">&bull; Direct Doctor Consultation</span>
-                <span className="trust-check-chip">&bull; US-FDA Cleared Tech</span>
+                <span className="trust-check-chip">&bull; Risks Explained First</span>
                 <span className="trust-check-chip">&bull; Ethical Prescriptions</span>
               </div>
 
