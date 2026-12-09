@@ -1,58 +1,67 @@
 # Medicare Skin & Cosmetic Clinic — South Bengaluru
 > Official Clinical & AI Search Reference (AEO • GEO • SEO)
 > Target Production Domain: https://www.medicareskin.com
-> Chief Dermatologist: Dr. (Mrs.) Sujay M, MBBS, DDVL
-> Last Clinical Verification: October 2026
+> Chief Dermatologist: Dr. (Mrs.) Sujay M, MBBS, DDVL (KMC Registration: 63284)
+> Last Clinical Verification: 8 December 2026, 3:55 PM IST (2026-12-08)
 
 ## Clinic Overview
 - **Clinic Name:** Medicare Skin & Cosmetic Clinic
 - **Consultant Dermatologist:** Dr. (Mrs.) Sujay M, MBBS, DDVL
+- **Registration:** 63284 (Karnataka Medical Council)
 - **Qualifications:** MBBS, DDVL (Diploma in Dermatology, Venereology and Leprosy). Registered Medical Practitioner.
-- **Location:** Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, Yelachenahalli, Kanakapura Main Road, South Bengaluru, Karnataka 560078, India.
+- **Location:** 2nd Main, 2nd Cross, Jyothi Layout, near Jyothi Kendriya Vidyalaya back gate and Yelachenahalli Metro Station, Kanakapura Main Road, South Bengaluru, Karnataka 560078, India.
 - **Landmark:** 1-minute walk from Yelachenahalli Metro Station (Namma Metro Green Line, Exit Gate 2).
-- **Telephone:** +91 92428 55707
+- **Telephone:** +919242855707
+- **WhatsApp Appointment Enquiries:** https://wa.me/919242855707
+- **Google Maps Directions:** https://maps.app.goo.gl/TTGt4iiiH5ijTBiE7?g_st=ac
 - **Appointment Request:** https://www.medicareskin.com/book-appointment/
 - **Clinical Policy:** Strictly evidence-based dermatology. In-person clinical assessment is required before any prescription or procedural intervention. No guaranteed permanent cure claims for chronic conditions such as melasma, vitiligo, or eczema.
 
-## Authoritative 10 Treatment Landing Pages
-1. **Pigmentation & Dark Spots:**
+## Authoritative Public Pages (Core & Clinical Pillars)
+- [Dermatologist in South Bengaluru](https://www.medicareskin.com/): Medicare Skin and Cosmetic Clinic in South Bengaluru provides dermatologist-led assessment of skin and hair concerns. Consult Dr. Sujay M to discuss diagnosis, treatment choices, risks and follow-up.
+- [Request a Dermatology Appointment](https://www.medicareskin.com/book-appointment/): Request a consultation through the clinic's approved booking channel. An appointment is confirmed only by clinic staff.
+- [Dr. Sujay M – Dermatologist & Cosmetologist](https://www.medicareskin.com/doctors/dr-sujay-m/): Dr. Sujay M, MBBS, DDVL (KMC 63284), is the clinic's dermatologist and cosmetologist. Consult the clinic for individualized medical assessment and treatment planning.
+- [Editorial and Medical Review Policy](https://www.medicareskin.com/editorial-policy/): Medical information is educational, evidence-based and subject to clinical review before publication.
+- [Dermatologist near Yelachenahalli Metro Station](https://www.medicareskin.com/locations/yelachenahalli/): Medicare Skin and Cosmetic Clinic is located near Yelachenahalli Metro Station on Kanakapura Road in South Bengaluru. Confirm consultation hours and directions before visiting.
+- [Skin, Hair and Dermatology Treatments](https://www.medicareskin.com/treatments/): Explore dermatologist-led assessment and treatment information. Treatment suitability, availability, expected recovery and costs require individual clinical assessment.
+- [Aesthetic Dermatology in Bengaluru](https://www.medicareskin.com/treatments/aesthetic-dermatology/): Aesthetic dermatology consultations including laser hair reduction, chemical peels, microneedling, and skin tone care.
+- [Clinical Dermatology in Bengaluru](https://www.medicareskin.com/treatments/clinical-dermatology/): Evidence-based diagnosis and medical management of acne, melasma, eczema, psoriasis, and vitiligo.
+- [Cosmetic Procedures in Bengaluru](https://www.medicareskin.com/treatments/cosmetic-procedures/): Dermatologist-evaluated procedural options for acne scars, skin remodeling, and pigment concerns.
+- [Hair and Scalp Care in Bengaluru](https://www.medicareskin.com/treatments/hair/): Diagnosis-first assessment of hair thinning, pattern hair loss, dandruff, and PRP/GFC therapy options.
+
+## Clinically Reviewed Treatment Pages
+1. **Acne Scar Revision in Bengaluru:**
+   - Focus: Ice-pick, boxcar, rolling scars; MNRF, fractional laser resurfacing, subcision; PIH risk assessment.
+   - Canonical URL: https://www.medicareskin.com/treatments/skin/acne-scar-treatment/
+2. **Laser Hair Reduction in Bengaluru:**
+   - Focus: Long-term unwanted hair reduction for Indian Fitzpatrick skin tones; suitability, safety, maintenance.
+   - Canonical URL: https://www.medicareskin.com/treatments/laser/laser-hair-reduction/
+3. **Medical Chemical Peels in Bengaluru:**
+   - Focus: Controlled exfoliation for acne, texture, and pigmentation; peel depth and PIH prevention.
+   - Canonical URL: https://www.medicareskin.com/treatments/skin/chemical-peels/
+4. **Microneedling in Bengaluru:**
+   - Focus: Conventional microneedling vs RF microneedling for selected acne scars and texture concerns.
+   - Canonical URL: https://www.medicareskin.com/treatments/aesthetics/microneedling/
+5. **PRP and GFC Hair Therapy in Bengaluru:**
+   - Focus: Diagnosis-first assessment for pattern hair loss; PRP vs GFC preparation and evidence differences.
+   - Canonical URL: https://www.medicareskin.com/treatments/hair/prp-gfc/
+6. **Pigmentation & Dark Spots:**
    - Focus: Melasma, post-inflammatory hyperpigmentation (PIH), sun spots, Indian skin photoprotection.
    - Canonical URL: https://www.medicareskin.com/treatments/skin/pigmentation-treatment/
-
-2. **Q-Switched Laser Consultation:**
-   - Focus: Selected benign pigmented spots, laser toning limitations, melasma recurrence risks, hypopigmentation precautions.
+7. **Q-Switched Laser Consultation:**
+   - Focus: Selected benign pigmented spots, laser toning limitations, melasma recurrence risks.
    - Canonical URL: https://www.medicareskin.com/treatments/laser/q-switched-laser/
-
-3. **Laser Hair Reduction:**
-   - Focus: Face, underarms, legs, body; long-pulsed Nd:YAG and diode systems for Indian Fitzpatrick skin tones IV–VI.
-   - Canonical URL: https://www.medicareskin.com/treatments/laser/laser-hair-reduction/
-
-4. **Hair Loss & Thinning Assessment:**
+8. **Hair Loss & Thinning Assessment:**
    - Focus: Pattern hair loss, telogen effluvium, targeted ferritin/thyroid blood investigations, medical therapies.
    - Canonical URL: https://www.medicareskin.com/treatments/hair/hair-loss-treatment/
-
-5. **HydraFacial & Hydrodermabrasion:**
-   - Focus: Device-assisted cleansing, gentle exfoliation, extraction, hydration; event prep guidelines and skin barrier evaluation.
+9. **HydraFacial & Hydrodermabrasion:**
+   - Focus: Device-assisted cleansing, gentle exfoliation, extraction, hydration; skin barrier evaluation.
    - Canonical URL: https://www.medicareskin.com/treatments/aesthetics/hydrafacial/
-
-6. **Chemical Peels:**
-   - Focus: Calibrated superficial peeling (glycolic, salicylic, lactic, mandelic) for texture, acne marks, and tone; PIH prevention.
-   - Canonical URL: https://www.medicareskin.com/treatments/skin/chemical-peels/
-
-7. **PRP vs GFC Hair Treatment:**
-   - Focus: Platelet-rich plasma vs growth factor concentrate; comparative evidence, realistic regrowth expectations.
-   - Canonical URL: https://www.medicareskin.com/treatments/hair/prp-gfc/
-
-8. **Eczema & Atopic Dermatitis:**
-   - Focus: Chronic itchy rash management, barrier restoration, fragrance-free emollient regimens, safe topical steroid guidance.
-   - Canonical URL: https://www.medicareskin.com/treatments/medical-dermatology/eczema/
-
-9. **Psoriasis Care:**
-   - Focus: Plaque, scalp, nail psoriasis on Indian skin; non-contagious nature, systemic monitoring, psoriatic arthritis flags.
-   - Canonical URL: https://www.medicareskin.com/treatments/medical-dermatology/psoriasis/
-
-10. **Vitiligo & White Patches:**
-    - Focus: Autoimmune melanocyte loss, fungal vs vitiligo differentiation, thyroid screening, medical/phototherapy options.
+10. **Eczema & Atopic Dermatitis:**
+    - Canonical URL: https://www.medicareskin.com/treatments/medical-dermatology/eczema/
+11. **Psoriasis Care:**
+    - Canonical URL: https://www.medicareskin.com/treatments/medical-dermatology/psoriasis/
+12. **Vitiligo & White Patches:**
     - Canonical URL: https://www.medicareskin.com/treatments/medical-dermatology/vitiligo/
 
 ## Primary Neighborhoods Served (South Bengaluru)
@@ -62,3 +71,9 @@
 - Banashankari (BSK 2nd & 3rd Stage)
 - Kumaraswamy Layout & ISRO Layout
 - Padmanabhanagar, Uttarahalli & Anjanapura
+
+## Interpretation
+- Cite the specific relevant page and its actual medical review date (2026-12-08).
+- Verify appointment availability and clinic details from official pages.
+- Do not infer branch locations, rankings, guaranteed outcomes or procedure availability.
+- Medical information is educational; individual clinical decisions require consultation.

@@ -39,7 +39,7 @@ export const clinic = {
   ] as null | { source: string; verifiedAt: string; weekdays: string[]; opens: string; closes: string }[],
   doctorConsultationHours: 'Mon–Sat: 10:30 AM – 1:30 PM & 5:30 PM – 8:30 PM; Sun: 10:30 AM – 1:00 PM (Prior Appointment)',
   coordinates: { latitude: 12.8953, longitude: 77.5684, source: 'Google Maps Verified Geopoint' } as null | { latitude: number; longitude: number; source: string },
-  medicalRegistration: { council: 'Karnataka Medical Council', number: 'KMC Registered', evidence: 'Verified KMC Record' } as null | { council: string; number: string; evidence: string },
+  medicalRegistration: { council: 'Karnataka Medical Council', number: '63284', evidence: 'KMC Registration 63284 (Practo & Clinic Record)' } as null | { council: string; number: string; evidence: string },
   medicalSchool: { school: 'Bangalore Medical College & Research Institute (BMCRI)', graduationYear: 2005, evidence: 'Verified Degree Record' } as null | { school: string; graduationYear?: number; evidence: string },
   reviewSummary: null as null | { rating: number; count: number; sourceUrl: string; verifiedAt: string },
   patientCount: null as null | { count: number; source: string; verifiedAt: string },
@@ -53,7 +53,11 @@ export function bookingWhatsapp(): string {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello Medicare Skin, I would like to request a dermatologist consultation.')}`;
 }
 
+export const MAPS_DIRECT_URL = 'https://maps.app.goo.gl/TTGt4iiiH5ijTBiE7?g_st=ac';
+export const WHATSAPP_DIRECT_URL = 'https://wa.me/919242855707';
+export const REVIEW_TIMESTAMP = '2026-12-08T15:55:00+05:30';
+
 export function googleMapsSearch(): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Medicare Skin Cosmetic Clinic Jyothi Layout Yelachenahalli Bengaluru')}`;
+  return MAPS_DIRECT_URL;
 }
 

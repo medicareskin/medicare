@@ -209,8 +209,8 @@ export function MobileActions() {
         type="button"
         onClick={handleOpenAi}
         className="dock-tab dock-tab-ai"
-        aria-label="AI Face & Skin Assistant"
-        title="Scan your skin with AI"
+        aria-label="Medicare AI Assistant"
+        title="Medicare AI Assistant"
       >
         <div className="dock-ai-glow-btn">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -219,7 +219,7 @@ export function MobileActions() {
             <path d="M12 9v1M12 14v1M9 12h1M14 12h1" />
           </svg>
         </div>
-        <span className="dock-label ai-label">AI Skin</span>
+        <span className="dock-label ai-label">AI</span>
       </button>
 
       {/* 4. Search */}

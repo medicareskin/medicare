@@ -23,6 +23,13 @@ export type ClinicalFAQ = {
   a: string;
 };
 
+export type ClinicalComparisonRow = {
+  option: string;
+  useCase: string;
+  mechanism: string;
+  risks: string;
+};
+
 export type ClinicalArticle = {
   filename?: string;
   categorySlug: string;
@@ -39,6 +46,10 @@ export type ClinicalArticle = {
     consultationPrompt: string;
   };
   sections: ClinicalSection[];
+  comparisonTable?: {
+    caption: string;
+    rows: ClinicalComparisonRow[];
+  };
   faqs: ClinicalFAQ[];
   references: ClinicalReference[];
   internalLinks: ClinicalInternalLink[];
@@ -49,6 +60,7 @@ export type ClinicalArticle = {
     location: string;
     phone: string;
     date: string;
+    isoDate?: string;
   };
 };
 
@@ -546,7 +558,8 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
     "phone": "+91 92428 55707",
-    "date": "16 November 2026"
+    "date": "8 December 2026, 3:55 PM IST",
+    "isoDate": "2026-12-08"
   }
 },
   'hair/hair-loss-treatment': {
@@ -995,7 +1008,8 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
     "phone": "+91 92428 55707",
-    "date": "16 November 2026"
+    "date": "8 December 2026, 3:55 PM IST",
+    "isoDate": "2026-12-08"
   }
 },
   'hair/prp-gfc': {
@@ -1151,7 +1165,8 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
     "phone": "+91 92428 55707",
-    "date": "16 November 2026"
+    "date": "8 December 2026, 3:55 PM IST",
+    "isoDate": "2026-12-08"
   }
 },
   'medical-dermatology/eczema': {
@@ -1624,6 +1639,174 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     "date": "16 November 2026"
   }
 },
+  'skin/acne-scar-treatment': {
+    "categorySlug": "skin",
+    "treatmentSlug": "acne-scar-treatment",
+    "h1": "Acne Scar Revision in Bengaluru",
+    "seoTitle": "Acne Scar Treatment in Bengaluru | Medicare Skin",
+    "metaDescription": "Acne scar revision aims to improve depressed or raised scars after acne. Consult Dr. Sujay M at Medicare Skin, Yelachenahalli, Bengaluru.",
+    "primaryIntent": "acne scar treatment Bengaluru; dermatologist for acne scars South Bengaluru.",
+    "secondaryIntent": "MNRF acne scars, subcision Bengaluru, ice-pick boxcar rolling scars.",
+    "publishingStatus": "Clinically reviewed by Dr. Sujay M on 8 December 2026 at 3:55 PM IST.",
+    "quickAnswer": {
+      "question": "How are acne scars evaluated and treated?",
+      "answer": "Acne scar revision aims to improve depressed or raised scars after acne. A dermatologist assesses scar type, active acne, skin tone and healing risk before choosing treatments such as radiofrequency microneedling, fractional laser resurfacing or subcision. Improvement varies, multiple sessions may be needed, and complete scar removal cannot be promised.",
+      "consultationPrompt": "Book an acne scar consultation: Call +91 92428 55707 or request an appointment with Dr. (Mrs.) Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic."
+    },
+    "sections": [
+      {
+        "heading": "What are acne scars?",
+        "paragraphs": [
+          "Pitted scars include ice-pick, boxcar and rolling scars. Raised scars and persistent red or brown marks require a different approach. Marks without a change in skin texture are not necessarily permanent scars."
+        ]
+      },
+      {
+        "heading": "Assessment and candidacy",
+        "paragraphs": [
+          "The consultation includes acne activity, scar shape and depth, skin phototype, previous treatments, medicines, history of abnormal scarring, infections and healing concerns. Active acne or infection may need treatment first. Tell the clinician if you are pregnant, immunosuppressed or have a history of cold sores or keloids."
+        ]
+      },
+      {
+        "heading": "Risks and recovery",
+        "paragraphs": [
+          "Redness, swelling, discomfort, bruising, crusting and pigment changes can occur. Energy-based devices may cause burns, infection or scarring; RF microneedling can also cause unintended tissue injury. Risk depends on device, technique and individual factors. Follow written aftercare and seek prompt advice for severe pain, spreading redness, pus or fever."
+        ]
+      },
+      {
+        "heading": "Cost and treatment plan",
+        "paragraphs": [
+          "The clinician determines whether a procedure is suitable and discusses alternatives, estimated sessions, expected recovery and an individualized cost before consent. No fixed number of sessions or percentage of improvement applies to every patient."
+        ]
+      }
+    ],
+    "comparisonTable": {
+      "caption": "Procedural options discussed during acne scar assessment",
+      "rows": [
+        {
+          "option": "Radiofrequency microneedling (MNRF)",
+          "useCase": "Selected depressed scars and texture changes",
+          "mechanism": "Needles deliver radiofrequency energy into tissue",
+          "risks": "Redness, swelling, pigment change, burns or tissue injury"
+        },
+        {
+          "option": "Fractional CO₂ laser",
+          "useCase": "Selected atrophic scars after assessment",
+          "mechanism": "Fractional ablative resurfacing",
+          "risks": "Crusting, longer recovery, infection and pigment change"
+        },
+        {
+          "option": "Subcision",
+          "useCase": "Selected tethered rolling scars",
+          "mechanism": "Releases fibrous bands beneath scars",
+          "risks": "Bruising, bleeding, swelling, infection and nodules"
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Which treatment is best for acne scars?",
+        "a": "There is no single best procedure. Scar type, depth, skin tone and medical history determine the choice; some patients benefit from a combination."
+      },
+      {
+        "q": "Can acne scars be removed completely?",
+        "a": "Treatment may make scars less noticeable. Complete removal is not guaranteed."
+      },
+      {
+        "q": "How many sessions will I need?",
+        "a": "The number depends on the scar pattern, response, chosen procedure and safety considerations. A personalized estimate follows assessment."
+      },
+      {
+        "q": "Can Indian skin tones develop pigmentation after treatment?",
+        "a": "Yes. Post-inflammatory pigmentation is a recognized risk. The clinician selects the method and settings, and advises appropriate sun protection and aftercare."
+      },
+      {
+        "q": "Is fractional CO₂ laser available at Medicare Skin?",
+        "a": "Please confirm current equipment and procedure availability with the clinic. Discussion of a treatment option does not establish that it is offered on site."
+      }
+    ],
+    "references": [
+      { "title": "American Academy of Dermatology — acne scar treatment", "url": "https://www.aad.org/public/diseases/acne/derm-treat/scars/treatment" },
+      { "title": "DermNet — acne scarring", "url": "https://dermnetnz.org/topics/acne-scarring" },
+      { "title": "DermNet — subcision", "url": "https://dermnetnz.org/topics/subcision" }
+    ],
+    "internalLinks": [
+      { "href": "/treatments/aesthetics/microneedling/", "note": "" },
+      { "href": "/treatments/skin/chemical-peels/", "note": "" },
+      { "href": "/doctors/dr-sujay-m/", "note": "" }
+    ],
+    "medicalReviewer": {
+      "name": "Dr. (Mrs.) Sujay M",
+      "qualification": "MBBS, DDVL",
+      "clinic": "Medicare Skin & Cosmetic Clinic",
+      "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
+      "phone": "+91 92428 55707",
+      "date": "8 December 2026, 3:55 PM IST",
+      "isoDate": "2026-12-08"
+    }
+  },
+  'aesthetics/microneedling': {
+    "categorySlug": "aesthetics",
+    "treatmentSlug": "microneedling",
+    "h1": "Microneedling in Bengaluru",
+    "seoTitle": "Microneedling in Bengaluru | Medicare Skin",
+    "metaDescription": "Microneedling creates controlled micro-injuries to stimulate skin remodeling and may improve selected acne scars and texture concerns.",
+    "primaryIntent": "microneedling Bengaluru; collagen induction therapy South Bengaluru.",
+    "secondaryIntent": "microneedling vs RF microneedling, acne scar microneedling.",
+    "publishingStatus": "Clinically reviewed by Dr. Sujay M on 8 December 2026 at 3:55 PM IST.",
+    "quickAnswer": {
+      "question": "How does microneedling help skin texture and scars?",
+      "answer": "Microneedling creates controlled micro-injuries to stimulate skin remodeling and may improve selected acne scars and texture concerns. Conventional microneedling and radiofrequency microneedling are distinct techniques. A dermatologist should assess suitability, discuss alternatives and explain recovery and potential complications before treatment.",
+      "consultationPrompt": "Book a microneedling consultation: Call +91 92428 55707 or request an appointment with Dr. (Mrs.) Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic."
+    },
+    "sections": [
+      {
+        "heading": "Who may be suitable?",
+        "paragraphs": [
+          "The assessment considers scar type, acne activity, infection, medicines and tendency toward raised scars. Treatment may be deferred until active disease is controlled."
+        ]
+      },
+      {
+        "heading": "Risks",
+        "paragraphs": [
+          "Redness, irritation, infection, pigment changes and scarring may occur. RF devices also introduce heat-related injury risks. Sterile technique and clinician-directed aftercare are essential."
+        ]
+      },
+      {
+        "heading": "Planning",
+        "paragraphs": [
+          "The choice of technique and number of sessions depend on clinical findings. Confirm availability, recovery and costs with the clinic."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is RF microneedling the same as conventional microneedling?",
+        "a": "No. RF microneedling also delivers radiofrequency energy, with distinct safety and recovery considerations."
+      },
+      {
+        "q": "Can microneedling completely remove scars?",
+        "a": "No. Improvement is variable and scars may remain visible."
+      }
+    ],
+    "references": [
+      { "title": "AAD — microneedling", "url": "https://www.aad.org/public/cosmetic/scars-stretch-marks/microneedling-fade-scars" },
+      { "title": "DermNet — acne scarring", "url": "https://dermnetnz.org/topics/acne-scarring" }
+    ],
+    "internalLinks": [
+      { "href": "/treatments/skin/acne-scar-treatment/", "note": "" },
+      { "href": "/treatments/skin/chemical-peels/", "note": "" },
+      { "href": "/doctors/dr-sujay-m/", "note": "" }
+    ],
+    "medicalReviewer": {
+      "name": "Dr. (Mrs.) Sujay M",
+      "qualification": "MBBS, DDVL",
+      "clinic": "Medicare Skin & Cosmetic Clinic",
+      "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
+      "phone": "+91 92428 55707",
+      "date": "8 December 2026, 3:55 PM IST",
+      "isoDate": "2026-12-08"
+    }
+  },
 };
 
 export function getClinicalArticle(categorySlug: string, treatmentSlug: string): ClinicalArticle | undefined {

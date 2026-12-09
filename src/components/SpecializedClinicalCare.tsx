@@ -212,12 +212,6 @@ export function SpecializedClinicalCare() {
                   loading="lazy"
                   className="specialized-card-img"
                 />
-                <span
-                  className="specialized-card-badge"
-                  style={{ backgroundColor: item.badgeBg }}
-                >
-                  {item.badge}
-                </span>
               </div>
 
               {/* Card Body */}

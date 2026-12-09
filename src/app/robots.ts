@@ -1,6 +1,19 @@
 import type { MetadataRoute } from 'next';
 import { indexingEnabled, site } from '@/lib/site';
 
+const DISALLOWED_PATHS = [
+  '/admin/',
+  '/wp-admin/',
+  '/staging/',
+  '/preview/',
+  '/private/',
+  '/patient/',
+  '/patients/',
+  '/portal/',
+  '/api/',
+  '/search',
+];
+
 export default function robots(): MetadataRoute.Robots {
   if (!indexingEnabled()) {
     return {
@@ -16,22 +29,29 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/admin/'],
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: ['Googlebot', 'Bingbot'],
         allow: '/',
-        disallow: ['/api/'],
+        disallow: DISALLOWED_PATHS,
       },
       {
-        // Explicit AI search discovery (ChatGPT Search, Perplexity, Claude Web)
-        userAgent: ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-Web'],
+        // Explicit AI search and discovery crawlers
+        userAgent: [
+          'OAI-SearchBot',
+          'ChatGPT-User',
+          'PerplexityBot',
+          'Perplexity-User',
+          'Claude-SearchBot',
+          'Claude-User',
+          'Claude-Web',
+          'GPTBot',
+          'ClaudeBot',
+          'Google-Extended',
+        ],
         allow: '/',
-        disallow: ['/api/'],
-      },
-      {
-        userAgent: 'GPTBot',
-        disallow: ['/api/'],
+        disallow: DISALLOWED_PATHS,
       },
     ],
     sitemap: `${site.url}/sitemap.xml`,

@@ -414,7 +414,7 @@ export const treatments: Treatment[] = [
     category: 'Hair',
     summary: 'Autologous platelet-rich plasma and growth factor concentrate therapy for hair rejuvenation.',
     available: true,
-    aliases: ['prp-hair', 'gfc-hair'],
+    aliases: ['prp-hair', 'gfc-hair', 'prp-gfc-therapy'],
     description:
       "PRP (Platelet-Rich Plasma) and next-generation GFC (Growth Factor Concentrate) are evidence-based regenerative treatments using high concentrations of natural growth factors derived from the patient's own blood. These growth factors (PDGF, VEGF, EGF, IGF-1) stimulate hair follicle stem cells, prolong the anagen (growth) phase, and enhance blood supply to miniaturized follicles.",
     causes: [
@@ -549,9 +549,30 @@ export const treatments: Treatment[] = [
   }),
   make({
     slug: 'microneedling',
-    title: 'Microneedling Consultation',
+    title: 'Microneedling',
     category: 'Aesthetics',
-    summary: 'Collagen-induction procedures for selected skin concerns.',
+    summary: 'Microneedling creates controlled micro-injuries to stimulate skin remodeling and may improve selected acne scars and texture concerns.',
+    available: true,
+    description:
+      'Microneedling creates controlled micro-injuries to stimulate skin remodeling and may improve selected acne scars and texture concerns. Conventional microneedling and radiofrequency microneedling are distinct techniques. A dermatologist should assess suitability, discuss alternatives and explain recovery and potential complications before treatment.',
+    suitability: [
+      'Selected depressed acne scars and uneven skin texture after active acne is controlled',
+      'Patients evaluated for infection risk, medicines, and tendency toward raised scars',
+    ],
+    risks: [
+      'Redness, irritation, infection, pigment changes and scarring may occur',
+      'RF microneedling devices also introduce heat-related injury risks',
+    ],
+    faqs: [
+      {
+        q: 'Is RF microneedling the same as conventional microneedling?',
+        a: 'No. RF microneedling also delivers radiofrequency energy, with distinct safety and recovery considerations.',
+      },
+      {
+        q: 'Can microneedling completely remove scars?',
+        a: 'No. Improvement is variable and scars may remain visible.',
+      },
+    ],
   }),
   make({
     slug: 'mnrf',

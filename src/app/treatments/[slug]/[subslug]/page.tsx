@@ -72,7 +72,7 @@ export default async function CategoryTreatmentPage({
         honorificPrefix: 'Dr.',
         description: 'MBBS, DDVL · Senior Consultant Dermatologist at Medicare Skin & Cosmetic Clinic',
       },
-      lastReviewed: '2026-11-16',
+      lastReviewed: article?.medicalReviewer?.isoDate || '2026-12-08',
     },
     breadcrumbs(parts.map((x) => ({name: x.label, path: x.href}))),
   ];
@@ -189,6 +189,33 @@ export default async function CategoryTreatmentPage({
                     )}
                   </section>
                 ))}
+                {article.comparisonTable && (
+                  <section className="clinical-section">
+                    <h2>Options compared</h2>
+                    <div className="clinical-table-scroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Option</th>
+                            <th>Selected use</th>
+                            <th>Mechanism</th>
+                            <th>Key risks</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {article.comparisonTable.rows.map((row) => (
+                            <tr key={row.option}>
+                              <td><strong>{row.option}</strong></td>
+                              <td>{row.useCase}</td>
+                              <td>{row.mechanism}</td>
+                              <td>{row.risks}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+                )}
               </>
             ) : (
               <>

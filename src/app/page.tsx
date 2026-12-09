@@ -19,6 +19,7 @@ import { DoctorConsultingCard } from '@/components/DoctorConsultingCard';
 import { FacilityGallerySlider } from '@/components/FacilityGallerySlider';
 import { LocationSection } from '@/components/LocationSection';
 import { FAQSection } from '@/components/FAQSection';
+import { ContactQrPanel } from '@/components/ContactQrPanel';
 
 export const metadata: Metadata = meta(
   'Dermatologist in South Bengaluru | Medicare Skin & Cosmetic Clinic',
@@ -489,6 +490,11 @@ export default function Home() {
 
       {/* Location & Contact Section matching User Reference Image 3 */}
       <LocationSection />
+
+      {/* Direct Contact & QR Code Access */}
+      <div className="container" style={{ marginTop: '16px', marginBottom: '24px' }}>
+        <ContactQrPanel compact={true} />
+      </div>
 
       {/* Frequently Asked Questions matching User Reference Image 4 */}
       <FAQSection />

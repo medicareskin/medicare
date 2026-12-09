@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { site, mapUrl, mapEmbedUrl, waLink } from '@/lib/site';
 import { meta } from '@/lib/metadata';
+import { ContactQrPanel } from '@/components/ContactQrPanel';
 
 export const metadata: Metadata = meta(
   'Contact Medicare Skin in South Bengaluru | Consultation & Directions',
@@ -86,6 +87,10 @@ export default function Contact() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div style={{ marginTop: '36px' }}>
+        <ContactQrPanel />
       </div>
     </section>
   );

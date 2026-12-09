@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { site, mapUrl, mapEmbedUrl } from '@/lib/site';
 import { meta, jsonLd, clinicEntity } from '@/lib/metadata';
 import { ContactStrip } from '@/components/Elements';
+import { ContactQrPanel } from '@/components/ContactQrPanel';
 
 export const metadata: Metadata = meta(
   'Dermatologist Near Yelachenahalli Metro, South Bengaluru | Medicare Skin',
@@ -81,6 +82,9 @@ export default function ClinicLocation() {
           Consult with Dr. (Mrs.) Sujay M (MBBS, DDVL) for <Link href="/treatments/skin/acne-treatment/">acne care &amp; scar revision</Link>, <Link href="/treatments/skin/pigmentation-treatment/">melasma &amp; Q-switched laser toning</Link>, <Link href="/treatments/hair/hair-loss-treatment/">trichoscopy &amp; hair thinning</Link>, or <Link href="/treatments/laser/laser-hair-reduction/">US FDA laser hair reduction</Link>.
         </p>
         <ContactStrip />
+        <div style={{ marginTop: '28px' }}>
+          <ContactQrPanel />
+        </div>
       </div>
     </section>
   );

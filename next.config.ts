@@ -169,6 +169,16 @@ const nextConfig: NextConfig = {
         destination: '/privacy-policy/',
         permanent: true,
       },
+      {
+        source: '/treatments/aesthetics/chemical-peels',
+        destination: '/treatments/skin/chemical-peels/',
+        permanent: true,
+      },
+      {
+        source: '/treatments/aesthetics/chemical-peels/',
+        destination: '/treatments/skin/chemical-peels/',
+        permanent: true,
+      },
     ];
   },
 };

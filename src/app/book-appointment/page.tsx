@@ -4,6 +4,7 @@ import { meta } from '@/lib/metadata';
 import { site, mapUrl, mapEmbedUrl, waLink } from '@/lib/site';
 import { BookingForm } from '@/components/BookingForm';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { ContactQrPanel } from '@/components/ContactQrPanel';
 
 export const metadata: Metadata = meta(
   'Book Dermatologist Consultation | Medicare Skin Bengaluru',
@@ -79,6 +80,8 @@ export default function BookingPage() {
                 <strong>Medical Notice:</strong> This online form is for scheduling outpatient clinical consultations only. Please do not submit confidential photographs or detailed diagnostic histories here. All medical evaluations are performed in-person by Dr. Sujay M. For acute symptoms, severe allergic reactions, or medical emergencies, please visit an emergency casualty care hospital immediately.
               </p>
             </div>
+
+            <ContactQrPanel compact={true} />
           </section>
 
           {/* Column 2: Clinic Information, Doctor Credentials & Transit */}

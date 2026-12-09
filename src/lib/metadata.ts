@@ -44,7 +44,11 @@ export const physicianEntity = {
   medicalSpecialty: 'https://schema.org/Dermatologic',
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', name: 'MBBS', credentialCategory: 'Degree' },
-    { '@type': 'EducationalOccupationalCredential', name: 'DDVL', credentialCategory: 'Degree' }
+    { '@type': 'EducationalOccupationalCredential', name: 'DDVL', credentialCategory: 'Degree' },
+    { '@type': 'EducationalOccupationalCredential', name: 'Karnataka Medical Council Registration 63284', credentialCategory: 'MedicalRegistration' }
+  ],
+  sameAs: [
+    'https://www.practo.com/bangalore/doctor/dr-sujay-m-dermatologist-cosmetologist?practice_id=776524&specialization=Dermatologist'
   ],
   worksFor: { '@id': `${site.url}/#clinic` }
 };
@@ -83,7 +87,10 @@ export const clinicEntity = {
     'Konanakunte',
     'South Bengaluru'
   ],
-  hasMap: 'https://maps.google.com/?q=Medicare+Skin+and+Cosmetic+Clinic+Yelachenahalli',
+  hasMap: site.mapsDirectUrl,
+  sameAs: [
+    'https://www.practo.com/Bangalore/clinic/medicare-skin-cosmetic-clinic-jp-nagar-1-phase-1'
+  ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
