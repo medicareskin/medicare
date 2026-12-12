@@ -1,38 +1,55 @@
 :root {
-  /* Medicare Skin & Cosmetic Clinic Official Logo Color Tokens */
-  --purple: #2B0E4C;
-  --purple-dark: #1D0736;
-  --purple-light: #3E166A;
-  --purple-glow: rgba(43, 14, 76, 0.12);
-  
-  --magenta: #9C2278;
-  --magenta-dark: #7E1660;
-  --magenta-light: #FBF1F8;
-  --magenta-border: #EED7E9;
-  
-  --coral: #FF643D;
-  --coral-soft: #FFF3F0;
-  
-  --bg-page: #FAF8FD;
-  --bg-soft: #F4EEF8;
-  --bg-card: #FFFFFF;
-  
-  --ink: #000000;
-  --ink-secondary: #111827;
-  --muted: #374151;
-  --line: #E8DFEF;
-  --white: #FFFFFF;
-  --focus: #9C2278;
-  
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
+  /* Medicare Skin & Cosmetic Clinic — Official Brand Standards */
+  --midnight-indigo: #1C0345;
+  --orchid-plum: #8D096E;
+  --champagne-gold: #B8976A;
+  --champagne-ink: #8A6A3F;
+  --ivory: #FAF6F1;
+  --porcelain: #FFFFFF;
+  --cashmere-sand: #EFE7DD;
+  --orchid-mist: #F3E6EE;
+  --ink: #2B2230;
+  --taupe: #6B5E6E;
+  --hairline: #E2D8CC;
+  --success: #2F6B4F;
+  --error: #A3242B;
+  --on-brand: #FAF6F1;
+
+  /* Mapped legacy tokens for seamless compatibility */
+  --purple: var(--midnight-indigo);
+  --purple-dark: #140233;
+  --purple-light: #2E0B66;
+  --purple-glow: rgba(28, 3, 69, 0.08);
+
+  --magenta: var(--orchid-plum);
+  --magenta-dark: #6E0656;
+  --magenta-light: var(--orchid-mist);
+  --magenta-border: var(--hairline);
+
+  --coral: var(--champagne-gold);
+  --coral-soft: var(--cashmere-sand);
+
+  --bg-page: var(--ivory);
+  --bg-soft: var(--cashmere-sand);
+  --bg-card: var(--porcelain);
+
+  --ink-secondary: var(--midnight-indigo);
+  --muted: var(--taupe);
+  --line: var(--hairline);
+  --white: var(--porcelain);
+  --focus: var(--orchid-plum);
+  --brand: var(--orchid-plum);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
   --radius-pill: 9999px;
-  
-  --shadow-sm: 0 2px 12px rgba(43, 14, 76, 0.04);
-  --shadow-md: 0 8px 30px rgba(43, 14, 76, 0.08);
-  --shadow-lg: 0 16px 45px rgba(43, 14, 76, 0.12);
-  --shadow-glass: 0 8px 32px 0 rgba(43, 14, 76, 0.18);
+  --radius-arch: 999px 999px 0 0;
+
+  --shadow-sm: none;
+  --shadow-md: 0 2px 12px rgba(28, 3, 69, 0.04);
+  --shadow-lg: 0 6px 24px rgba(28, 3, 69, 0.06);
+  --shadow-glass: 0 4px 18px rgba(28, 3, 69, 0.08);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,9 +61,12 @@ html {
 }
 body {
   margin: 0;
-  background: var(--bg-page);
+  background: var(--ivory);
   color: var(--ink);
-  font: 16px/1.62 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans), 'Jost', system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.625;
   overflow-x: hidden;
   width: 100%;
   max-width: 100vw;
@@ -55,29 +75,50 @@ body {
 
 main { min-height: 65vh; }
 h1, h2, h3, h4, p { overflow-wrap: break-word; }
-h1, h2, h3, h4 { color: #000000; font-weight: 700; }
-h1, h2 { font-family: 'Fraunces', Georgia, serif; line-height: 1.18; letter-spacing: -0.02em; }
-h1 { font-size: clamp(2.3rem, 4.4vw, 3.8rem); margin: 0.2em 0 0.45em; }
-h2 { font-size: clamp(1.85rem, 2.8vw, 2.6rem); margin: 0.15em 0 0.5em; }
-h3 { font-size: 1.22rem; line-height: 1.35; }
-p { margin: 0 0 1.1rem; color: #000000; }
+h1, h2 {
+  font-family: var(--font-display), 'Cormorant Garamond', Georgia, serif;
+  color: var(--midnight-indigo);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+h1 { font-size: clamp(2.35rem, 4.6vw, 4.5rem); font-weight: 300; margin: 0.2em 0 0.45em; }
+h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); font-weight: 400; margin: 0.15em 0 0.5em; }
+h3, h4 {
+  font-family: var(--font-sans), 'Jost', system-ui, sans-serif;
+  color: var(--midnight-indigo);
+  font-weight: 500;
+}
+h3 { font-size: 1.125rem; line-height: 1.44; letter-spacing: 0.02em; }
+p { margin: 0 0 1.1rem; color: var(--ink); }
 ul, ol { padding-left: 1.4rem; }
 li { margin-bottom: 0.45rem; }
 
-a { color: var(--purple); text-decoration: none; text-underline-offset: 3px; transition: color 0.18s ease; }
-a:hover { color: var(--magenta); }
+a { color: var(--orchid-plum); text-decoration: none; text-underline-offset: 4px; transition: color 0.18s ease; }
+a:hover { color: var(--midnight-indigo); }
 button, input, select { font: inherit; }
 button { cursor: pointer; border: none; background: transparent; }
 button:disabled { opacity: 0.65; cursor: not-allowed; }
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
-  outline: 3px solid var(--magenta);
+  outline: 2px solid var(--orchid-plum);
   outline-offset: 3px;
 }
 
+.radius-arch { border-radius: var(--radius-arch); overflow: hidden; }
+.eyebrow, .eyebrow-pill {
+  font-family: var(--font-sans), 'Jost', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--champagne-ink);
+}
+
 .skip { position: absolute; left: -10000px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 999; background: #fff; padding: 1rem; }
-.container { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 999; background: var(--porcelain); padding: 1rem; }
+.container { width: min(1320px, calc(100% - 40px)); margin-inline: auto; }
 .sr-only {
   position: absolute !important;
   width: 1px !important;

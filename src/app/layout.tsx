@@ -1,10 +1,26 @@
 import type {Metadata} from 'next';
+import {Cormorant_Garamond, Jost} from 'next/font/google';
 import {site,indexingEnabled} from '@/lib/site';
 import {Header} from '@/components/Header';
 import {Footer,MobileActions} from '@/components/Footer';
 import {FloatingWidgets} from '@/components/FloatingWidgets';
 import {ConversionEvents} from '@/components/ConversionEvents';
 import './globals.css';
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const jost = Jost({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  variable: '--font-sans',
+  display: 'swap',
+});
 export const metadata:Metadata={
   metadataBase:new URL(site.url),
   title:{default:'Dermatologist in South Bengaluru | Medicare Skin',template:'%s | Medicare Skin'},
@@ -22,5 +38,5 @@ export const metadata:Metadata={
   openGraph:{siteName:site.name,locale:'en_IN',type:'website'},
   robots:{index:indexingEnabled(),follow:indexingEnabled()}
 };
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-IN"><body><a className="skip" href="#main">Skip to main content</a><Header/><main id="main">{children}</main><Footer/><MobileActions/><FloatingWidgets/><ConversionEvents/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-IN" className={`${cormorant.variable} ${jost.variable}`}><body><a className="skip" href="#main">Skip to main content</a><Header/><main id="main">{children}</main><Footer/><MobileActions/><FloatingWidgets/><ConversionEvents/></body></html>}
 
