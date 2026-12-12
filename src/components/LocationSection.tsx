@@ -1,19 +1,22 @@
 'use client';
 
+import { MapOnTap } from '@/components/MapOnTap';
 import { useState } from 'react';
-import { site, mapUrl, mapEmbedUrl, waLink } from '@/lib/site';
+import { site, mapUrl, waLink } from '@/lib/site';
 
 export function LocationSection() {
-  const [formData, setFormData] = useState({ name: '', phone: '', issue: '' });
+  const [formData, setFormData] = useState({ name: '', issue: '' });
   const [sent, setSent] = useState(false);
+
+  const whatsappMsg = `Hello Medicare Skin Clinic, my name is ${formData.name || 'Patient'}. Concern: ${formData.issue || 'Skin Consultation'}`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim()) return;
+    // Nothing is stored on this site: the message is handed over to WhatsApp.
+    window.open(waLink(whatsappMsg), '_blank', 'noopener,noreferrer');
+    document.dispatchEvent(new CustomEvent('clinic:lead', { detail: { form: 'enquiry', method: 'whatsapp' } }));
     setSent(true);
   };
-
-  const whatsappMsg = `Hello Medicare Skin Clinic, my name is ${formData.name || 'Patient'}. Concern: ${formData.issue || 'Skin Consultation'}`;
 
   return (
     <section className="section clinic-location-section" id="location" aria-label="Clinic Location and Contact">
@@ -79,7 +82,7 @@ export function LocationSection() {
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
                 </svg>
-                <span>Mon-Sat: 10:00 AM - 7:00 PM</span>
+                <span>Mon–Sat 10:30 AM–1:30 PM &amp; 5:30–8:30 PM; Sun by appointment</span>
               </div>
             </div>
 
@@ -110,16 +113,7 @@ export function LocationSection() {
           {/* Right: Map Embed & Quick Inquiry Form */}
           <div className="loc-map-col">
             <div className="map-frame-box">
-              <iframe
-                title="Medicare Skin Clinic Google Map Location"
-                src={mapEmbedUrl}
-                width="100%"
-                height="220"
-                style={{ border: 0, display: 'block', borderRadius: '14px' }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              <MapOnTap height={220} />
               <a
                 href={mapUrl}
                 target="_blank"
@@ -132,49 +126,42 @@ export function LocationSection() {
 
             {/* Describe Your Issue Form */}
             <div className="quick-issue-box">
-              <h4 className="issue-box-title">Describe Your Issue</h4>
+              <h4 className="issue-box-title">Ask the clinic on WhatsApp</h4>
               <p className="issue-box-desc">
-                Send a direct inquiry to Dr. Sujay M&apos;s clinical team.
+                This opens WhatsApp with your message filled in.
               </p>
 
               {sent ? (
-                <div className="issue-sent-notice">
-                  <strong>Thank you, {formData.name}!</strong>
-                  <p>Your inquiry has been received. Our clinic team will call you at {formData.phone} shortly.</p>
+                <div className="issue-sent-notice" role="status">
+                  <strong>Almost done: press send in WhatsApp</strong>
+                  <p>Your message is ready in WhatsApp. We receive it only after you press send there. If WhatsApp did not open, use the button below or call {site.phoneDisplay}.</p>
                   <a
                     href={waLink(whatsappMsg)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn primary space-top-sm"
                   >
-                    Continue via WhatsApp →
+                    Open WhatsApp →
                   </a>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="issue-form-grid">
-                  <div className="issue-inputs-row">
-                    <input
-                      type="text"
-                      className="issue-text-input"
-                      placeholder="Your Name *"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    />
-                    <input
-                      type="tel"
-                      className="issue-text-input"
-                      placeholder="Phone Number *"
-                      required
-                      pattern="[6-9][0-9]{9}"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    />
-                  </div>
+                  <label className="issue-field-label" htmlFor="enquiry-name">Your name</label>
+                  <input
+                    id="enquiry-name"
+                    type="text"
+                    className="issue-text-input"
+                    autoComplete="name"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  />
+                  <label className="issue-field-label" htmlFor="enquiry-issue">Your question (optional)</label>
                   <textarea
+                    id="enquiry-issue"
                     className="issue-textarea-input"
                     rows={2}
-                    placeholder="Describe your issue (e.g. acne scars, melasma, hair fall)..."
+                    placeholder="For example: appointment for hair fall"
                     value={formData.issue}
                     onChange={(e) => setFormData({ ...formData, issue: e.target.value })}
                   />
@@ -183,7 +170,7 @@ export function LocationSection() {
                       <line x1="22" y1="2" x2="11" y2="13" />
                       <polygon points="22 2 15 22 11 13 2 9 22 2" />
                     </svg>
-                    <span>Send Message</span>
+                    <span>Continue on WhatsApp</span>
                   </button>
                 </form>
               )}

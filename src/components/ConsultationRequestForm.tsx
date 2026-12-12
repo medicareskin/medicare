@@ -26,7 +26,7 @@ export function ConsultationRequestForm() {
       requestId: crypto.randomUUID(),
     };
     try {
-      const response = await fetch('/api/appointment-requests', {
+      const response = await fetch('/api/appointment-requests/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

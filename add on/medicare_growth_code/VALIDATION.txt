@@ -1,9 +1,0 @@
-Release 1.3 — local validation
-PASS: 15 regenerated noindex preview pages.
-PASS: 15 rendered copy-ready integration pages; canonical, H1, links, matching JSON-LD, visible FAQ, sitemap and robots checks.
-PASS: All 15 rendered pages contain exact user-supplied WhatsApp and Google Maps URLs, telephone links, and matching MedicalClinic structured data.
-PASS: QR display on homepage, appointment page and clinic location page; PNG and SVG assets included; both PNG QR payloads decoded locally to exact supplied URLs.
-PASS: Copy-ready llms.txt contains both exact contact URLs.
-User-confirmed clinical review: 2026-12-08T15:55:00+05:30; existing staging and deployment authorization recorded as reported by user.
-Public registration/address/email prefilled; verify against clinic records. Exact coordinates, Place ID, hours and image assets remain unverified. Preserve live booking and privacy integrations. Remote WhatsApp/Maps destinations and live website operation were not independently tested.
-No live deployment, actual staging observation, search rank validation or paid measurement performed.

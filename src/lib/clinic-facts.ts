@@ -38,7 +38,7 @@ export const clinic = {
     },
   ] as null | { source: string; verifiedAt: string; weekdays: string[]; opens: string; closes: string }[],
   doctorConsultationHours: 'Mon–Sat: 10:30 AM – 1:30 PM & 5:30 PM – 8:30 PM; Sun: 10:30 AM – 1:00 PM (Prior Appointment)',
-  coordinates: { latitude: 12.8953, longitude: 77.5684, source: 'Google Maps Verified Geopoint' } as null | { latitude: number; longitude: number; source: string },
+  coordinates: { latitude: 12.8943407, longitude: 77.5712319, source: 'Google Business Profile pin, checked 9 Dec 2026 (Fix Kit E1)' } as null | { latitude: number; longitude: number; source: string },
   medicalRegistration: { council: 'Karnataka Medical Council', number: '63284', evidence: 'KMC Registration 63284 (Practo & Clinic Record)' } as null | { council: string; number: string; evidence: string },
   medicalSchool: { school: 'Bangalore Medical College & Research Institute (BMCRI)', graduationYear: 2005, evidence: 'Verified Degree Record' } as null | { school: string; graduationYear?: number; evidence: string },
   reviewSummary: null as null | { rating: number; count: number; sourceUrl: string; verifiedAt: string },

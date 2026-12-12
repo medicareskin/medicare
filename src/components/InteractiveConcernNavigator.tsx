@@ -53,7 +53,7 @@ const CONCERNS: ConcernItem[] = [
     ],
     protocol: 'Sub-photothermal Q-Switched Nd:YAG laser toning + gentle depigmentation peels + iron-oxide tinted photoprotection.',
     sessions: '6 to 8 gentle toning sessions',
-    downtime: 'Zero social downtime (mild warmth resolves in 30 mins)',
+    downtime: 'Usually minimal; mild warmth or redness for a few hours is common',
     guidePath: '/treatments/laser/q-switched-laser/',
     consultQuery: 'Hello Dr. Sujay M, I would like to consult for Melasma and Pigmentation.'
   },
@@ -71,17 +71,17 @@ const CONCERNS: ConcernItem[] = [
     ],
     protocol: 'Trichoscopy scalp assessment + Autologous Growth Factor Concentrate (GFC) / PRP + medical follicle stabilization.',
     sessions: '4 to 6 sessions spaced 4 weeks apart',
-    downtime: 'Zero downtime; wash hair normally the following morning',
+    downtime: 'Mild scalp soreness for a day is common; wash hair the following morning',
     guidePath: '/treatments/hair/hair-loss-treatment/',
     consultQuery: 'Hello Dr. Sujay M, I would like to consult for Hair Thinning and GFC therapy.'
   },
   {
     id: 'laser-hair',
     tabLabel: 'Laser Hair Reduction',
-    title: 'Triple-Wavelength Painless Hair Reduction',
+    title: 'Laser Hair Reduction for Face and Body',
     category: 'Laser Dermatology',
     image: '/images/slide_laser_new.jpg',
-    imageAlt: 'US-FDA Cleared Laser Hair Reduction with Contact Cooling',
+    imageAlt: 'Laser Hair Reduction with Contact Cooling',
     symptoms: [
       'Coarse facial hair (chin, upper lip) associated with hormonal imbalance',
       'Recurrent painful ingrown hairs (folliculitis) from shaving or waxing',
@@ -89,7 +89,7 @@ const CONCERNS: ConcernItem[] = [
     ],
     protocol: 'Triple-wavelength (808nm Diode / 1064nm Nd:YAG) with chilled sapphire tip contact cooling to protect epidermal melanin.',
     sessions: '6 to 8 sessions spaced 4 to 6 weeks apart',
-    downtime: 'Zero downtime; apply soothing aloe/sunblock post-session',
+    downtime: 'Mild redness for a few hours is common; use sunscreen after each session',
     guidePath: '/treatments/laser/laser-hair-reduction/',
     consultQuery: 'Hello Dr. Sujay M, I would like to enquire about Laser Hair Reduction.'
   },
@@ -106,8 +106,8 @@ const CONCERNS: ConcernItem[] = [
       'Oily, inflamed skin prone to leaving dark post-acne marks'
     ],
     protocol: 'Targeted medical prescriptions (retinoids, anti-microbials) + customized clarifying salicylic/mandelic peels.',
-    sessions: '2 to 4 sessions for rapid active inflammation control',
-    downtime: 'Zero to mild flaking for 2–3 days',
+    sessions: 'Depends on severity; medicines usually need several weeks to work',
+    downtime: 'Mild flaking for 2–3 days is common after a peel',
     guidePath: '/treatments/skin/acne-treatment/',
     consultQuery: 'Hello Dr. Sujay M, I would like to consult for Active Acne and Breakout treatment.'
   },
@@ -125,7 +125,7 @@ const CONCERNS: ConcernItem[] = [
     ],
     protocol: 'Pneumatic vortex vacuum extraction of sebum + gentle glycolic/salicylic exfoliation + hyaluronic acid and peptide bath.',
     sessions: 'Single event-prep session or monthly maintenance',
-    downtime: 'Zero social downtime; instantaneous radiant glow',
+    downtime: 'Usually minimal; brief redness can occur. The effect is temporary',
     guidePath: '/treatments/aesthetics/hydrafacial/',
     consultQuery: 'Hello Dr. Sujay M, I would like to book a Medical HydraFacial session.'
   },
@@ -221,7 +221,7 @@ export function InteractiveConcernNavigator() {
       >
         {/* Left Column: Image with Overlays */}
         <div style={{ position: 'relative', borderRadius: '18px', overflow: 'hidden', background: '#F3F4F6', minHeight: '300px' }}>
-          <img
+          <img loading="lazy"
             src={activeConcern.image}
             alt={activeConcern.imageAlt}
             style={{ width: '100%', height: '100%', maxHeight: '420px', objectFit: 'cover', display: 'block' }}
@@ -235,7 +235,7 @@ export function InteractiveConcernNavigator() {
               color: '#FFFFFF',
               padding: '6px 14px',
               borderRadius: '999px',
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               fontWeight: 700,
               letterSpacing: '0.04em',
               backdropFilter: 'blur(8px)'
@@ -253,7 +253,7 @@ export function InteractiveConcernNavigator() {
               borderRadius: '12px',
               padding: '10px 14px',
               backdropFilter: 'blur(8px)',
-              fontSize: '0.8rem',
+              fontSize: '0.8125rem',
               color: '#374151'
             }}
           >
@@ -265,7 +265,7 @@ export function InteractiveConcernNavigator() {
         <div>
           <span
             style={{
-              fontSize: '0.78rem',
+              fontSize: '0.8125rem',
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.08em',
@@ -313,11 +313,11 @@ export function InteractiveConcernNavigator() {
           {/* Quick Metrics */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '14px', marginBottom: '24px' }}>
             <div style={{ padding: '10px 14px', background: '#F3F4F6', borderRadius: '10px' }}>
-              <span style={{ fontSize: '0.75rem', color: '#6B7280', display: 'block', textTransform: 'uppercase' }}>Typical Sessions</span>
+              <span style={{ fontSize: '0.8125rem', color: '#6B7280', display: 'block', textTransform: 'uppercase' }}>Typical Sessions</span>
               <strong style={{ fontSize: '0.88rem', color: '#111827' }}>{activeConcern.sessions}</strong>
             </div>
             <div style={{ padding: '10px 14px', background: '#F3F4F6', borderRadius: '10px' }}>
-              <span style={{ fontSize: '0.75rem', color: '#6B7280', display: 'block', textTransform: 'uppercase' }}>Expected Downtime</span>
+              <span style={{ fontSize: '0.8125rem', color: '#6B7280', display: 'block', textTransform: 'uppercase' }}>Expected Downtime</span>
               <strong style={{ fontSize: '0.88rem', color: '#111827' }}>{activeConcern.downtime}</strong>
             </div>
           </div>

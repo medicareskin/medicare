@@ -67,7 +67,7 @@ const PRICING_DATA: ProcedurePricing[] = [
     range: '₹1,999 – ₹7,500',
     unit: 'per session (area dependent)',
     typicalSessions: '6 to 8 sessions',
-    downtime: 'Zero downtime',
+    downtime: 'Mild redness for a few hours is common',
     included: [
       'Dermatologist skin phototype calibration (Fitzpatrick IV–VI)',
       'Triple-wavelength (808nm / 1064nm) laser emission',
@@ -87,7 +87,7 @@ const PRICING_DATA: ProcedurePricing[] = [
     range: '₹3,000 – ₹6,500',
     unit: 'per session',
     typicalSessions: '4 to 6 sessions',
-    downtime: 'Zero downtime',
+    downtime: 'Mild scalp soreness for a day is common',
     included: [
       'Sterile autologous blood collection & centrifuge processing',
       'Platelet activation to yield concentrated growth factors (GFC/PRP)',
@@ -107,7 +107,7 @@ const PRICING_DATA: ProcedurePricing[] = [
     range: '₹2,499 – ₹5,500',
     unit: 'per session',
     typicalSessions: 'Single event-prep or monthly maintenance',
-    downtime: 'Zero social downtime',
+    downtime: 'Usually minimal; brief redness can occur',
     included: [
       'Pneumatic vortex vacuum extraction of sebum and blackheads',
       'Gentle lactic and salicylic acid chemical exfoliation',
@@ -126,7 +126,7 @@ const PRICING_DATA: ProcedurePricing[] = [
     range: '₹1,500 – ₹3,500',
     unit: 'per session',
     typicalSessions: '3 to 5 sessions',
-    downtime: 'Zero to mild flaking (2–3 days)',
+    downtime: 'Mild flaking for 2–3 days is common',
     included: [
       'Pre-peel skin prep and barrier evaluation',
       'Customized acid application (salicylic, glycolic, lactic or mandelic)',
@@ -201,7 +201,7 @@ export function TreatmentCostPlanner() {
                       <strong style={{ display: 'block', fontSize: '0.95rem', color: isSelected ? 'var(--brand-primary, #153F39)' : '#1F2937' }}>
                         {item.name}
                       </strong>
-                      <span style={{ fontSize: '0.78rem', color: '#6B7280' }}>{item.category}</span>
+                      <span style={{ fontSize: '0.8125rem', color: '#6B7280' }}>{item.category}</span>
                     </div>
                     <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--brand-primary, #153F39)' }}>
                       {item.range.split('–')[0].trim()}+
@@ -232,7 +232,7 @@ export function TreatmentCostPlanner() {
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
                 <div>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--brand-accent, #C5A174)' }}>
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--brand-accent, #C5A174)' }}>
                     INDICATIVE CLINIC ESTIMATE
                   </span>
                   <h3 style={{ fontSize: '1.5rem', margin: '4px 0 0', color: '#111827' }}>
@@ -243,18 +243,18 @@ export function TreatmentCostPlanner() {
                   <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--brand-primary, #153F39)' }}>
                     {current.range}
                   </div>
-                  <span style={{ fontSize: '0.8rem', color: '#6B7280' }}>{current.unit}</span>
+                  <span style={{ fontSize: '0.8125rem', color: '#6B7280' }}>{current.unit}</span>
                 </div>
               </div>
 
               {/* Session & Downtime Row */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', padding: '14px 0', borderTop: '1px solid #F3F4F6', borderBottom: '1px solid #F3F4F6', margin: '16px 0' }}>
                 <div>
-                  <span style={{ fontSize: '0.75rem', color: '#6B7280', textTransform: 'uppercase', display: 'block' }}>Typical Course</span>
+                  <span style={{ fontSize: '0.8125rem', color: '#6B7280', textTransform: 'uppercase', display: 'block' }}>Typical Course</span>
                   <strong style={{ fontSize: '0.9rem', color: '#111827' }}>{current.typicalSessions}</strong>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.75rem', color: '#6B7280', textTransform: 'uppercase', display: 'block' }}>Downtime</span>
+                  <span style={{ fontSize: '0.8125rem', color: '#6B7280', textTransform: 'uppercase', display: 'block' }}>Downtime</span>
                   <strong style={{ fontSize: '0.9rem', color: '#111827' }}>{current.downtime}</strong>
                 </div>
               </div>

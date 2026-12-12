@@ -1,72 +1,14 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { site, mapUrl, waLink } from '@/lib/site';
+import { meta } from '@/lib/metadata';
+import { site, mapUrl } from '@/lib/site';
 
-interface ResultCase {
-  id: string;
-  category: 'acne' | 'melasma' | 'pigmentation' | 'radiance';
-  title: string;
-  subtitle: string;
-  sessions: string;
-  procedure: string;
-  image: string;
-  description: string;
-}
-
-const CASES: ResultCase[] = [
-  {
-    id: 'case-acne-scar',
-    category: 'acne',
-    title: 'Rolling & Boxcar Acne Scar Revision',
-    subtitle: 'Doctor-supervised subcision with microneedling RF',
-    sessions: '4 Sessions over 16 Weeks',
-    procedure: 'Subcision + MNRF + Platelet Growth Infusion',
-    image: '/slide-img/Scar Treatment.jpg',
-    description:
-      'Subcision released fibrous dermal tethers beneath rolling scars, followed by radiofrequency energy to rebuild deep dermal collagen and lift pitted contours.'
-  },
-  {
-    id: 'case-melasma',
-    category: 'melasma',
-    title: 'Resistant Dermal Melasma Clearance',
-    subtitle: 'Sub-thermolytic Q-Switched Nd:YAG laser toning',
-    sessions: '6 Sessions over 12 Weeks',
-    procedure: '1064nm Low-Fluence Laser + Medical Barrier Creams',
-    image: '/slide-img/melasma_transformation_clean.jpg',
-    description:
-      'Acoustic photo-fragmentation broke dermal melanin clusters without heat-induced inflammation, preventing post-inflammatory rebound on Indian skin.'
-  },
-  {
-    id: 'case-pigmentation',
-    category: 'pigmentation',
-    title: 'Sun Damage & Uneven Epidermal Pigment',
-    subtitle: 'Medical-grade dermatological chemical peels',
-    sessions: '3 Sessions over 6 Weeks',
-    procedure: 'Sequential Glycolic-Lactic Peels + Antioxidant Infusion',
-    image: '/slide-img/pigmentation_before_after_clean.jpg',
-    description:
-      'Gentle biological cellular turnover cleared superficial keratinized sun spots, evening out complexion tone without harsh peeling or peeling downtime.'
-  },
-  {
-    id: 'case-radiance',
-    category: 'radiance',
-    title: 'Pore Refinement & Dewy Skin Rejuvenation',
-    subtitle: 'Vortex fluidic extraction & medical hydration',
-    sessions: '2 Sessions over 4 Weeks',
-    procedure: 'Medical HydraFacial + Gentle Laser Toning',
-    image: '/slide-img/glow_transformation_clean.jpg',
-    description:
-      'Pore impurities and congestion extracted gently via negative fluidic pressure, followed by intensive hyaluronic peptide infusion for lasting hydration.'
-  }
-];
+export const metadata = meta(
+  'Dermatology Care at Medicare Skin & Cosmetic Clinic',
+  'Medical, cosmetic and laser dermatology by Dr. Sujay M (MBBS, DDVL) near Yelachenahalli Metro, Kanakapura Road, Bengaluru.',
+  '/results/'
+);
 
 export default function ResultsPage() {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'acne' | 'melasma' | 'pigmentation' | 'radiance'>('all');
-
-  const filteredCases = activeFilter === 'all' ? CASES : CASES.filter((c) => c.category === activeFilter);
-
   return (
     <div className="results-evidence-page">
       {/* ── 1. HERO SECTION (Image 1 Reference) ── */}
@@ -112,8 +54,8 @@ export default function ResultsPage() {
 
           <div className="results-hero-portrait-slot">
             <img
-              src="/images/luxury_indian_skin_model.png"
-              alt="Dermatology Care and Clinical Results at Medicare Skin Clinic"
+              src="/images/hero_skin_clinic_woman.jpg"
+              alt="Dermatology care at Medicare Skin Clinic"
               className="results-hero-img"
             />
           </div>
@@ -156,8 +98,8 @@ export default function ResultsPage() {
 
             <div className="doc-badge-circle-item">
               <div className="badge-ring">
-                <span className="badge-abbr">100%</span>
-                <span className="badge-sub">Doctor</span>
+                <span className="badge-abbr">Dr.</span>
+                <span className="badge-sub">Led</span>
               </div>
               <span className="badge-title">Direct Doctor Diagnosis</span>
             </div>
@@ -168,14 +110,6 @@ export default function ResultsPage() {
                 <span className="badge-sub">Years</span>
               </div>
               <span className="badge-title">South Bengaluru Practice</span>
-            </div>
-
-            <div className="doc-badge-circle-item">
-              <div className="badge-ring">
-                <span className="badge-abbr">Zero</span>
-                <span className="badge-sub">Delegation</span>
-              </div>
-              <span className="badge-title">No Salon Hand-offs</span>
             </div>
           </div>
         </div>
@@ -259,88 +193,6 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      {/* ── 3. REAL RESULTS, PROVEN EXCELLENCE (Before & After Grid) ── */}
-      <section className="proven-results-section" id="case-studies">
-        <div className="container">
-          <div className="section-head center">
-            <span className="eyebrow-pill">DOCUMENTED CLINICAL EVIDENCE</span>
-            <h2 className="section-title">Real Results, Proven Excellence</h2>
-            <p className="hero-lede center-block">
-              Photographic documentation of patient improvements treated under Dr. (Mrs.) Sujay M&apos;s supervision.
-            </p>
-          </div>
-
-          {/* Filter Pills */}
-          <div className="results-filter-pills-row">
-            <button
-              type="button"
-              className={`result-filter-pill ${activeFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('all')}
-            >
-              All Evidence
-            </button>
-            <button
-              type="button"
-              className={`result-filter-pill ${activeFilter === 'acne' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('acne')}
-            >
-              Acne &amp; Scars
-            </button>
-            <button
-              type="button"
-              className={`result-filter-pill ${activeFilter === 'melasma' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('melasma')}
-            >
-              Melasma Clearance
-            </button>
-            <button
-              type="button"
-              className={`result-filter-pill ${activeFilter === 'pigmentation' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('pigmentation')}
-            >
-              Chemical Peels
-            </button>
-            <button
-              type="button"
-              className={`result-filter-pill ${activeFilter === 'radiance' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('radiance')}
-            >
-              Skin Radiance
-            </button>
-          </div>
-
-          {/* Results Grid */}
-          <div className="proven-cases-grid">
-            {filteredCases.map((c) => (
-              <div key={c.id} className="proven-case-card">
-                <div className="proven-case-photo-frame">
-                  <img src={c.image} alt={c.title} className="proven-case-img" />
-                  <div className="before-after-ribbon">
-                    <span className="ribbon-pill before">BEFORE</span>
-                    <span className="ribbon-divider">&bull;</span>
-                    <span className="ribbon-pill after">AFTER</span>
-                  </div>
-                </div>
-
-                <div className="proven-case-info">
-                  <span className="case-sessions-badge">{c.sessions}</span>
-                  <h3 className="case-title">{c.title}</h3>
-                  <p className="case-procedure"><strong>Protocol:</strong> {c.procedure}</p>
-                  <p className="case-desc">{c.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="results-disclaimer-box">
-            <strong>Medical Disclaimer &amp; Verification Note:</strong>
-            <p>
-              Individual response rates and treatment timelines vary according to skin depth, hormonal profile, and treatment adherence. Consult Dr. Sujay M for a personalized diagnostic assessment and honest clinical expectations.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* ── 4. MEET DR. (MRS.) SUJAY M SPOTLIGHT (Image 1 Reference) ── */}
       <section className="doctor-spotlight-section">
         <div className="container">
@@ -377,8 +229,8 @@ export default function ResultsPage() {
                 </div>
                 <div className="spotlight-metric-divider" />
                 <div className="spotlight-metric">
-                  <strong>100%</strong>
-                  <span>Doctor-Led Care</span>
+                  <strong>One doctor</strong>
+                  <span>For every consultation</span>
                 </div>
                 <div className="spotlight-metric-divider" />
                 <div className="spotlight-metric">
@@ -466,53 +318,12 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      {/* ── 6. WHAT OUR PATIENTS SAY (Spotlight Review from Image 1) ── */}
-      <section className="patient-spotlight-quote-section">
-        <div className="container">
-          <div className="patient-spotlight-grid">
-            <div className="patient-spotlight-photo-frame">
-              <img
-                src="/images/hero_happy_patient_woman.jpg"
-                alt="Patient at Medicare Skin Clinic"
-                className="patient-spotlight-img"
-              />
-              <div className="patient-spotlight-tag">
-                <strong>Gnaneshwari D.</strong>
-                <span className="gold-stars">&#9733;&#9733;&#9733;&#9733;&#9733; Verified Google Review</span>
-              </div>
-            </div>
-
-            <div className="patient-spotlight-quote-card">
-              <span className="quote-eyebrow">WHAT OUR PATIENTS SAY</span>
-              <h2 className="quote-heading">Real Stories, Meaningful Relief</h2>
-              <blockquote className="quote-body">
-                &ldquo;I consulted Dr. Sujay for the treatment of persistent melasma and acne scars on my face. The doctor was very friendly and listened to our issues patiently. She clearly explained the procedure and treatment options. She prescribed medical creams, tablets, and sequential chemical peel sessions. Now I am recovering and seeing very good results. A big thanks to Dr. Sujay!&rdquo;
-              </blockquote>
-              <div className="quote-footer">
-                <div className="quote-author-details">
-                  <strong>Gnaneshwari Deepak</strong>
-                  <span>Acne Scar &amp; Melasma Patient &bull; South Bengaluru</span>
-                </div>
-                <a
-                  href={waLink('Hello Dr. Sujay M, I would like to book a consultation.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn outline"
-                >
-                  WhatsApp Inquiry →
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Bottom CTA */}
       <section className="container section">
         <div className="cta-panel">
           <div className="cta-content">
             <span className="eyebrow-pill">DIRECT DERMATOLOGIST CONSULTATION</span>
-            <h2>Ready for expert, evidence-based skin care?</h2>
+            <h2>Book a consultation</h2>
             <p>
               Schedule an in-person assessment with Dr. (Mrs.) Sujay M (MBBS, DDVL) near Yelachenahalli Metro Station.
             </p>

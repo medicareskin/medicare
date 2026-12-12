@@ -20,7 +20,7 @@ export function SectionHeading({
 }
 
 export function CTA({
-  title = 'Ready for expert skin, hair and aesthetic care?',
+  title = 'Book a skin, hair or nail consultation',
   description = 'Consult with Dr. (Mrs.) Sujay M (MBBS, DDVL) for an individual clinical assessment and transparent discussion of treatment options.'
 }: {
   title?: string;

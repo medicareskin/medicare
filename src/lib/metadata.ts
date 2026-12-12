@@ -50,6 +50,7 @@ export const physicianEntity = {
   sameAs: [
     'https://www.practo.com/bangalore/doctor/dr-sujay-m-dermatologist-cosmetologist?practice_id=776524&specialization=Dermatologist'
   ],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bangalore Medical College and Research Institute' },
   worksFor: { '@id': `${site.url}/#clinic` }
 };
 
@@ -59,7 +60,10 @@ export const clinicEntity = {
   '@id': `${site.url}/#clinic`,
   name: site.name,
   url: site.url,
+  logo: `${site.url}/icon-512.png`,
+  image: `${site.url}/images/clinic_location_facade.jpg`,
   telephone: site.phoneE164,
+  email: site.email,
   priceRange: '₹₹',
   medicalSpecialty: 'https://schema.org/Dermatologic',
   address: {
@@ -72,8 +76,8 @@ export const clinicEntity = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 12.8953,
-    longitude: 77.5684
+    latitude: 12.8943407,
+    longitude: 77.5712319
   },
   areaServed: [
     'Yelachenahalli',
@@ -89,6 +93,8 @@ export const clinicEntity = {
   ],
   hasMap: site.mapsDirectUrl,
   sameAs: [
+    site.googleReviewsUrl,
+    site.instagramUrl,
     'https://www.practo.com/Bangalore/clinic/medicare-skin-cosmetic-clinic-jp-nagar-1-phase-1'
   ],
   openingHoursSpecification: [

@@ -93,21 +93,21 @@ export function FloatingWidgets() {
         ];
       } else if (lower.includes('melasma') || lower.includes('pigment')) {
         replyText =
-          'Melasma and dermal pigmentation are treated with low-fluence Q-Switched Nd:YAG laser toning and doctor-formulated chemical peels, avoiding heat rebound on Indian skin types.';
+          'Melasma and dermal pigmentation are treated with creams, sun protection, chemical peels or low-fluence Q-switched laser, depending on the cause. Melasma can be controlled but often returns.';
         replyChips = [
           { label: 'Book Pigmentation Consultation', isCta: true },
           { label: 'Laser Hair Removal', query: 'Tell me about Laser Hair Removal' }
         ];
       } else if (lower.includes('laser') || lower.includes('hair removal')) {
         replyText =
-          'Laser hair reduction is performed with US-FDA cleared diode cooling lasers calibrated safely for Indian skin phototypes (Fitzpatrick III-V) under dermatologist supervision.';
+          'Laser hair reduction gives long-term reduction, not permanent removal. Most people need 6 to 8 sessions, with settings adjusted for your skin type. Mild redness for a few hours is common.';
         replyChips = [
           { label: 'Book Laser Session', isCta: true },
           { label: 'Hair Fall & GFT', query: 'Tell me about Hair Fall' }
         ];
       } else if (lower.includes('hair') || lower.includes('fall') || lower.includes('prp') || lower.includes('gft')) {
         replyText =
-          'For hair thinning and hair fall, Dr. Sujay conducts trichoscopic scalp diagnostics followed by medical therapies and autologous Growth Factor Therapy (GFT/PRP) to revive dormant hair roots.';
+          'For hair thinning and hair fall, Dr. Sujay conducts trichoscopic scalp diagnostics followed by medical treatment. PRP/GFT can help some types of hair thinning; suitability depends on the cause.';
         replyChips = [
           { label: 'Book Hair Consultation', isCta: true },
           { label: 'Clinic Location & Timings', query: 'Where is the clinic located?' }

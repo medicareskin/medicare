@@ -58,7 +58,7 @@ export default function LaserVsHydraFacialPage() {
       <header style={{ marginBottom: '2.5rem' }}>
         <span
           style={{
-            fontSize: '0.75rem',
+            fontSize: '0.8125rem',
             fontWeight: 700,
             textTransform: 'uppercase',
             letterSpacing: '0.06em',

@@ -234,7 +234,7 @@ export const articles: Article[] = [
       {
         title: 'Technical Distinctions: PRP vs. GFC',
         body:
-          'In standard PRP, platelets remain intact in plasma and release their granules only after in vivo injection, with variable activation efficiency and contamination from red or white blood cells. GFC represents a next-generation protocol where platelets are activated within specialized sterile tubes before centrifugation. Only the pure recombinant growth factors are harvested, eliminating cellular debris and resulting in virtually painless administration with higher bioactivity.'
+          'In standard PRP, platelets remain intact in plasma and release their granules only after in vivo injection, with variable activation efficiency and contamination from red or white blood cells. GFC represents a next-generation protocol where platelets are activated within specialized sterile tubes before centrifugation. Only the released growth factors are collected, eliminating cellular debris and which aims for a more consistent preparation; direct comparative evidence is still limited.'
       },
       {
         title: 'Clinical Protocols at Medicare Skin South Bengaluru',
@@ -610,7 +610,7 @@ export const articles: Article[] = [
       {
         title: 'Suitability Guide: When to Choose Peels vs. Laser Toning',
         body:
-          'Choose Chemical Peels if:\n• Your primary concern is surface epidermal sun tanning, oily congestion, and post-acne blemishes.\n• You prefer an economical entry-point treatment with mild 2-3 day micro-flaking.\n\nChoose Q-Switched Laser Toning if:\n• Your pigmentation is deep, dermal, or presents as chronic facial melasma.\n• You require zero downtime or peeling before business meetings or social commitments.\n• You have stubborn hyperpigmentation that has plateaued with topical depigmentation creams.'
+          'Choose Chemical Peels if:\n• Your primary concern is surface epidermal sun tanning, oily congestion, and post-acne blemishes.\n• You prefer an economical entry-point treatment with mild 2-3 day micro-flaking.\n\nChoose Q-Switched Laser Toning if:\n• Your pigmentation is deep, dermal, or presents as chronic facial melasma.\n• You want to avoid peeling before business meetings or social commitments.\n• You have stubborn hyperpigmentation that has plateaued with topical depigmentation creams.'
       },
       {
         title: 'Customized Protocols at Medicare Skin South Bengaluru',
@@ -716,7 +716,7 @@ export const articles: Article[] = [
       {
         title: 'In-Clinic Radiance Boosters: Medical HydraFacial & Milk Peels',
         body:
-          'When home serums hit a plateau, device-assisted hydrodermabrasion (HydraFacial) uses calibrated vortex vacuum fluidics to gently dissolve blackheads and infuse active peptide serums. Combined with gentle lactic acid or arginine peels, it delivers instant party-ready radiance with zero social downtime.'
+          'When home serums hit a plateau, device-assisted hydrodermabrasion (HydraFacial) uses calibrated vortex vacuum fluidics to gently dissolve blackheads and infuse active peptide serums. Combined with gentle lactic acid or arginine peels, it can make skin look fresher for a short time, usually with little downtime.'
       }
     ],
     references: [
@@ -786,7 +786,7 @@ export const articles: Article[] = [
     faqs: [
       {
         question: 'What should I do if a pimple appears 2 days before my wedding?',
-        answer: 'Do not squeeze it. Consult your dermatologist immediately for a painless intralesional micro-injection or targeted hydrocolloid soothing patch that calms inflammation within 12 to 24 hours.'
+        answer: 'Do not squeeze it. Consult your dermatologist immediately about an intralesional injection or a hydrocolloid patch, which may calm the swelling.'
       }
     ]
   },
@@ -844,7 +844,7 @@ export const articles: Article[] = [
     slug: 'scalp-glaze-hair-hydration-growth-factors',
     title: 'Scalp Hydration & Hair Glaze: How Autologous Growth Factors & Peptides Restore Gloss, Density & Scalp Vitality',
     summary:
-      'Combat Bengaluru hard water dryness and thinning with clinical trichology: how Growth Factor Concentrate (GFC) and biomimetic peptide micro-infusion revive dormant follicles and smooth frizzy hair shafts.',
+      'Combat Bengaluru hard water dryness and thinning with clinical trichology: how Growth Factor Concentrate (GFC) and biomimetic peptide micro-infusion are used for some types of hair thinning.',
     category: 'Beauty & Hair Health',
     readingTime: '6 min read',
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
@@ -856,7 +856,7 @@ export const articles: Article[] = [
     keyTakeaways: [
       'Bengaluru hard borewell water coats hair shafts with calcium-magnesium salts, causing chronic roughness and breakage.',
       'Scalp hydration and pH balancing are the true foundations of voluminous, shiny hair growth.',
-      'Autologous Growth Factor Therapy (GFT) delivers high concentrations of VEGF and PDGF directly to dormant dermal papilla cells.'
+      'Autologous Growth Factor Therapy (GFT) delivers high concentrations of VEGF and PDGF to the scalp and may help some types of hair thinning.'
     ],
     sections: [
       {

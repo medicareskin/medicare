@@ -75,13 +75,13 @@ export function DoctorConsultingCard({
               {/* Clinical Narrative matching user specification */}
               <div className="doctor-narrative-block">
                 <p className="doc-paragraph-lead">
-                  Dr. Sujay M is one of Bangalore&apos;s most esteemed and trusted dermatologists, with over 18+ years of dedicated clinical practice. She completed her post-graduation in Dermatology, Venereology &amp; Leprosy (DDVL) from the renowned Bangalore Medical College in 2005.
+                  Dr. Sujay M is a dermatologist with 18+ years of clinical practice. She completed her post-graduation in Dermatology, Venereology &amp; Leprosy (DDVL) from Bangalore Medical College in 2005.
                 </p>
                 <p className="doc-paragraph-body">
-                  Under her clinical leadership, Medicare Skin &amp; Cosmetic Clinic has become South Bangalore&apos;s premier center for advanced skin and hair treatments. Dr. Sujay believes in an honest, science-first philosophy: thorough diagnostic examination, zero unnecessary procedures, and custom-tailored regimens calibrated for Indian skin tones.
+                  She sees patients at Medicare Skin &amp; Cosmetic Clinic, near Yelachenahalli Metro. Each visit starts with an examination and diagnosis; treatment is then chosen for your condition and skin type.
                 </p>
                 <p className="doc-paragraph-body">
-                  Whether managing complex clinical conditions like vitiligo and eczema or delivering transformative aesthetic outcomes with acne scar subcision, US FDA-approved lasers, and PRP growth factor therapy, Dr. Sujay delivers results that restore your natural skin health and lasting confidence.
+                  Her work covers medical conditions such as vitiligo and eczema, and procedures such as acne scar subcision, laser treatment and PRP. She explains the risks, number of sessions and fees before any procedure.
                 </p>
               </div>
 
@@ -417,7 +417,7 @@ export function DoctorConsultingCard({
           border-radius: 9999px;
           background: #F3F4F6;
           color: #000000;
-          font-size: 0.8rem;
+          font-size: 0.8125rem;
           font-weight: 700;
         }
 

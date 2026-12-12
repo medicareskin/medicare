@@ -18,11 +18,39 @@ const FIX_KIT_REDIRECTS: [string, string][] = [
   ['/vitiligo-treatment', '/treatments/medical-dermatology/vitiligo/'],
   ['/eczema-treatment', '/treatments/medical-dermatology/eczema/'],
   ['/chemical-peels', '/treatments/skin/chemical-peels/'],
+  ['/skin-tightening-hifu-rf', '/treatments/aesthetics/mnrf/'],
+];
+
+// Files in src/pages belong to the old Vite app, but Next.js also publishes them as routes.
+// Send those URLs to the real pages so outdated copy is never served or indexed.
+const LEGACY_PAGE_REDIRECTS: [string, string][] = [
+  ['/AboutDoctorPage', '/doctors/dr-sujay-m/'],
+  ['/AboutUsPage', '/about/'],
+  ['/AllTreatmentsPage', '/treatments/'],
+  ['/BlogPage', '/blog/'],
+  ['/BookAppointmentPage', '/book-appointment/'],
+  ['/ContactPage', '/contact/'],
+  ['/CosmeticTreatmentsPage', '/treatments/'],
+  ['/FaqsPage', '/faqs/'],
+  ['/GalleryPage', '/about/'],
+  ['/HairConcernLandingPage', '/treatments/hair/hair-loss-treatment/'],
+  ['/HairTreatmentsPage', '/treatments/'],
+  ['/HydraFacialTreatmentPage', '/treatments/aesthetics/hydrafacial/'],
+  ['/LaserTreatmentsPage', '/treatments/'],
+  ['/LegalPage', '/terms/'],
+  ['/LocalSeoPage', '/locations/yelachenahalli/'],
+  ['/PatientReviewsPage', '/'],
+  ['/QSwitchedLaserTreatmentPage', '/treatments/laser/q-switched-laser/'],
+  ['/SeoAuditReportPage', '/'],
+  ['/SkinTreatmentsPage', '/treatments/'],
+  ['/TreatmentDetailPage', '/treatments/'],
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Canonicals, sitemap and internal links all end in '/'; serve exactly those URLs.
+  trailingSlash: true,
   async headers() {
     return [
       {
@@ -39,7 +67,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      ...FIX_KIT_REDIRECTS.flatMap(([from, to]) => [
+      ...[...FIX_KIT_REDIRECTS, ...LEGACY_PAGE_REDIRECTS].flatMap(([from, to]) => [
         { source: from, destination: to, permanent: true },
         { source: `${from}/`, destination: to, permanent: true },
       ]),

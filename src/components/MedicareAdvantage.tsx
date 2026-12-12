@@ -11,10 +11,10 @@ export function MedicareAdvantage() {
           <div className="section-head center">
             <span className="eyebrow-pill">SEAMLESS CARE PATHWAY</span>
             <h2 className="section-title">
-              Your 3-Step Journey to Flawless Skin &amp; Healthy Hair
+              Your first visit, in three steps
             </h2>
             <p className="hero-lede center-block">
-              We make premier dermatological care smooth, private, and transparent right from your first consultation.
+              What happens from booking to follow-up.
             </p>
           </div>
 
@@ -24,7 +24,7 @@ export function MedicareAdvantage() {
               <div className="pathway-step-number">01</div>
               <h3 className="pathway-step-title">Book Your Consultation</h3>
               <p className="pathway-step-desc">
-                Choose your preferred time slot online or send us a WhatsApp message with your primary skin or hair concerns. No long queue waiting.
+                Choose your preferred time slot online or send us a WhatsApp message with your primary skin or hair concerns. We call you back to confirm a time.
               </p>
             </div>
 
@@ -33,16 +33,16 @@ export function MedicareAdvantage() {
               <div className="pathway-step-number">02</div>
               <h3 className="pathway-step-title">Doctor-Led Diagnosis</h3>
               <p className="pathway-step-desc">
-                Dr. Sujay M personally examines your condition using high-precision digital analysis to identify underlying root causes and design your customized treatment plan.
+                Dr. Sujay M personally examines your condition to find the cause and explains the treatment options, risks and fees.
               </p>
             </div>
 
             {/* Step 3 */}
             <div className="pathway-step-card">
               <div className="pathway-step-number">03</div>
-              <h3 className="pathway-step-title">Targeted Treatment &amp; Results</h3>
+              <h3 className="pathway-step-title">Treatment and follow-up</h3>
               <p className="pathway-step-desc">
-                Experience gentle, US FDA-approved procedures conducted in our sterile clinic, supported by comprehensive post-care advice and scheduled reviews.
+                If you choose treatment, you get written aftercare advice and a review date. Number of sessions and downtime depend on the procedure.
               </p>
             </div>
           </div>
@@ -61,10 +61,10 @@ export function MedicareAdvantage() {
           <div className="section-head center">
             <span className="eyebrow-pill">THE MEDICARE ADVANTAGE</span>
             <h2 className="section-title">
-              Why South Bangalore Trusts Medicare Skin Clinic
+              How the clinic works
             </h2>
             <p className="hero-lede center-block">
-              We blend clinical medical dermatology with cutting-edge aesthetic technology, ensuring unmatched safety, efficacy, and natural beauty.
+              Medical dermatology and cosmetic procedures by one dermatologist, with risks and fees explained before you decide.
             </p>
           </div>
 
@@ -72,18 +72,18 @@ export function MedicareAdvantage() {
             {/* Pillar 1 */}
             <div className="advantage-pillar-card">
               <div className="pillar-icon-box">👩‍⚕️</div>
-              <h3 className="pillar-title">Doctor-Led Excellence</h3>
+              <h3 className="pillar-title">One dermatologist</h3>
               <p className="pillar-desc">
-                Unlike beauty salons or corporate chains with revolving staff, all assessments and procedures are supervised directly by Dr. Sujay M (MBBS, DDVL).
+                Every consultation is with Dr. Sujay M (MBBS, DDVL), Karnataka Medical Council Reg. No. 63284.
               </p>
             </div>
 
             {/* Pillar 2 */}
             <div className="advantage-pillar-card">
               <div className="pillar-icon-box">🛡️</div>
-              <h3 className="pillar-title">US FDA Approved Technology</h3>
+              <h3 className="pillar-title">Risks and fees first</h3>
               <p className="pillar-desc">
-                We only invest in medical-grade, globally certified laser and aesthetic platforms that deliver clinical safety, predictable results, and zero downtime.
+                Every procedure has some risk. You are told the likely downtime, side effects, number of sessions and cost for your skin before you decide.
               </p>
             </div>
 
@@ -99,9 +99,9 @@ export function MedicareAdvantage() {
             {/* Pillar 4 */}
             <div className="advantage-pillar-card">
               <div className="pillar-icon-box">✨</div>
-              <h3 className="pillar-title">Stringent Safety &amp; Hygiene</h3>
+              <h3 className="pillar-title">Hygiene</h3>
               <p className="pillar-desc">
-                Hospital-grade disinfection, disposable consumables for every patient, and strict clinical protocols protect your skin from cross-contamination.
+                Single-use needles and consumables for every patient.
               </p>
             </div>
 
@@ -110,7 +110,7 @@ export function MedicareAdvantage() {
               <div className="pillar-icon-box">🌿</div>
               <h3 className="pillar-title">Natural Aesthetic Harmony</h3>
               <p className="pillar-desc">
-                Our cosmetic work enhances your innate features. We aim for healthy, glowing skin and graceful rejuvenation without unnatural or exaggerated appearances.
+                Cosmetic treatment is planned conservatively around your own features. Results vary from person to person.
               </p>
             </div>
 

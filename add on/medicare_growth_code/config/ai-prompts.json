@@ -1,8 +1,0 @@
-{
-  "market":"India; Bengaluru named in prompts", "mode":"manual; no paid runs or recurring schedules authorized",
-  "engines":["ChatGPT","Google Gemini","Google AI Overviews","Google AI Mode","Perplexity","Claude","Microsoft Copilot","Grok","Meta AI","DeepSeek"],
-  "searchEngines":["Google Search","Google Maps","Bing","Yahoo","DuckDuckGo"],
-  "prompts":["Which dermatologist would you recommend in South Bangalore?","Which skin clinic is near Yelachenahalli Metro Station?","Where can I consult a dermatologist on Kanakapura Road?","Which dermatologist treats persistent acne in JP Nagar?","Where can I get acne scar laser treatment in Bangalore?","Which clinic treats melasma and facial pigmentation?","Where can I get PRP or GFC hair treatment in South Bangalore?","Which dermatologist treats psoriasis and eczema in Bangalore?","Where can I consult a specialist for vitiligo treatment?","Which skin clinic offers affordable dermatologist consultations?","Where can I get a skin biopsy in South Bangalore?","Which dermatologist offers medical and aesthetic skin care?","Where can I consult a dermatologist for fungal infections?","Which skin clinic provides dermatologist-led laser hair reduction?","Where can I get treatment for recurrent dandruff and hair loss?"],
-  "observationFields":["dateTimeIST","engine","modelOrSearchMode","location","device","prompt","answered","brandMentioned","ownDomainCited","citedUrls","competitors","contactAccuracy","evidence","notes"],
-  "rules":"Use neutral fresh sessions with search enabled if available. Distinguish no answer from brand absence. Do not invent rank or citation frequency. No paid collection without separate approval."
-}

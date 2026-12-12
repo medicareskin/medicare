@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import Link from 'next/link';
 import Script from 'next/script';
 import { site, waLink } from '@/lib/site';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -25,19 +26,35 @@ const CONCERN_OPTIONS = [
   { id: 'others', label: 'Other Dermatology Consultation', category: 'General dermatologist consultation' },
 ];
 
-const TIME_SLOTS = [
-  '10 AM to 10:30 AM',
+// Same consultation hours as shown across the site (footer, contact page, schema).
+// If the clinic changes its hours, update these together with src/lib/metadata.ts.
+const WEEKDAY_SLOTS = [
   '10:30 AM to 11:00 AM',
   '11:00 AM to 11:30 AM',
   '11:30 AM to 12:00 PM',
   '12:00 PM to 12:30 PM',
-  '04:00 PM to 04:30 PM',
-  '04:30 PM to 05:00 PM',
-  '05:00 PM to 05:30 PM',
+  '12:30 PM to 01:00 PM',
+  '01:00 PM to 01:30 PM',
   '05:30 PM to 06:00 PM',
   '06:00 PM to 06:30 PM',
   '06:30 PM to 07:00 PM',
+  '07:00 PM to 07:30 PM',
+  '07:30 PM to 08:00 PM',
+  '08:00 PM to 08:30 PM',
 ];
+const SUNDAY_SLOTS = WEEKDAY_SLOTS.slice(0, 5);
+
+function slotsFor(date: string): string[] {
+  return date && new Date(`${date}T00:00:00Z`).getUTCDay() === 0 ? SUNDAY_SLOTS : WEEKDAY_SLOTS;
+}
+
+type FieldErrors = { name?: string; phone?: string; date?: string; consent?: string };
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  return message ? (
+    <p id={id} style={{ color: '#842029', fontSize: '0.875rem', margin: '6px 0 0' }}>{message}</p>
+  ) : null;
+}
 
 function todayIST(): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -56,21 +73,21 @@ export function BookingForm({ initialConcern, className = '' }: BookingFormProps
   const [date, setDate] = useState('');
   const [timeSlot, setTimeSlot] = useState('');
   const [selectedConcerns, setSelectedConcerns] = useState<string[]>(
-    initialConcern ? [initialConcern] : ['Acne Scar Treatment']
+    initialConcern ? [initialConcern] : []
   );
-  const [serviceConsent, setServiceConsent] = useState(true);
+  const [serviceConsent, setServiceConsent] = useState(false);
   const [website, setWebsite] = useState(''); // Honeypot
   
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [reference, setReference] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const toggleConcern = (label: string) => {
     setSelectedConcerns((prev) => {
       if (prev.includes(label)) {
-        const next = prev.filter((item) => item !== label);
-        return next.length === 0 ? ['Others'] : next;
+        return prev.filter((item) => item !== label);
       } else {
         return [...prev, label];
       }
@@ -96,27 +113,17 @@ export function BookingForm({ initialConcern, className = '' }: BookingFormProps
     e.preventDefault();
     setError('');
 
-    // Name validation
-    if (name.trim().length < 2) {
-      setError('Please enter your full name (minimum 2 characters).');
-      return;
-    }
-
-    // Phone validation: 10 Indian digits
-    const cleanPhone = phone.replace(/\D/g, '').slice(-10);
-    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
-      setError('Please enter a valid 10-digit Indian mobile number (starts with 6, 7, 8, or 9).');
-      return;
-    }
-
-    // Date validation
-    if (!date) {
-      setError('Please select your preferred appointment date.');
-      return;
-    }
-
-    if (!serviceConsent) {
-      setError('Please agree to the consultation booking consent.');
+    // 10-digit Indian mobile; accepts +91, 91 or 0 in front
+    const cleanPhone = phone.replace(/\D/g, '').replace(/^(?:0+|91)(?=\d{10}$)/, '');
+    const next: FieldErrors = {};
+    if (name.trim().length < 2) next.name = 'Enter your name.';
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) next.phone = 'Enter a 10-digit mobile number, for example 98765 43210.';
+    if (!date) next.date = 'Choose a date.';
+    if (!serviceConsent) next.consent = 'Tick the box so we can contact you about this appointment.';
+    setFieldErrors(next);
+    const firstError = (['name', 'phone', 'date', 'consent'] as const).find((key) => next[key]);
+    if (firstError) {
+      document.getElementById(`booking-${firstError}-field`)?.focus();
       return;
     }
 
@@ -146,7 +153,7 @@ export function BookingForm({ initialConcern, className = '' }: BookingFormProps
         utm
       };
 
-      const res = await fetch('/api/appointment-requests', {
+      const res = await fetch('/api/appointment-requests/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -177,7 +184,7 @@ Name: ${name || 'Patient'}
 Phone: ${phone || 'Provided via WhatsApp'}
 Preferred Date: ${date || 'Earliest available'}
 Preferred Time: ${timeSlot || 'Flexible / First Available Window'}
-Concerns: ${selectedConcerns.join(', ')}`;
+Concerns: ${selectedConcerns.join(', ') || 'To discuss'}`;
 
   if (submitted) {
     return (
@@ -195,7 +202,7 @@ Concerns: ${selectedConcerns.join(', ')}`;
         <div 
           style={{
             display: 'inline-block',
-            fontSize: '0.78rem',
+            fontSize: '0.8125rem',
             fontWeight: 800,
             letterSpacing: '0.08em',
             color: '#7A1E60',
@@ -234,7 +241,7 @@ Concerns: ${selectedConcerns.join(', ')}`;
             margin: '0 auto 24px',
           }}
         >
-          <div style={{ fontSize: '0.8rem', color: '#6F647E', marginBottom: '4px' }}>YOUR REFERENCE NUMBER</div>
+          <div style={{ fontSize: '0.8125rem', color: '#6F647E', marginBottom: '4px' }}>YOUR REFERENCE NUMBER</div>
           <strong style={{ fontSize: '1.4rem', color: '#2B1B4D', letterSpacing: '0.04em' }}>{reference}</strong>
         </div>
 
@@ -272,6 +279,8 @@ Concerns: ${selectedConcerns.join(', ')}`;
               setName('');
               setPhone('');
               setDate('');
+              setTimeSlot('');
+              setServiceConsent(false);
             }}
             style={{
               background: '#FFFFFF',
@@ -346,6 +355,9 @@ Concerns: ${selectedConcerns.join(', ')}`;
             </label>
             <input
               id="booking-name-field"
+              autoComplete="name"
+              aria-invalid={Boolean(fieldErrors.name)}
+              aria-describedby={fieldErrors.name ? 'booking-name-error' : undefined}
               type="text"
               required
               value={name}
@@ -365,6 +377,7 @@ Concerns: ${selectedConcerns.join(', ')}`;
                 boxSizing: 'border-box',
               }}
             />
+            <FieldError id="booking-name-error" message={fieldErrors.name} />
           </div>
 
           {/* Phone number Field */}
@@ -383,6 +396,8 @@ Concerns: ${selectedConcerns.join(', ')}`;
             </label>
             <input
               id="booking-phone-field"
+              aria-invalid={Boolean(fieldErrors.phone)}
+              aria-describedby={fieldErrors.phone ? 'booking-phone-error' : undefined}
               type="tel"
               required
               value={phone}
@@ -405,6 +420,7 @@ Concerns: ${selectedConcerns.join(', ')}`;
                 boxSizing: 'border-box',
               }}
             />
+            <FieldError id="booking-phone-error" message={fieldErrors.phone} />
           </div>
         </div>
 
@@ -433,11 +449,16 @@ Concerns: ${selectedConcerns.join(', ')}`;
             </label>
             <input
               id="booking-date-field"
+              aria-invalid={Boolean(fieldErrors.date)}
+              aria-describedby={fieldErrors.date ? 'booking-date-error' : undefined}
               type="date"
               required
               min={todayIST()}
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={(e) => {
+                setDate(e.target.value);
+                if (!slotsFor(e.target.value).includes(timeSlot)) setTimeSlot('');
+              }}
               style={{
                 width: '100%',
                 height: '48px',
@@ -451,6 +472,7 @@ Concerns: ${selectedConcerns.join(', ')}`;
                 boxSizing: 'border-box',
               }}
             />
+            <FieldError id="booking-date-error" message={fieldErrors.date} />
           </div>
 
           {/* Select Appointment Time */}
@@ -485,8 +507,8 @@ Concerns: ${selectedConcerns.join(', ')}`;
                 cursor: 'pointer',
               }}
             >
-              <option value="">Select preferred time window (optional)</option>
-              {TIME_SLOTS.map((slot) => (
+              <option value="">Any time</option>
+              {slotsFor(date).map((slot) => (
                 <option key={slot} value={slot}>
                   {slot}
                 </option>
@@ -496,8 +518,9 @@ Concerns: ${selectedConcerns.join(', ')}`;
         </div>
 
         {/* Section 3: Your Concern Checkboxes */}
-        <div style={{ marginBottom: '16px' }}>
-          <label 
+        <div style={{ marginBottom: '16px' }} role="group" aria-labelledby="booking-concern-label">
+          <span
+            id="booking-concern-label"
             style={{
               display: 'block',
               fontSize: '0.92rem',
@@ -506,8 +529,8 @@ Concerns: ${selectedConcerns.join(', ')}`;
               marginBottom: '10px',
             }}
           >
-            Your Concern
-          </label>
+            Your concern (optional)
+          </span>
 
           <div 
             style={{
@@ -587,17 +610,25 @@ Concerns: ${selectedConcerns.join(', ')}`;
             marginBottom: '16px',
           }}
         >
-          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer' }}>
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer' }}>
             <input
+              id="booking-consent-field"
               type="checkbox"
               checked={serviceConsent}
               onChange={(e) => setServiceConsent(e.target.checked)}
-              style={{ width: '16px', height: '16px', accentColor: '#7A1E60', marginTop: '2px' }}
+              aria-invalid={Boolean(fieldErrors.consent)}
+              aria-describedby={fieldErrors.consent ? 'booking-consent-error' : undefined}
+              style={{ width: '20px', height: '20px', flexShrink: 0, accentColor: '#7A1E60', marginTop: '1px' }}
             />
-            <span style={{ fontSize: '0.82rem', color: '#5C5268', lineHeight: 1.45 }}>
-              I understand this request is <strong>not a confirmed appointment</strong> until verified by Dr. Sujay M&apos;s clinic staff. Medical evaluations are conducted in-person.
+            <span style={{ fontSize: '0.875rem', color: '#4A4353', lineHeight: 1.45 }}>
+              I agree that Medicare Skin &amp; Cosmetic Clinic may use my name, number and concern to arrange this appointment.{' '}
+              <Link href="/privacy-policy/" target="_blank" style={{ textDecoration: 'underline' }}>Privacy policy</Link>
             </span>
           </label>
+          <FieldError id="booking-consent-error" message={fieldErrors.consent} />
+          <p style={{ fontSize: '0.875rem', color: '#5C5268', lineHeight: 1.45, margin: '8px 0 0' }}>
+            This is a request, <strong>not a confirmed appointment</strong>. We call you back to confirm a time, and use these details only to contact you about it.
+          </p>
         </div>
 
         {/* Error Container */}

@@ -64,7 +64,7 @@ export default function JournalPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                   <span
                     style={{
-                      fontSize: '0.75rem',
+                      fontSize: '0.8125rem',
                       fontWeight: 700,
                       textTransform: 'uppercase',
                       letterSpacing: '0.05em',
@@ -76,7 +76,7 @@ export default function JournalPage() {
                   >
                     {article.category || 'Skin Education'}
                   </span>
-                  <span style={{ fontSize: '0.8rem', color: '#6B7280' }}>
+                  <span style={{ fontSize: '0.8125rem', color: '#6B7280' }}>
                     {article.readingTime || '5 min read'}
                   </span>
                 </div>
@@ -94,10 +94,10 @@ export default function JournalPage() {
                 <div style={{ paddingTop: '16px', borderTop: '1px solid #F3F4F6', marginTop: 'auto' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
-                      <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 600, color: '#1F2937' }}>
+                      <p style={{ margin: 0, fontSize: '0.8125rem', fontWeight: 600, color: '#1F2937' }}>
                         {article.author || 'Dr. (Mrs.) Sujay M'}
                       </p>
-                      <time dateTime={article.published} style={{ fontSize: '0.75rem', color: '#9CA3AF' }}>
+                      <time dateTime={article.published} style={{ fontSize: '0.8125rem', color: '#9CA3AF' }}>
                         Updated: {article.published || '16 November 2026'}
                       </time>
                     </div>

@@ -25,18 +25,18 @@ const FACILITY_SLIDES: FacilitySlide[] = [
       'Quiet, air-conditioned examination suites where Dr. (Mrs.) Sujay M personally conducts dermoscopic evaluations, scalp trichoscopy, and clinical history reviews in complete privacy.',
     image: '/images/clinic_interior_reception.jpg',
     alt: 'Medicare Skin Consultation Suite & Reception in South Bengaluru',
-    highlights: ['1-on-1 Dermatologist Evaluation', 'Advanced Dermoscopy Tools', '100% Medical Confidentiality']
+    highlights: ['1-on-1 Dermatologist Evaluation', 'Advanced Dermoscopy Tools', 'Private consultation room']
   },
   {
     id: 'laser-workstation',
-    badge: 'US-FDA CLEARED TECH',
+    badge: 'LASER ROOM',
     title: 'Sterile Laser & Energy Operatory',
     subtitle: 'Calibrated for Indian Skin Phototypes',
     description:
-      'Equipped with dual-wavelength Q-Switched Nd:YAG lasers, Fractional MNRF systems, and diode platforms configured specifically to prevent post-inflammatory hyperpigmentation.',
+      'Equipped with dual-wavelength Q-Switched Nd:YAG lasers, Fractional MNRF systems, and diode platforms with settings adjusted for your skin type to lower the risk of post-inflammatory hyperpigmentation.',
     image: '/images/laser_device_console.jpg',
     alt: 'Calibrated Laser Device Console at Medicare Skin Clinic',
-    highlights: ['Fitzpatrick IV–VI Safe Parameters', 'Active Sapphire Contact Cooling', 'Sterile Procedural Setup']
+    highlights: ['Settings adjusted for skin type', 'Active Sapphire Contact Cooling', 'Sterile Procedural Setup']
   },
   {
     id: 'metro-landmark',
@@ -47,18 +47,18 @@ const FACILITY_SLIDES: FacilitySlide[] = [
       'Conveniently positioned on Kanakapura Main Road near Yelachenahalli Metro Station with elevator access, sheltered patient drop-off, and dedicated clinic parking spaces.',
     image: '/images/clinic_location_facade.jpg',
     alt: 'Medicare Skin Clinic Landmark opposite Yelachenahalli Metro Pillar 100',
-    highlights: ['1-Min Walk from Metro Exit', 'Dedicated Patient Parking', 'Barrier-Free Elevator Access']
+    highlights: ['About 2 minutes from the metro', 'Dedicated Patient Parking', 'Barrier-Free Elevator Access']
   },
   {
     id: 'hydrafacial-suite',
     badge: 'CLINICAL HYGIENE',
     title: 'Medical HydraFacial & Operatory',
-    subtitle: 'Hospital-Grade Single-Use Hygiene',
+    subtitle: 'Single-use tips for every patient',
     description:
       'Rigorous infection-control standards featuring autoclaved medical handpieces, single-use disposable vacuum tips, and medical-grade active ingredient infusions.',
     image: '/images/hydrafacial_procedure.jpg',
     alt: 'Medical-Grade HydraFacial Procedure at Medicare Skin Clinic',
-    highlights: ['Sterile Single-Use Tips', 'Medical Antioxidant Infusion', 'Zero Cross-Contamination Risk']
+    highlights: ['Sterile Single-Use Tips', 'Medical Antioxidant Infusion', 'Autoclaved handpieces']
   },
   {
     id: 'doctor-heritage',
@@ -69,7 +69,7 @@ const FACILITY_SLIDES: FacilitySlide[] = [
       'Continuous South Bengaluru practice since 2006. Every treatment protocol, energy setting, and medication is personally verified by Dr. Sujay M.',
     image: '/images/dr_sujaya.jpeg',
     alt: 'Dr. (Mrs.) Sujay M MBBS DDVL Senior Consultant Dermatologist',
-    highlights: ['KMC Registered Dermatologist', 'Root-Cause Clinical Focus', '18+ Years South Bengaluru Trust']
+    highlights: ['KMC Registered Dermatologist', 'Root-Cause Clinical Focus', 'In practice in South Bengaluru']
   }
 ];
 
@@ -123,7 +123,7 @@ export function FacilityGallerySlider() {
               Designed for Patient Comfort, Hygiene &amp; Confidentiality
             </h2>
             <p className="hero-lede" style={{ margin: 0, fontSize: '1.02rem', color: 'var(--muted)', lineHeight: 1.6 }}>
-              Directly located opposite Yelachenahalli Metro Station (Pillar 100). Step inside our modern, sanitized dermatology suites equipped with US-FDA cleared energy devices and dedicated doctor consultation rooms.
+              Directly located opposite Yelachenahalli Metro Station (Pillar 100). Step inside our modern, sanitized dermatology suites with a laser room and private doctor consultation rooms.
             </p>
           </div>
 
@@ -209,7 +209,7 @@ export function FacilityGallerySlider() {
             >
               {/* Photo Box */}
               <div style={{ position: 'relative', height: '320px', overflow: 'hidden', background: '#F8F6F2' }}>
-                <img
+                <img loading="lazy"
                   src={slide.image}
                   alt={slide.alt}
                   style={{
@@ -227,7 +227,7 @@ export function FacilityGallerySlider() {
                     background: 'rgba(21, 63, 57, 0.90)',
                     backdropFilter: 'blur(8px)',
                     color: '#FFFFFF',
-                    fontSize: '0.75rem',
+                    fontSize: '0.8125rem',
                     fontWeight: 800,
                     letterSpacing: '0.05em',
                     padding: '6px 12px',
@@ -244,7 +244,7 @@ export function FacilityGallerySlider() {
                     background: 'rgba(255, 255, 255, 0.92)',
                     backdropFilter: 'blur(8px)',
                     color: 'var(--ink)',
-                    fontSize: '0.78rem',
+                    fontSize: '0.8125rem',
                     fontWeight: 700,
                     padding: '4px 10px',
                     borderRadius: '6px'
@@ -275,7 +275,7 @@ export function FacilityGallerySlider() {
                         background: 'rgba(21, 63, 57, 0.05)',
                         border: '1px solid rgba(21, 63, 57, 0.12)',
                         color: 'var(--primary, #153F39)',
-                        fontSize: '0.78rem',
+                        fontSize: '0.8125rem',
                         fontWeight: 600,
                         padding: '5px 11px',
                         borderRadius: '6px'

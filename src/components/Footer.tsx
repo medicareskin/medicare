@@ -56,7 +56,7 @@ export function Footer() {
             <Link href="/doctors/dr-sujay-m/">Meet Dr. Sujay M</Link>
             <Link href="/treatments/">All Treatments Directory</Link>
             <Link href="/laser-vs-hydrafacial/">Laser vs. HydraFacial Compare</Link>
-            <Link href="/#patient-experiences">Patient Reviews &amp; Stories</Link>
+            <a href={site.googleReviewsUrl} target="_blank" rel="noopener noreferrer">Google Reviews</a>
             <Link href="/journal/">Clinical Dermatology Blog</Link>
             <Link href="/locations/yelachenahalli/">Areas We Serve (South BLR)</Link>
             <Link href="/faqs/">Pricing &amp; Clinic FAQs</Link>
@@ -132,7 +132,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="social-circle-btn"
                   aria-label="Chat with Medicare Skin Clinic on WhatsApp"
-                  style={{ background: 'rgba(37, 211, 102, 0.15)', borderColor: 'rgba(37, 211, 102, 0.4)', width: 'auto', padding: '0 14px', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#1B6B38', fontWeight: 600, fontSize: '0.85rem' }}
+                  style={{ background: 'rgba(37, 211, 102, 0.15)', borderColor: 'rgba(37, 211, 102, 0.4)', width: 'auto', padding: '0 14px', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#8BE8B0', fontWeight: 600, fontSize: '0.85rem' }}
                 >
                   <WhatsAppIcon size={16} color="#25D366" />
                   <span>WhatsApp Clinic Desk</span>
@@ -154,6 +154,7 @@ export function Footer() {
           <Link href="/editorial-policy/">Editorial Policy</Link>
           <Link href="/cancellation-policy/">Cancellation Policy</Link>
           <Link href="/medical-disclaimer/">Medical Disclaimer</Link>
+          <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
     </footer>

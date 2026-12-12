@@ -57,7 +57,7 @@ const CONDITIONS: ConditionItem[] = [
     id: 'chemical-peels',
     title: 'Chemical Peels',
     image: '/images/imageye___-_imgi_7_Chemical-Peel.webp',
-    href: '/treatments/aesthetics/chemical-peels/',
+    href: '/treatments/skin/chemical-peels/',
     bgColor: '#FDF4EB'
   },
   {
@@ -78,7 +78,7 @@ const CONDITIONS: ConditionItem[] = [
     id: 'anti-ageing',
     title: 'Skin Tightening',
     image: '/images/imageye___-_imgi_9_skin-tightening-01.webp',
-    href: '/treatments/aesthetics/skin-tightening/',
+    href: '/treatments/aesthetics/mnrf/',
     bgColor: '#F5EFF2'
   }
 ];

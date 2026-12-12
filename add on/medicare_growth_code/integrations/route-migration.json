@@ -1,7 +1,0 @@
-{
-  "canonicalOrigin": "https://www.medicareskin.com",
-  "policy": "Preserve live URLs first. Apply only redirects whose existing route, target and intent have been independently verified. No blanket redirects, no redirect to unpublished pages.",
-  "homepageLinkedRoutesObserved": ["/treatments/skin/acne-scar-treatment", "/doctors/dr-sujay-m", "/treatments", "/treatments/hair/hair-loss-treatment", "/treatments/laser/laser-hair-reduction", "/treatments/aesthetics/chemical-peels", "/treatments/aesthetics/skin-tightening"],
-  "redirectsApproved": [],
-  "notes": "The homepage currently uses www; confirm preferred origin with Search Console, live HTTP response and existing canonical tags before enforcing host or slash redirects. Individual linked pages could not be retrieved by the audit tool; verify live HTTP 200, source content and indexing before merging. Existing booking, policies and consent mechanisms must remain intact."
-}

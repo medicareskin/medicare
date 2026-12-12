@@ -15,7 +15,7 @@ const STORY_SLIDES: StorySlide[] = [
     image: '/images/medicare_clinic_reception.jpg',
     badge: 'Clinical Care Philosophy',
     title: 'Diagnosis-First Dermatology Care',
-    description: 'At Medicare Skin, we don’t offer temporary salon facials or unscientific fixes. Every treatment is prescribed and customized after evaluating your skin barrier, hormones, and medical history.',
+    description: 'At Medicare Skin, every treatment is chosen after evaluating your skin barrier, hormones, and medical history.',
     protocol: 'Dermatologist Evaluation & Root-Cause Protocol'
   },
   {
@@ -34,41 +34,10 @@ const STORY_SLIDES: StorySlide[] = [
   },
   {
     image: '/images/slide_hair_radiant.jpg',
-    badge: 'Step 3: Clinical Radiance',
-    title: 'Calm, Clear & Resilient Results',
-    description: 'Restored skin barrier integrity, refined texture, and long-lasting glow through science-backed clinical treatments overseen directly by Dr. Sujay M.',
+    badge: 'Step 3: Follow-up',
+    title: 'Maintenance and follow-up',
+    description: 'A maintenance plan, sun protection and review visits with Dr. Sujay M. How much skin improves varies from person to person.',
     protocol: 'Long-term Maintenance & Sun Protection'
-  }
-];
-
-const CLINICAL_CASES = [
-  {
-    title: 'Full Facial Glow & Texture Refinement',
-    category: 'Skin Resurfacing',
-    image: '/slide-img/glow_transformation_clean.jpg',
-    badge: 'Dull & Uneven → Glowing & Hydrated',
-    notes: 'HydraFacial Vortex Infusion + Gentle Mandelic Acid Peel'
-  },
-  {
-    title: 'Severe Acne & Textured Skin Revision',
-    category: 'Acne Protocol',
-    image: '/slide-img/98874dd1eae0b34c8798464c6c3f1c7d.jpg',
-    badge: 'Active Breakouts → Clear & Smooth',
-    notes: 'Medical Comedone Clearance + Salicylic Peel + Oral Therapy'
-  },
-  {
-    title: 'Post-Acne Scars & Texture Smoothing',
-    category: 'Scar Revision',
-    image: '/slide-img/Scar Treatment.jpg',
-    badge: 'Depressed Scars → Collagen Remodeling',
-    notes: 'Subcision + Microneedling RF (MNRF) Protocol'
-  },
-  {
-    title: 'Pigmentation & Melasma Lightening',
-    category: 'Laser Dermatology',
-    image: '/slide-img/melasma_transformation_clean.jpg',
-    badge: 'Uneven Tone → Clear & Radiant',
-    notes: 'US FDA Q-Switched Nd:YAG Laser + Depigmenting Serums'
   }
 ];
 
@@ -76,14 +45,14 @@ export function TransformationReveal() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section className="transformation-section" aria-label="Clinical transformation stories">
+    <section className="transformation-section" aria-label="How treatment is planned">
       <div className="container">
         {/* Section Heading */}
         <div className="section-heading-center">
-          <span className="eyebrow-pill">PATIENT RESULTS & EVIDENCE</span>
-          <h2 className="section-title-large">Real Skin Transformations Through Dermatologist Care</h2>
+          <span className="eyebrow-pill">HOW TREATMENT IS PLANNED</span>
+          <h2 className="section-title-large">From diagnosis to aftercare</h2>
           <p className="section-subtitle">
-            Ethical dermatology focuses on measurable skin health and safety. Observe our step-by-step approach from diagnosis to clear, resilient skin.
+            The steps Dr. Sujay M follows, from examination to long-term skin care.
           </p>
         </div>
 
@@ -93,7 +62,7 @@ export function TransformationReveal() {
             {/* Left: Active Story Visual */}
             <div className="story-image-column">
               <div className="story-image-frame">
-                <img 
+                <img loading="lazy" 
                   src={STORY_SLIDES[activeStep].image} 
                   alt={STORY_SLIDES[activeStep].title} 
                   className="story-main-img"
@@ -143,25 +112,6 @@ export function TransformationReveal() {
           </div>
         </div>
 
-        {/* Clinical Case Comparisons Grid */}
-        <div className="clinical-cases-grid">
-          {CLINICAL_CASES.map((item) => (
-            <div key={item.title} className="clinical-case-card">
-              <div className="case-image-wrap">
-                <img src={item.image} alt={item.title} className="case-img" loading="lazy" />
-                <span className="case-badge-pill">{item.badge}</span>
-              </div>
-              <div className="case-card-body">
-                <span className="case-category">{item.category}</span>
-                <h4 className="case-title">{item.title}</h4>
-                <p className="case-notes"><strong>Protocol:</strong> {item.notes}</p>
-                <Link href="/book-appointment/" className="case-link">
-                  Consult Doctor About This Condition →
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

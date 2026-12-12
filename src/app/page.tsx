@@ -22,8 +22,8 @@ import { FAQSection } from '@/components/FAQSection';
 import { ContactQrPanel } from '@/components/ContactQrPanel';
 
 export const metadata: Metadata = meta(
-  'Dermatologist in South Bengaluru | Medicare Skin & Cosmetic Clinic',
-  'Personalised dermatology consultations for acne, pigmentation, hair loss, melasma, scars and laser care near Yelachenahalli Metro Station, South Bengaluru. Guided by Dr. (Mrs.) Sujay M (MBBS, DDVL).',
+  'Dermatologist in Yelachenahalli, Kanakapura Rd | Medicare',
+  'Skin, hair and nail treatment by Dr. Sujay M (MBBS, DDVL), near Yelachenahalli Metro, Kanakapura Road, Bengaluru. Call or WhatsApp +91 92428 55707.',
   '/'
 );
 
@@ -195,7 +195,7 @@ export default function Home() {
             <div className="booking-info-card">
               <div className="booking-info-top">
                 <div className="doctor-badge-row">
-                  <img
+                  <img loading="lazy"
                     src="/images/dr_sujaya.jpeg"
                     alt="Dr. (Mrs.) Sujay M"
                     className="doctor-avatar-img"
@@ -278,7 +278,7 @@ export default function Home() {
       {/* Interactive Concern Navigator: Clinical Guidance tailored to Indian Skin */}
       <InteractiveConcernNavigator />
 
-      {/* Transformation Reveal Story Slider (using provided slide img) */}
+      {/* How treatment is planned */}
       <TransformationReveal />
 
       {/* Patient Experiences matching User Reference Image 2 */}
@@ -311,7 +311,7 @@ export default function Home() {
                   background: '#F3F4F6',
                 }}
               >
-                <img
+                <img loading="lazy"
                   src={c.image}
                   alt={`${c.name} Care at Medicare Skin Clinic`}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -356,7 +356,7 @@ export default function Home() {
                         background: '#F8F6F2',
                       }}
                     >
-                      <img
+                      <img loading="lazy"
                         src={imgInfo.image}
                         alt={imgInfo.alt}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -425,7 +425,7 @@ export default function Home() {
         <div className="cards three" style={{ marginTop: '28px' }}>
           <div className="card">
             <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', height: '180px' }}>
-              <img
+              <img loading="lazy"
                 src="/images/q_switched_procedure.jpg"
                 alt="Q-Switched Nd:YAG Laser Melasma Procedure"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -434,16 +434,16 @@ export default function Home() {
             <span className="eyebrow-pill">PIGMENTATION &amp; MELASMA</span>
             <h3 style={{ marginTop: '8px' }}>Q-Switched Nd:YAG Laser</h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: '6px' }}>
-              Dual wavelength (1064nm / 532nm) photoacoustic precision targeting dermal melanin without thermal tissue damage, safe for Indian complexions.
+              Dual wavelength (1064nm / 532nm) photoacoustic precision targeting pigment, with settings adjusted for your skin type.
             </p>
-            <div style={{ marginTop: '14px', fontSize: '0.78rem', fontWeight: 700, color: 'var(--magenta)' }}>
-              Melasma &amp; Freckles · Minimal Downtime
+            <div style={{ marginTop: '14px', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--magenta)' }}>
+              Freckles &amp; selected pigmentation
             </div>
           </div>
 
           <div className="card">
             <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', height: '180px' }}>
-              <img
+              <img loading="lazy"
                 src="/images/hydrafacial_procedure.jpg"
                 alt="Medical-Grade HydraFacial Procedure"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -454,14 +454,14 @@ export default function Home() {
             <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: '6px' }}>
               Multi-step vortex suction extraction with medical-grade hyaluronic acid and antioxidant infusion to clarify congested pores.
             </p>
-            <div style={{ marginTop: '14px', fontSize: '0.78rem', fontWeight: 700, color: 'var(--magenta)' }}>
-              Deep Exfoliation · Instant Hydration
+            <div style={{ marginTop: '14px', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--magenta)' }}>
+              Exfoliation · Hydration
             </div>
           </div>
 
           <div className="card">
             <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', height: '180px' }}>
-              <img
+              <img loading="lazy"
                 src="/images/laser_device_console.jpg"
                 alt="Microneedling RF Device Console"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -472,7 +472,7 @@ export default function Home() {
             <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: '6px' }}>
               Gold-plated insulated micro-electrodes delivering fractional radiofrequency into deep dermis to rebuild collagen and lift pitted acne scars.
             </p>
-            <div style={{ marginTop: '14px', fontSize: '0.78rem', fontWeight: 700, color: 'var(--magenta)' }}>
+            <div style={{ marginTop: '14px', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--magenta)' }}>
               Atrophic Scars · Pore Tightening
             </div>
           </div>

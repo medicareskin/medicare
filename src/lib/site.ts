@@ -13,6 +13,8 @@ export const site = {
   qualification: "MBBS, DDVL",
   mapSearch: "Medicare Skin Cosmetic Clinic Jyothi Layout Yelachenahalli Bengaluru",
   whatsappDirectUrl: "https://wa.me/919242855707",
+  googleReviewsUrl: "https://www.google.com/maps?cid=13339308734151430524",
+  instagramUrl: "https://www.instagram.com/medicareskinclinic/",
   mapsDirectUrl: "https://maps.app.goo.gl/TTGt4iiiH5ijTBiE7?g_st=ac",
   kmcRegistration: "63284 (Karnataka Medical Council)",
   reviewTimestamp: "2026-12-08T15:55:00+05:30",

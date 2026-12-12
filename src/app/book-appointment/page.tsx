@@ -1,7 +1,8 @@
+import { MapOnTap } from '@/components/MapOnTap';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { meta } from '@/lib/metadata';
-import { site, mapUrl, mapEmbedUrl, waLink } from '@/lib/site';
+import { site, mapUrl, waLink } from '@/lib/site';
 import { BookingForm } from '@/components/BookingForm';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { ContactQrPanel } from '@/components/ContactQrPanel';
@@ -170,16 +171,7 @@ export default function BookingPage() {
 
               {/* Embedded Google Map */}
               <div className="sidebar-map-wrap">
-                <iframe
-                  title="Medicare Skin Clinic Google Map Location"
-                  src={mapEmbedUrl}
-                  width="100%"
-                  height="220"
-                  style={{ border: 0, borderRadius: '12px' }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <MapOnTap height={220} />
               </div>
 
               <div className="sidebar-map-actions">

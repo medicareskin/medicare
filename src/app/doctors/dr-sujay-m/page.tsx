@@ -1,6 +1,7 @@
+import { MapOnTap } from '@/components/MapOnTap';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site, waLink, mapUrl, mapEmbedUrl } from '@/lib/site';
+import { site, waLink, mapUrl } from '@/lib/site';
 import { meta, physicianEntity, jsonLd } from '@/lib/metadata';
 import { CTA } from '@/components/Elements';
 import { ClinicalTrustMetrics } from '@/components/ClinicalTrustMetrics';
@@ -15,11 +16,11 @@ export const metadata: Metadata = meta(
 const CLINICAL_SPECIALTIES = [
   {
     title: 'Acne & Pitted Scar Revision',
-    desc: 'Medical comedone extraction, chemical peels, and subcision with Microneedling RF (MNRF) calibrated for acne scars without post-inflammatory hyperpigmentation.'
+    desc: 'Medical comedone extraction, chemical peels, and subcision with Microneedling RF (MNRF) with settings adjusted to lower the risk of post-inflammatory hyperpigmentation.'
   },
   {
     title: 'Melasma & Resistant Pigmentation',
-    desc: 'Deep dermal melanin targeting using US FDA Q-Switched Nd:YAG laser toning combined with clinician-prescribed tyrosinase inhibitors.'
+    desc: 'Prescription creams, sun protection, peels and Q-switched Nd:YAG laser where suitable. Melasma can be controlled but often returns.'
   },
   {
     title: 'Hair Fall & Follicle Diagnostics',
@@ -218,14 +219,7 @@ export default function DoctorPage() {
           </div>
 
           <div className="embedded-map-card">
-            <iframe
-              title="Medicare Skin &amp; Cosmetic Clinic Google Map Location"
-              src={mapEmbedUrl}
-              className="embedded-map-iframe"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <MapOnTap className="embedded-map-iframe" />
             <div className="map-floating-overlay">
               <div className="map-overlay-info">
                 <span className="map-overlay-title">Medicare Skin &amp; Cosmetic Clinic</span>

@@ -127,7 +127,7 @@ export default async function ArticlePage({
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '12px' }}>
           <span
             style={{
-              fontSize: '0.75rem',
+              fontSize: '0.8125rem',
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
@@ -187,7 +187,7 @@ export default async function ArticlePage({
               style={{ width: '100%', height: 'auto', maxHeight: '420px', objectFit: 'cover', display: 'block' }}
             />
             {article.imageAlt && (
-              <div style={{ padding: '8px 16px', background: '#F9FAFB', fontSize: '0.8rem', color: '#6B7280', borderTop: '1px solid #E5E7EB' }}>
+              <div style={{ padding: '8px 16px', background: '#F9FAFB', fontSize: '0.8125rem', color: '#6B7280', borderTop: '1px solid #E5E7EB' }}>
                 Clinical Visual: {article.imageAlt} &bull; Medicare Skin Clinic Bengaluru
               </div>
             )}

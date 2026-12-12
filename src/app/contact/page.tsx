@@ -1,6 +1,7 @@
+import { MapOnTap } from '@/components/MapOnTap';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site, mapUrl, mapEmbedUrl, waLink } from '@/lib/site';
+import { site, mapUrl, waLink } from '@/lib/site';
 import { meta } from '@/lib/metadata';
 import { ContactQrPanel } from '@/components/ContactQrPanel';
 
@@ -64,14 +65,7 @@ export default function Contact() {
         </div>
 
         <div className="embedded-map-card">
-          <iframe
-            title="Medicare Skin &amp; Cosmetic Clinic Google Map Location"
-            src={mapEmbedUrl}
-            className="embedded-map-iframe"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+          <MapOnTap className="embedded-map-iframe" />
           <div className="map-floating-overlay">
             <div className="map-overlay-info">
               <span className="map-overlay-title">Medicare Skin &amp; Cosmetic Clinic</span>

@@ -503,9 +503,9 @@ export const treatments: Treatment[] = [
       'Infusion of hyaluronic acid, antioxidants, and protective peptides',
     ],
     benefits: [
-      'Noticeable instant radiance and refined skin texture',
+      'Skin may look smoother and more hydrated for a short time',
       'Gentle blackhead and pore clearing',
-      'Zero required downtime—resume normal activities immediately',
+      'Most people return to normal activities the same day',
     ],
     risks: [
       'Mild temporary redness lasting 15 to 30 minutes',

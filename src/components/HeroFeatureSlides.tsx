@@ -85,12 +85,12 @@ const FEATURE_SLIDES: SlideItem[] = [
   {
     id: 'laser-hair',
     category: 'Laser Care',
-    badge: 'US-FDA DIODE',
+    badge: 'DIODE LASER',
     badgeBg: '#4F46E5',
     line1: 'Stop waxing & shaving.',
-    line2: 'Long-term smooth skin.',
+    line2: 'Long-term hair reduction.',
     image: '/images/slide_laser_new.jpg',
-    pillTitle: 'US-FDA Laser Reduction',
+    pillTitle: 'Laser Hair Reduction',
     pillPrice: 'Starts at ₹1999',
     href: '/treatments/laser/laser-hair-reduction/',
     glassColor: 'rgba(20, 24, 40, 0.88)',
@@ -122,7 +122,7 @@ const FEATURE_SLIDES: SlideItem[] = [
     image: '/images/slide_peel_new.jpg',
     pillTitle: 'Medical Chemical Peels',
     pillPrice: 'Starts at ₹1800',
-    href: '/treatments/aesthetics/chemical-peels/',
+    href: '/treatments/skin/chemical-peels/',
     glassColor: 'rgba(38, 22, 16, 0.88)',
     accentBtnColor: '#D97706',
     objectPosition: 'center top'
@@ -323,7 +323,7 @@ export function HeroFeatureSlides({ asHero = true }: HeroFeatureSlidesProps) {
             </div>
           </Link>
 
-          {/* Tile 2: 100% Doctor-Led Care */}
+          {/* Tile 2: Doctor-led care */}
           <Link href="/doctors/dr-sujay-m/" className="quick-action-tile">
             <div className="action-tile-icon-box icon-green">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -331,7 +331,7 @@ export function HeroFeatureSlides({ asHero = true }: HeroFeatureSlidesProps) {
               </svg>
             </div>
             <div className="action-tile-text">
-              <strong className="action-tile-title">100% Doctor-Led</strong>
+              <strong className="action-tile-title">Doctor-led care</strong>
               <span className="action-tile-sub">Evaluated by Dr. Sujay M</span>
             </div>
             <div className="action-tile-arrow arrow-green" aria-hidden="true">

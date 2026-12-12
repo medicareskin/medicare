@@ -69,7 +69,7 @@ export default function BlogDirectoryPage() {
 
           {/* Blog Hero Header */}
           <header className="blog-header-block" style={{ marginBottom: '40px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(148, 40, 118, 0.08)', border: '1px solid rgba(148, 40, 118, 0.2)', padding: '6px 14px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 750, color: '#942876', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(148, 40, 118, 0.08)', border: '1px solid rgba(148, 40, 118, 0.2)', padding: '6px 14px', borderRadius: '999px', fontSize: '0.8125rem', fontWeight: 750, color: '#942876', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
               <span>✦</span>
               <span>CLINICAL BEAUTY &amp; SKIN SCIENCE</span>
             </div>
@@ -142,7 +142,7 @@ export default function BlogDirectoryPage() {
                           backdropFilter: 'blur(8px)',
                           padding: '4px 12px',
                           borderRadius: '999px',
-                          fontSize: '0.74rem',
+                          fontSize: '0.8125rem',
                           fontWeight: 700,
                           letterSpacing: '0.04em',
                           textTransform: 'uppercase'
@@ -155,7 +155,7 @@ export default function BlogDirectoryPage() {
 
                   {/* Card Content */}
                   <div style={{ padding: '24px 22px 16px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.78rem', color: '#8C7E99', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.8125rem', color: '#8C7E99', marginBottom: '10px' }}>
                       <span>{post.published}</span>
                       <span>•</span>
                       <span>{post.readingTime}</span>
@@ -178,7 +178,7 @@ export default function BlogDirectoryPage() {
 
                 {/* Footer Action */}
                 <div style={{ padding: '14px 22px 20px', borderTop: '1px solid #F5EEF3', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#7E1660', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.8125rem', color: '#7E1660', fontWeight: 600 }}>
                     By {post.author.replace(/,.*$/, '')}
                   </span>
 

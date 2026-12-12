@@ -1,6 +1,7 @@
+import { MapOnTap } from '@/components/MapOnTap';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site, mapUrl, mapEmbedUrl } from '@/lib/site';
+import { site, mapUrl } from '@/lib/site';
 import { meta, jsonLd, clinicEntity } from '@/lib/metadata';
 import { ContactStrip } from '@/components/Elements';
 import { ContactQrPanel } from '@/components/ContactQrPanel';
@@ -28,14 +29,7 @@ export default function ClinicLocation() {
 
       <div className="two-cols align-center" style={{ gap: '48px', marginBottom: '48px' }}>
         <div className="embedded-map-card">
-          <iframe
-            title="Medicare Skin Clinic Google Map"
-            src={mapEmbedUrl}
-            className="embedded-map-iframe"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+          <MapOnTap className="embedded-map-iframe" />
           <div className="map-floating-overlay">
             <div className="map-overlay-info">
               <span className="map-overlay-title">Medicare Skin &amp; Cosmetic Clinic</span>
@@ -79,7 +73,7 @@ export default function ClinicLocation() {
       <div className="section short">
         <h2>Dermatology &amp; Aesthetic Care</h2>
         <p style={{ color: 'var(--muted)', maxWidth: '780px', margin: '8px 0 24px' }}>
-          Consult with Dr. (Mrs.) Sujay M (MBBS, DDVL) for <Link href="/treatments/skin/acne-treatment/">acne care &amp; scar revision</Link>, <Link href="/treatments/skin/pigmentation-treatment/">melasma &amp; Q-switched laser toning</Link>, <Link href="/treatments/hair/hair-loss-treatment/">trichoscopy &amp; hair thinning</Link>, or <Link href="/treatments/laser/laser-hair-reduction/">US FDA laser hair reduction</Link>.
+          Consult with Dr. (Mrs.) Sujay M (MBBS, DDVL) for <Link href="/treatments/skin/acne-treatment/">acne care &amp; scar revision</Link>, <Link href="/treatments/skin/pigmentation-treatment/">melasma &amp; Q-switched laser toning</Link>, <Link href="/treatments/hair/hair-loss-treatment/">trichoscopy &amp; hair thinning</Link>, or <Link href="/treatments/laser/laser-hair-reduction/">laser hair reduction</Link>.
         </p>
         <ContactStrip />
         <div style={{ marginTop: '28px' }}>

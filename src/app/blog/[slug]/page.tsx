@@ -126,7 +126,7 @@ export default async function BlogPostDetailPage({
                 border: '1px solid rgba(148, 40, 118, 0.2)',
                 borderRadius: '999px',
                 padding: '5px 14px',
-                fontSize: '0.78rem',
+                fontSize: '0.8125rem',
                 fontWeight: 700,
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
@@ -284,7 +284,7 @@ export default async function BlogPostDetailPage({
             </div>
 
             <div style={{ flex: 1, minWidth: '260px' }}>
-              <span style={{ fontSize: '0.76rem', color: '#942876', fontWeight: 750, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '0.8125rem', color: '#942876', fontWeight: 750, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                 REVIEWED BY CONSULTING DERMATOLOGIST
               </span>
               <h3 style={{ fontSize: '1.25rem', color: '#2B1B4D', margin: '4px 0 6px', fontWeight: 750 }}>

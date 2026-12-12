@@ -50,7 +50,7 @@ const TREATMENTS_DATA: TreatmentCard[] = [
     description: 'Medical-grade dermatological peels tailored to treat hyperpigmentation, melasma, sun damage, and dull skin; the number of sessions depends on the peel and your skin.',
     feature1: 'Glycolic, Salicylic & Yellow peels',
     feature2: 'Evens skin tone & unclogs pores',
-    href: '/treatments/aesthetics/chemical-peels/',
+    href: '/treatments/skin/chemical-peels/',
     image: '/images/slide_peel_new.jpg'
   },
   {
@@ -59,10 +59,10 @@ const TREATMENTS_DATA: TreatmentCard[] = [
     badge: 'Anti-Aging',
     badgeBg: '#9333EA',
     title: 'Botox & Dermal Fillers',
-    description: "Expert non-surgical facial sculpting to soften crow's feet, forehead furrows, and restore youthful volume to cheeks, lips, and smile lines.",
+    description: "Anti-wrinkle injections for crow's feet and forehead lines, and fillers for volume in the cheeks, lips and smile lines. The effect is temporary.",
     feature1: 'Doses and risks explained before treatment',
     feature2: 'Done by Dr. Sujay M (MBBS, DDVL)',
-    href: '/treatments/aesthetics/skin-tightening/',
+    href: '/treatments/aesthetics/dermal-fillers/',
     image: '/images/imageye___-_imgi_9_skin-tightening-01.webp'
   },
   {
@@ -74,7 +74,7 @@ const TREATMENTS_DATA: TreatmentCard[] = [
     description: 'High-intensity focused ultrasound and radiofrequency technologies that activate deep collagen remodeling to firm loose skin and sharpen the jawline.',
     feature1: 'Tightens jowls, neck & cheeks',
     feature2: 'No cuts; mild redness or tenderness for a few days is common',
-    href: '/treatments/aesthetics/skin-tightening/',
+    href: '/treatments/aesthetics/mnrf/',
     image: '/images/slide_scar_model_new.jpg'
   },
   {
@@ -83,9 +83,9 @@ const TREATMENTS_DATA: TreatmentCard[] = [
     badge: 'Clinical Dermatology',
     badgeBg: '#0D9488',
     title: 'Vitiligo Surgery & Therapy',
-    description: 'Comprehensive medical therapy, targeted phototherapy, and specialized surgical punch grafting for stable vitiligo patches to restore natural skin pigmentation.',
+    description: 'Comprehensive medical therapy, targeted phototherapy, and specialized surgical punch grafting for stable vitiligo patches to bring back colour where possible.',
     feature1: 'Punch grafting for stable patches',
-    feature2: 'Evidence-based repigmentation plans',
+    feature2: 'Suits stable patches only; results vary',
     href: '/treatments/medical-dermatology/vitiligo/',
     image: '/images/imageye___-_imgi_21_Vitiligo.webp'
   },
@@ -145,7 +145,7 @@ const TREATMENTS_DATA: TreatmentCard[] = [
     title: 'Fungal & Bacterial Infections',
     description: 'Diagnosis and a full course of treatment for ringworm, folliculitis and candida, with advice to stop them coming back.',
     feature1: 'Ringworm, folliculitis & candidiasis',
-    feature2: 'Prevents chronic flare-ups',
+    feature2: 'Advice to stop it coming back',
     href: '/treatments/medical-dermatology/skin-allergies/',
     image: '/images/cat_medical_dermatology.jpg'
   },
@@ -177,10 +177,10 @@ export function SpecializedClinicalCare() {
         <div className="section-head center">
           <span className="eyebrow-pill">SPECIALIZED CLINICAL CARE</span>
           <h2 className="section-title">
-            Advanced Treatments for Radiant Skin &amp; Healthy Hair
+            Skin, hair and laser treatments
           </h2>
           <p className="hero-lede center-block">
-            From stubborn acne scars and unwanted hair reduction to hair fall reversal and non-surgical facial rejuvenation, Dr. Sujay M crafts science-backed clinical protocols that yield real results.
+            Each treatment page explains who it suits, the usual number of sessions, downtime and risks. Dr. Sujay M confirms what is right for you after an examination.
           </p>
         </div>
 

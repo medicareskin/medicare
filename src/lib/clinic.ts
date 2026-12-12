@@ -38,8 +38,8 @@ export const verifiedGeo = process.env.CLINIC_LATITUDE && process.env.CLINIC_LON
   latitude: Number(process.env.CLINIC_LATITUDE),
   longitude: Number(process.env.CLINIC_LONGITUDE)
 } : {
-  latitude: 12.8953,
-  longitude: 77.5684
+  latitude: 12.8943407,
+  longitude: 77.5712319
 };
 
 // Add official clinic hours once checked.

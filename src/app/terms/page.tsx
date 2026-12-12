@@ -26,7 +26,7 @@ export default function TermsPage() {
           <span 
             style={{
               display: 'inline-block',
-              fontSize: '0.78rem',
+              fontSize: '0.8125rem',
               fontWeight: 750,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',

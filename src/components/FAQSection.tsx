@@ -22,7 +22,7 @@ const FAQS: FaqItem[] = [
     num: '02',
     question: 'What is HydraFacial and how does it differ from a regular beauty parlour facial?',
     answer:
-      'HydraFacial is a medical device treatment combining vortex vacuum suction, gentle chemical exfoliation, extraction, and concentrated antioxidant-peptide infusion. Unlike salon facials that involve manual steaming and physical pinching that can cause micro-tears or broken capillaries, HydraFacial uses calibrated fluidics to purify pores and restore dewy hydration with zero downtime.'
+      'HydraFacial is a medical device treatment combining vortex vacuum suction, gentle chemical exfoliation, extraction, and concentrated antioxidant-peptide infusion. Unlike salon facials that involve manual steaming and physical pinching that can cause micro-tears or broken capillaries, HydraFacial uses calibrated fluidics to purify pores and restore dewy hydration with minimal social downtime.'
   },
   {
     id: 'faq-3',
@@ -43,14 +43,14 @@ const FAQS: FaqItem[] = [
     num: '05',
     question: 'How does Growth Factor Therapy (GFT) treat severe hair fall?',
     answer:
-      'GFT concentrates natural autologous growth factors from your own blood plasma and micro-infuses them into dormant hair follicles, halting shedding and triggering thick hair shaft regrowth within 3 to 4 clinical sessions.'
+      'Growth factor therapy uses growth factors concentrated from your own blood and can help some types of hair thinning. Dr. Sujay first finds the cause of hair fall (with blood tests if needed) and tells you whether it suits you. Results, if any, take months.'
   },
   {
     id: 'faq-6',
     num: '06',
     question: 'Do I need a prior appointment before visiting Medicare Skin Clinic?',
     answer:
-      'While walk-ins are accommodated based on doctor availability, prior booking via our website or WhatsApp (+91 92428 55707) is strongly recommended to eliminate waiting times and guarantee your dedicated consultation slot with Dr. Sujay M.'
+      'While walk-ins are accommodated based on doctor availability, prior booking via our website or WhatsApp (+91 92428 55707) is recommended to reduce waiting time and reserve a consultation slot with Dr. Sujay M.'
   }
 ];
 

@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
           <span 
             style={{
               display: 'inline-block',
-              fontSize: '0.78rem',
+              fontSize: '0.8125rem',
               fontWeight: 750,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
@@ -123,10 +123,28 @@ export default function PrivacyPolicyPage() {
             </div>
           </section>
 
+          <section style={{ marginBottom: '32px' }}>
+            <h2 style={{ fontSize: '1.28rem', color: '#2B1B4D', marginBottom: '10px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ color: '#942876' }}>5.</span> Who Else Processes Your Data
+            </h2>
+            <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: 0 }}>
+              Service providers process booking details on our behalf: our website host and database provider, and Cloudflare Turnstile for spam protection. If you choose to message us on WhatsApp, or open the Google map on this site, those services receive your data under their own privacy policies.
+            </p>
+          </section>
+
+          <section style={{ marginBottom: '32px' }}>
+            <h2 style={{ fontSize: '1.28rem', color: '#2B1B4D', marginBottom: '10px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ color: '#942876' }}>6.</span> Your Rights
+            </h2>
+            <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: 0 }}>
+              You can ask what details we hold about you, correct them, ask us to delete them, or withdraw your consent at any time by calling or emailing us. Medical records of patients are kept for as long as the law requires.
+            </p>
+          </section>
+
           {/* Section 5 */}
           <section style={{ marginBottom: '16px' }}>
             <h2 style={{ fontSize: '1.28rem', color: '#2B1B4D', marginBottom: '10px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ color: '#942876' }}>5.</span> Clinic Contact &amp; Grievance Officer
+              <span style={{ color: '#942876' }}>7.</span> Clinic Contact &amp; Grievance Officer
             </h2>
             <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: '0 0 12px' }}>
               For any questions regarding patient privacy, data retention, or updating your records, contact our clinic administration:
@@ -135,7 +153,9 @@ export default function PrivacyPolicyPage() {
               <div><strong>Clinic:</strong> Medicare Skin &amp; Cosmetic Clinic</div>
               <div><strong>Physician:</strong> Dr. (Mrs.) Sujay M (MBBS, DDVL)</div>
               <div><strong>Telephone:</strong> {site.phoneDisplay}</div>
-              <div><strong>Location:</strong> 1st Floor, Opp. Yelachenahalli Metro Station, Kanakapura Main Road, South Bengaluru - 560078</div>
+              <div><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></div>
+              <div><strong>Address:</strong> {site.address}</div>
+              <div><strong>Last updated:</strong> 12 December 2026</div>
             </div>
           </section>
         </div>
