@@ -9083,6 +9083,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     scroll-behavior: smooth;
   }
 
+  /* Prevent iOS Safari auto-zoom on form inputs and ensure >= 44px tap targets */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .btn,
+  .button,
+  .care-tab-btn,
+  .btn-book-treatment {
+    min-height: 44px;
+  }
+
   .specialized-care-tabs {
     display: flex;
     flex-wrap: nowrap;
