@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { articles } from '@/lib/articles';
+import { articles, articleModified, formatArticleDate } from '@/lib/articles';
 import { meta, jsonLd } from '@/lib/metadata';
 import { site } from '@/lib/site';
 
@@ -11,7 +11,9 @@ export const metadata: Metadata = meta(
 );
 
 export default function BlogDirectoryPage() {
-  const blogList = articles.filter((a) => a.approved);
+  const blogList = articles
+    .filter((a) => a.approved)
+    .sort((a, b) => articleModified(b).localeCompare(articleModified(a)) || b.published.localeCompare(a.published));
 
   const blogSchema = {
     '@context': 'https://schema.org',
@@ -40,7 +42,8 @@ export default function BlogDirectoryPage() {
       description: post.summary,
       url: `${site.url}/blog/${post.slug}/`,
       datePublished: post.published,
-      dateModified: post.reviewed,
+      dateModified: articleModified(post),
+      ...(post.image ? { image: `${site.url}${post.image}` } : {}),
       author: {
         '@type': 'Person',
         name: post.author || 'Dr. (Mrs.) Sujay M',
@@ -156,7 +159,7 @@ export default function BlogDirectoryPage() {
                   {/* Card Content */}
                   <div style={{ padding: '24px 22px 16px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.8125rem', color: '#8C7E99', marginBottom: '10px' }}>
-                      <span>{post.published}</span>
+                      <time dateTime={articleModified(post)}>Updated {formatArticleDate(articleModified(post))}</time>
                       <span>•</span>
                       <span>{post.readingTime}</span>
                     </div>

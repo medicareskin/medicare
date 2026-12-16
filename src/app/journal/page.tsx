@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { articles } from '@/lib/articles';
+import { articles, articleModified, formatArticleDate } from '@/lib/articles';
 import { meta } from '@/lib/metadata';
 import { indexingEnabled } from '@/lib/site';
 
@@ -97,8 +97,8 @@ export default function JournalPage() {
                       <p style={{ margin: 0, fontSize: '0.8125rem', fontWeight: 600, color: '#1F2937' }}>
                         {article.author || 'Dr. (Mrs.) Sujay M'}
                       </p>
-                      <time dateTime={article.published} style={{ fontSize: '0.8125rem', color: '#9CA3AF' }}>
-                        Updated: {article.published || '16 November 2026'}
+                      <time dateTime={articleModified(article)} style={{ fontSize: '0.8125rem', color: '#9CA3AF' }}>
+                        Updated: {formatArticleDate(articleModified(article))}
                       </time>
                     </div>
                     <Link

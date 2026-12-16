@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { articles } from '@/lib/articles';
+import { articles, articleModified, formatArticleDate } from '@/lib/articles';
 import { meta, jsonLd } from '@/lib/metadata';
 import { site, indexingEnabled, waLink } from '@/lib/site';
 
@@ -16,7 +16,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const a = articles.find((art) => art.slug === slug);
-  return a ? meta(a.title, a.summary, `/blog/${slug}/`, a.approved) : {};
+  if (!a) return {};
+  const base = meta(a.title, a.summary, `/blog/${slug}/`, a.approved);
+  const image = a.image ? `${site.url}${a.image}` : undefined;
+  return {
+    ...base,
+    authors: [{ name: a.author, url: `${site.url}/doctors/dr-sujay-m/` }],
+    openGraph: {
+      ...base.openGraph,
+      type: 'article',
+      publishedTime: a.published,
+      modifiedTime: articleModified(a),
+      section: a.category,
+      ...(image ? { images: [{ url: image, alt: a.imageAlt || a.title }] } : {}),
+    },
+  };
 }
 
 export default async function BlogPostDetailPage({
@@ -31,31 +45,63 @@ export default async function BlogPostDetailPage({
     notFound();
   }
 
+  const pageUrl = `${site.url}/blog/${slug}/`;
+  const modified = articleModified(article);
+  const doctorId = `${site.url}/doctors/dr-sujay-m/#doctor`;
+
   const structuredGraph: Record<string, unknown>[] = [
     {
+      '@type': 'MedicalWebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: article.title,
+      inLanguage: 'en-IN',
+      lastReviewed: article.reviewed,
+      reviewedBy: { '@id': doctorId },
+      isPartOf: { '@id': `${site.url}/blog/#blog` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      mainEntity: { '@id': `${pageUrl}#article` },
+      ...(article.quickAnswer
+        ? { speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.article-quick-answer'] } }
+        : {})
+    },
+    {
       '@type': 'BlogPosting',
-      '@id': `${site.url}/blog/${slug}/#article`,
+      '@id': `${pageUrl}#article`,
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
       headline: article.title,
       description: article.summary,
-      url: `${site.url}/blog/${slug}/`,
-      datePublished: article.published || '2026-11-18',
-      dateModified: article.reviewed || '2026-11-18',
+      ...(article.quickAnswer ? { abstract: article.quickAnswer } : {}),
+      url: pageUrl,
+      datePublished: article.published,
+      dateModified: modified,
       inLanguage: 'en-IN',
+      articleSection: article.category,
+      ...(article.image
+        ? { image: { '@type': 'ImageObject', url: `${site.url}${article.image}`, caption: article.imageAlt || article.title } }
+        : {}),
       author: {
         '@type': 'Person',
+        '@id': doctorId,
         name: article.author || 'Dr. (Mrs.) Sujay M',
+        url: `${site.url}/doctors/dr-sujay-m/`,
         jobTitle: 'Consultant Dermatologist & Dermatosurgeon',
-        worksFor: {
-          '@type': 'MedicalClinic',
-          name: site.name
-        }
+        worksFor: { '@id': `${site.url}/#clinic` }
       },
       publisher: {
         '@type': 'MedicalClinic',
+        '@id': `${site.url}/#clinic`,
         name: site.name,
         url: site.url,
         logo: `${site.url}/images/imageye___-_imgi_1_cropped-Medicare-Logo.webp`
-      }
+      },
+      ...(article.references && article.references.length > 0
+        ? {
+            citation: article.references.map((r) =>
+              r.url ? { '@type': 'CreativeWork', name: r.title, url: r.url } : { '@type': 'CreativeWork', name: r.title }
+            )
+          }
+        : {})
     },
     {
       '@type': 'BreadcrumbList',
@@ -152,7 +198,15 @@ export default async function BlogPostDetailPage({
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', fontSize: '0.86rem', color: '#6B5E78', marginBottom: '24px' }}>
               <span>Authored by <strong>{article.author}</strong></span>
               <span>•</span>
-              <span>Published: {article.published}</span>
+              <span>Published <time dateTime={article.published}>{formatArticleDate(article.published)}</time></span>
+              <span>•</span>
+              {modified !== article.published && (
+                <>
+                  <span>Updated <time dateTime={modified}>{formatArticleDate(modified)}</time></span>
+                  <span>•</span>
+                </>
+              )}
+              <span>Medically reviewed <time dateTime={article.reviewed}>{formatArticleDate(article.reviewed)}</time></span>
               <span>•</span>
               <span>{article.readingTime}</span>
             </div>
@@ -169,6 +223,31 @@ export default async function BlogPostDetailPage({
               </div>
             )}
           </header>
+
+          {/* Quick Answer: the direct answer, first on the page, for readers and answer engines */}
+          {article.quickAnswer && (
+            <section
+              aria-labelledby="quick-answer-heading"
+              className="article-quick-answer"
+              style={{
+                background: '#FFFFFF',
+                border: '1px solid #EADEE7',
+                borderLeft: '4px solid #2B1B4D',
+                borderRadius: '16px',
+                padding: '22px 26px',
+                marginBottom: '20px',
+                boxShadow: '0 4px 16px rgba(43, 27, 77, 0.04)'
+              }}
+            >
+              <h2
+                id="quick-answer-heading"
+                style={{ fontSize: '0.85rem', color: '#2B1B4D', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 6px', fontWeight: 750 }}
+              >
+                Quick answer
+              </h2>
+              <p style={{ margin: 0, fontSize: '1.05rem', color: '#3A2B4C', lineHeight: 1.6 }}>{article.quickAnswer}</p>
+            </section>
+          )}
 
           {/* Summary Callout */}
           <div
@@ -255,7 +334,15 @@ export default async function BlogPostDetailPage({
               </strong>
               <ul style={{ margin: 0, paddingLeft: '18px', lineHeight: 1.55 }}>
                 {article.references.map((ref, idx) => (
-                  <li key={idx}>{ref.title}</li>
+                  <li key={idx}>
+                    {ref.url ? (
+                      <a href={ref.url} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+                        {ref.title}
+                      </a>
+                    ) : (
+                      ref.title
+                    )}
+                  </li>
                 ))}
               </ul>
             </div>

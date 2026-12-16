@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { articles } from '@/lib/articles';
+import { articles, articleModified, formatArticleDate } from '@/lib/articles';
 import { meta, jsonLd } from '@/lib/metadata';
 import { site, indexingEnabled } from '@/lib/site';
 
@@ -16,7 +16,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const a = articles.find((art) => art.slug === slug);
-  return a ? meta(a.title, a.summary, `/journal/${slug}/`, a.approved) : {};
+  // Same text as /blog/<slug>/: name the blog URL as canonical so the two copies do not compete.
+  return a ? meta(a.title, a.summary, `/blog/${slug}/`, a.approved) : {};
 }
 
 export default async function ArticlePage({
@@ -38,8 +39,9 @@ export default async function ArticlePage({
       headline: article.title,
       description: article.summary,
       url: `${site.url}/journal/${slug}/`,
-      datePublished: article.published || '2026-11-16',
-      dateModified: article.reviewed || '2026-11-16',
+      datePublished: article.published,
+      dateModified: articleModified(article),
+      lastReviewed: article.reviewed,
       inLanguage: 'en-IN',
       author: {
         '@type': 'Person',
@@ -171,7 +173,11 @@ export default async function ArticlePage({
           </div>
           <div style={{ color: '#D1D5DB' }}>|</div>
           <div>
-            <strong>Last Reviewed:</strong> {article.reviewed || '16 November 2026'}
+            <strong>Medically reviewed:</strong> <time dateTime={article.reviewed}>{formatArticleDate(article.reviewed)}</time>
+          </div>
+          <div style={{ color: '#D1D5DB' }}>|</div>
+          <div>
+            <strong>Updated:</strong> <time dateTime={articleModified(article)}>{formatArticleDate(articleModified(article))}</time>
           </div>
           <div style={{ color: '#D1D5DB' }}>|</div>
           <div>

@@ -11,7 +11,12 @@ export type Article = {
   readingTime: string;
   author: string;
   published: string;
+  /** Date of the doctor's medical review. Change only when the doctor re-reviews the post. */
   reviewed: string;
+  /** Date the text was last edited. */
+  updated?: string;
+  /** Short, direct answer to the post's main question, shown first (answer engines quote it). */
+  quickAnswer?: string;
   approved: boolean;
   image?: string;
   imageAlt?: string;
@@ -20,6 +25,19 @@ export type Article = {
   references?: { title: string; url?: string }[];
   faqs?: { question: string; answer: string }[];
 };
+
+/** Latest of published, reviewed and updated: the true dateModified. */
+export const articleModified = (a: Pick<Article, 'published' | 'reviewed' | 'updated'>) =>
+  [a.published, a.reviewed, a.updated].filter((d): d is string => Boolean(d)).sort().at(-1) ?? a.published;
+
+/** '2026-12-16' -> '16 December 2026' */
+export const formatArticleDate = (iso: string) =>
+  new Date(`${iso}T00:00:00+05:30`).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  });
 
 export const articles: Article[] = [
   {
@@ -32,6 +50,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Melasma keeps coming back because ultraviolet rays, visible light, heat and hormones keep switching pigment cells back on. Daily broad-spectrum sunscreen helps, and a tinted sunscreen with iron oxides also blocks the visible light that clear sunscreens miss. Treatment starts with calming, pigment-stabilising creams; gentle laser toning or mild peels are added only when suitable.',
     approved: true,
     image: '/images/q-switched-laser-pigmentation-treatment-bangalore.webp',
     imageAlt: 'Melasma and Sun Protection for Indian Skin Phototypes',
@@ -87,6 +108,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Flat brown or red marks left after a pimple are pigment changes (PIH), not scars, and they usually fade with sun protection, brightening creams or mild peels. Dents in the skin (rolling, boxcar or icepick scars) are lost collagen. Creams cannot lift them; they need procedures such as subcision, TCA CROSS or MNRF, chosen after an examination.',
     approved: true,
     image: '/images/imageye___-_imgi_11_acne-scar-treatment.webp',
     imageAlt: 'Acne Scars versus Post-Inflammatory Hyperpigmentation Marks',
@@ -132,6 +156,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Laser hair reduction can be used on Indian skin when the wavelength and settings suit darker skin. Longer wavelengths such as 808nm diode and 1064nm Nd:YAG pass the surface pigment more safely, and contact cooling protects the skin. Expect a course of about 6 to 8 sessions and long-term reduction, not permanent removal.',
     approved: true,
     image: '/images/imageye___-_imgi_12_Laser-Hair-Removal.webp',
     imageAlt: 'Clinical Laser Hair Reduction for Indian Skin Tones',
@@ -176,6 +203,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'A HydraFacial cleans pores and hydrates the skin with suction and treatment solutions, without the hot steam and manual squeezing of a salon facial, which can irritate sensitive or acne-prone skin. It suits dullness, blackheads and pre-event preparation, usually with little or no downtime. The glow is short-term and lasts a few weeks.',
     approved: true,
     image: '/images/hydrafacial_procedure.jpg',
     imageAlt: 'Medical-Grade HydraFacial Fluidic Infusion versus Salon Steaming',
@@ -217,6 +247,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'PRP and GFC both use growth factors from your own blood to support thinning hair. PRP uses platelets suspended in plasma; GFC activates the platelets first and collects only the released growth factors, aiming for a more consistent preparation. Direct comparisons are still limited, and either is usually combined with medical treatment after a scalp assessment.',
     approved: true,
     image: '/images/card_hair_fall.jpg',
     imageAlt: 'PRP vs GFC Growth Factor Concentration for Hair Regrowth',
@@ -261,6 +294,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Bengaluru winters bring low humidity and cool winds that pull water out of the skin, while hot showers and hard water strip its protective oils. To repair the barrier, use a soap-free cleanser, keep showers short and lukewarm, and apply a ceramide moisturiser within three minutes of drying. See a dermatologist if itching or eczema persists.',
     approved: true,
     image: '/images/cat_medical_dermatology.jpg',
     imageAlt: 'Winter Skin Barrier Repair and Xerosis Treatment in Bengaluru',
@@ -302,6 +338,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Subcision suits rolling scars, because it releases the fibrous bands that pull the skin down. MNRF suits boxcar and mixed scars, because it heats the deeper skin to build new collagen. Many people have more than one scar type, so the two are often combined in the same or staged sessions after an examination.',
     approved: true,
     image: '/images/acne_scar_treatment_new.jpg',
     imageAlt: 'Subcision versus MNRF for Atrophic Acne Scars',
@@ -343,6 +382,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Dandruff is fine, loose white flakes without redness. Seborrheic dermatitis has yellowish, greasy scales on red skin and can affect the eyebrows and the sides of the nose. Scalp psoriasis forms thick silvery plaques that often cross the hairline and may also affect elbows, knees or nails. Each needs different treatment, so a dermatologist examination matters.',
     approved: true,
     image: '/images/cat_hair_care.jpg',
     imageAlt: 'Dandruff versus Scalp Psoriasis and Seborrheic Dermatitis Diagnosis',
@@ -385,6 +427,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Start scar treatments such as MNRF or subcision 3 to 6 months before the wedding, because new collagen takes 60 to 90 days to mature. Finish laser hair reduction and laser toning 3 to 4 weeks before the first function. Avoid new peels in the last 10 days, and keep the final week for gentle hydration only.',
     approved: true,
     image: '/images/bridal_beauty_radiance.jpg',
     imageAlt: 'Pre-Bridal Clinical Dermatology Timeline in Bengaluru',
@@ -427,6 +472,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Hard water can make hair break, because calcium and magnesium coat and roughen the hair shaft and its alkaline pH can irritate the scalp. It does not destroy hair follicles. A widening parting, a receding hairline or hairs shedding with the white root attached point to true hair loss, which needs a dermatologist assessment.',
     approved: true,
     image: '/images/card_hair_fall.jpg',
     imageAlt: 'Bengaluru Hard Water and Hair Fall Dermatologist Solutions',
@@ -483,6 +531,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      "The cost per session depends on which procedure suits your scars (TCA CROSS, subcision, MNRF or laser toning) and how large an area is treated. This guide lists the clinic's estimated range for each. Most people need 3 to 5 sessions spaced 4 to 6 weeks apart, and the final plan and cost are confirmed at consultation.",
     approved: true,
     image: '/images/acne_scar_treatment_new.jpg',
     imageAlt: 'Acne Scar Treatment Cost in Bangalore Subcision MNRF Laser Pricing',
@@ -539,6 +590,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Dark circles have four main types: pigmented (excess melanin), vascular (visible blood vessels), structural (a hollow that casts a shadow) and mixed. Eye creams rarely change them, because they cannot replace lost volume or reach deeper pigment. Treatment depends on the type, so a dermatologist first checks which one you have.',
     approved: true,
     image: '/images/cat_skin_care.jpg',
     imageAlt: 'Under-Eye Dark Circles and Tear Trough Treatment in Bangalore',
@@ -592,6 +646,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Chemical peels suit surface pigment such as tan, dullness and post-acne marks, with 2 to 3 days of light flaking. Low-fluence Q-switched Nd:YAG laser toning suits deeper pigment and some melasma, without visible peeling. On Indian skin, low settings matter to avoid darkening. Pigment depth decides which fits, and some people alternate the two.',
     approved: true,
     image: '/images/melasma_consultation_new.jpg',
     imageAlt: 'Q-Switched Nd:YAG Laser vs Chemical Peels for Pigmentation',
@@ -648,6 +705,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-16',
+    updated: '2026-12-16',
+    quickAnswer:
+      'On Indian skin, superficial peels such as salicylic, glycolic, lactic or mandelic acid are the safer choice for pigmentation and post-acne marks; deep peels carry a high risk of scarring and patchy lightening. Strict sun protection and gentle care after each peel help stop the pigment from returning.',
     approved:false, // Editorial draft for clinical test validation & approval tracking
     image: '/images/medical_peel_glow.jpg',
     imageAlt: 'Chemical Peels for Melasma and Post-Acne Pigmentation',
@@ -689,6 +749,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-18',
+    updated: '2026-12-16',
+    quickAnswer:
+      "'Glass skin' is smooth, well-hydrated skin that reflects light evenly; it does not come from bleaching or heavy makeup. Apply hyaluronic acid to damp skin, seal it with a ceramide moisturiser, use a vitamin C serum in the morning and wear sunscreen daily. An in-clinic HydraFacial or gentle peel can add a short-term boost.",
     approved: true,
     image: '/images/glass_skin_radiance.jpg',
     imageAlt: 'Luminous Glass Skin Radiance and Skin Hydration',
@@ -748,6 +811,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-18',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Begin corrective treatment for scars or melasma about 6 months before the event, and start laser hair reduction 3 to 4 months before. In the final month, stop adding new active products and switch to gentle hydration. In the last 48 hours, skip steaming, waxing and scrubs.',
     approved: true,
     image: '/images/hero_editorial_passion_arch.jpg',
     imageAlt: 'Pre-Bridal Clinical Dermatology Beauty Countdown in Bengaluru',
@@ -800,6 +866,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-18',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Salon bleach only lightens fine facial hair, and its alkaline peroxide can irritate the skin and leave darker patches weeks later. A medical chemical peel uses buffered fruit or salicylic acids to remove dull surface cells, which evens tone and texture over time. On melanin-rich skin, a dermatologist-chosen peel is the safer option.',
     approved: true,
     image: '/images/medical_peel_glow.jpg',
     imageAlt: 'Medical Chemical Peels vs Salon Bleach for Radiant Skin',
@@ -850,6 +919,9 @@ export const articles: Article[] = [
     author: 'Dr. (Mrs.) Sujay M, MBBS, DDVL',
     published: '2026-11-18',
     reviewed: '2026-11-18',
+    updated: '2026-12-16',
+    quickAnswer:
+      'Shiny, healthy hair starts with a balanced scalp. Hard water leaves mineral deposits that roughen the hair, so a weekly chelating shampoo helps. For some types of thinning, growth factor concentrate (GFC), made from your own blood, may help alongside medical treatment. A scalp assessment comes first.',
     approved: true,
     image: '/images/radiant_hair_smile_woman.png',
     imageAlt: 'Scalp Hydration, Hair Glaze and Growth Factor Therapy in South Bengaluru',
