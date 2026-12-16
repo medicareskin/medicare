@@ -5,6 +5,7 @@ import { site, mapUrl } from '@/lib/site';
 import { meta, jsonLd, clinicEntity } from '@/lib/metadata';
 import { ContactStrip } from '@/components/Elements';
 import { ContactQrPanel } from '@/components/ContactQrPanel';
+import { areas } from '@/lib/areas';
 
 export const metadata: Metadata = meta(
   'Dermatologist Near Yelachenahalli Metro, South Bengaluru | Medicare Skin',
@@ -76,6 +77,15 @@ export default function ClinicLocation() {
           Consult with Dr. (Mrs.) Sujay M (MBBS, DDVL) for <Link href="/treatments/skin/acne-treatment/">acne care &amp; scar revision</Link>, <Link href="/treatments/skin/pigmentation-treatment/">melasma &amp; Q-switched laser toning</Link>, <Link href="/treatments/hair/hair-loss-treatment/">trichoscopy &amp; hair thinning</Link>, or <Link href="/treatments/laser/laser-hair-reduction/">laser hair reduction</Link>.
         </p>
         <ContactStrip />
+        <p style={{ marginTop: '24px', fontSize: '0.92rem' }}>
+          <strong>Directions from nearby areas:</strong>{' '}
+          {areas.map((a, i) => (
+            <span key={a.slug}>
+              {i > 0 && ' · '}
+              <Link href={`/locations/${a.slug}/`}>{a.name}</Link>
+            </span>
+          ))}
+        </p>
         <div style={{ marginTop: '28px' }}>
           <ContactQrPanel />
         </div>
