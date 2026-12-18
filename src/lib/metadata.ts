@@ -59,8 +59,12 @@ export const clinicEntity = {
   '@type': 'MedicalClinic',
   '@id': `${site.url}/#clinic`,
   name: site.name,
+  alternateName: ['Medicare Skin Clinic', 'ಮೆಡಿಕೇರ್ ಚರ್ಮ ಮತ್ತು ಕಾಸ್ಮೆಟಿಕ್ ಕ್ಲಿನಿಕ್'],
+  description: 'Dermatology clinic in Yelachenahalli, Kanakapura Main Road, Bengaluru, run by Dr. Sujay M (MBBS, DDVL). Diagnosis and treatment of skin, hair and nail conditions, and dermatologist-led cosmetic procedures.',
   url: site.url,
-  logo: `${site.url}/icon-512.png`,
+  logo: `${site.url}/brand/logo-512.png`,
+  isAcceptingNewPatients: true,
+  currenciesAccepted: 'INR',
   image: `${site.url}/images/clinic_location_facade.jpg`,
   telephone: site.phoneE164,
   email: site.email,
@@ -131,7 +135,21 @@ export const clinicEntity = {
     'PRP Hair Treatment',
     'Dermatology in South Bengaluru'
   ],
-  employee: { '@id': `${site.url}/doctors/dr-sujay-m/#doctor` }
+  employee: { '@id': `${site.url}/doctors/dr-sujay-m/#doctor` },
+  // Website Kit v2 schema-site-graph.json: services linked to their own pages.
+  availableService: [
+    ['MedicalTherapy', 'Skin allergy and itching treatment', '/treatments/medical-dermatology/skin-allergies/'],
+    ['MedicalTherapy', 'Acne treatment', '/treatments/skin/acne-treatment/'],
+    ['MedicalProcedure', 'Acne scar treatment', '/treatments/skin/acne-scar-treatment/'],
+    ['MedicalTherapy', 'Pigmentation and melasma treatment', '/treatments/skin/pigmentation-treatment/'],
+    ['MedicalTherapy', 'Hair fall treatment, including PRP', '/treatments/hair/hair-loss-treatment/'],
+    ['MedicalProcedure', 'Laser hair reduction', '/treatments/laser/laser-hair-reduction/'],
+    ['MedicalTherapy', 'Fungal infection treatment', '/treatments/medical-dermatology/fungal-infections/'],
+    ['MedicalTherapy', 'Dandruff and scalp treatment', '/treatments/hair/dandruff-scalp/'],
+    ['MedicalTherapy', 'Vitiligo treatment', '/treatments/medical-dermatology/vitiligo/'],
+    ['MedicalTherapy', 'Eczema and dermatitis treatment', '/treatments/medical-dermatology/eczema/'],
+    ['MedicalProcedure', 'Chemical peels', '/treatments/skin/chemical-peels/'],
+  ].map(([type, name, path]) => ({ '@type': type, name, url: `${site.url}${path}` }))
 };
 
 export function breadcrumbs(parts: { name: string; path: string }[]) {

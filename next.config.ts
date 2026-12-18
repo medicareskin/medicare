@@ -5,7 +5,6 @@ import type { NextConfig } from 'next';
 // from the kit's page plan (Google Business Profile, Ads, directories) never 404.
 const FIX_KIT_REDIRECTS: [string, string][] = [
   ['/dr-sujay-m', '/doctors/dr-sujay-m/'],
-  ['/fees', '/treatment-cost-guide/'],
   ['/skin-allergy-treatment', '/treatments/medical-dermatology/skin-allergies/'],
   ['/pigmentation-treatment', '/treatments/skin/pigmentation-treatment/'],
   ['/acne-treatment', '/treatments/skin/acne-treatment/'],

@@ -34,7 +34,9 @@ test('SEO preview index guard and metadata exist', () => {
 test('No fake social proof populated', () => {
   const home = file('src/app/page.tsx');
   assert.doesNotMatch(home, /4\.9\/5|500\+ reviews|1000\+ happy patients/);
-  assert.match(home, /VERIFIED|AUTHENTIC|REAL|CLINIC/);
+  // Reviews are a link to the Google Business Profile, never quoted ratings or counts (NMC, 6 Oct 2026).
+  assert.match(home, /links\.googleReviews/);
+  assert.doesNotMatch(home, /★|\b[1-5]\.\d\s*(stars?|\/\s*5)|\b\d[\d,]*\+\s*(patients|reviews)/i);
 });
 
 test('Draft medical articles are not indexed by default', () => {

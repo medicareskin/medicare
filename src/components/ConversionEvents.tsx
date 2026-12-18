@@ -31,9 +31,13 @@ function adsConversion() {
 }
 
 function whereIs(el: Element): string {
+  // Website Kit v2 (brand edition): bottom-right WhatsApp button and the phone menu.
+  if (el.closest('.ms-wa-fab')) return 'whatsapp_button';
+  if (el.closest('.ms-menu-panel')) return 'menu';
   if (el.closest('.mobile-actions, .action-bar, .medicare-mobile-bar')) return 'action_bar';
-  if (el.closest('header')) return 'header';
-  if (el.closest('footer')) return 'footer';
+  // Not every <header>: page sections have them too.
+  if (el.closest('.ms-site-header, body > header')) return 'header';
+  if (el.closest('.ms-site-footer, body > footer')) return 'footer';
   const section = el.closest('section[id]');
   return section ? section.id : 'page';
 }

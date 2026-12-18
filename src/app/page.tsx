@@ -1,508 +1,273 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { site, mapUrl, mapEmbedUrl, waLink } from '@/lib/site';
+import { site } from '@/lib/site';
 import { clinicEntity, physicianEntity, jsonLd, meta } from '@/lib/metadata';
-import { categories, treatments, treatmentPath } from '@/lib/treatments';
-import { CTA, SectionHeading } from '@/components/Elements';
-import { HeroFeatureSlides } from '@/components/HeroFeatureSlides';
-import { PremierHeroBanner } from '@/components/PremierHeroBanner';
-import { SpecializedClinicalCare } from '@/components/SpecializedClinicalCare';
-import { MedicareAdvantage } from '@/components/MedicareAdvantage';
-import { BookingForm } from '@/components/BookingForm';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { ConditionsCarousel } from '@/components/ConditionsCarousel';
-import { TransformationReveal } from '@/components/TransformationReveal';
-import { PatientExperiences } from '@/components/PatientExperiences';
-import { InteractiveConcernNavigator } from '@/components/InteractiveConcernNavigator';
-import { TreatmentCostPlanner } from '@/components/TreatmentCostPlanner';
-import { DoctorConsultingCard } from '@/components/DoctorConsultingCard';
-import { FacilityGallerySlider } from '@/components/FacilityGallerySlider';
-import { LocationSection } from '@/components/LocationSection';
-import { FAQSection } from '@/components/FAQSection';
-import { ContactQrPanel } from '@/components/ContactQrPanel';
+import { brandClinic, finderGroups, signatureTreatments, waHref } from '@/lib/brand-clinic';
+import { approvedFeeLabel } from '@/lib/pricing';
+import { Icon } from '@/components/brand/Icon';
+import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
+import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 
+/*
+ * Homepage, Website Kit v2 (brand edition), in the brand standard's order:
+ * hero > credentials > find your treatment > signature treatments > doctor >
+ * treatment plan > patient reviews (link) > visit > FAQ > booking band.
+ * Two sections differ from the brand standard to meet the NMC guidelines (6 Oct 2026):
+ * "Your treatment plan" replaces before/after photos, and the reviews section links to
+ * Google instead of quoting testimonials. No ratings, patient counts or "best" claims.
+ */
 export const metadata: Metadata = meta(
   'Dermatologist in Yelachenahalli, Kanakapura Rd | Medicare',
   'Skin, hair and nail treatment by Dr. Sujay M (MBBS, DDVL), near Yelachenahalli Metro, Kanakapura Road, Bengaluru. Call or WhatsApp +91 92428 55707.',
   '/'
 );
 
-const treatmentImages: Record<string, { image: string; alt: string }> = {
-  'acne-treatment': {
-    image: '/images/card_acne_pimples.jpg',
-    alt: 'Clinical Acne Treatment and Active Breakout Assessment at Medicare Skin',
+const FAQS: Faq[] = [
+  {
+    q: 'Do I need an appointment?',
+    a: <>Booking means you won&rsquo;t wait long. Walk-ins are seen when Dr. Sujay has a free slot. Call or WhatsApp <a href={brandClinic.phoneLink}>{brandClinic.phoneDisplay}</a>.</>,
+    text: `Booking means you won't wait long. Walk-ins are seen when Dr. Sujay has a free slot. Call or WhatsApp ${site.phoneDisplay}.`,
   },
-  'acne-scar-treatment': {
-    image: '/images/acne_scar_treatment_new.jpg',
-    alt: 'Fractional MNRF Microneedling Radiofrequency Acne Scar Remodeling',
+  {
+    q: 'How much does a consultation cost?',
+    a: <><ConsultationFee /> If you need a procedure, you get the number of sessions and the total cost before anything is done. <Link href="/fees/">Fees and sessions</Link></>,
+    text: 'If you need a procedure, you get the number of sessions and the total cost before anything is done. See the fees page for usual sessions and fees.',
   },
-  'melasma-treatment': {
-    image: '/images/melasma_consultation_new.jpg',
-    alt: 'Dermatologist Melasma Diagnosis and Dermoscopy Evaluation',
+  {
+    q: 'Are you open on Sundays?',
+    a: <>Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only. Please call or WhatsApp first.</>,
+    text: 'Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only. Please call or WhatsApp first.',
   },
-  'pigmentation-treatment': {
-    image: '/images/q-switched-laser-pigmentation-treatment-bangalore.webp',
-    alt: 'Q-Switched Nd:YAG Laser Pigmentation and Dark Spot Therapy',
+  {
+    q: 'How do I reach the clinic by metro?',
+    a: <>Get off at Yelachenahalli station on the Green Line. The clinic is near the back gate of Jyothi Kendriya Vidyalaya, about 2 minutes&rsquo; walk. <a href={brandClinic.map.placeUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>.</>,
+    text: "Get off at Yelachenahalli station on the Green Line. The clinic is near the back gate of Jyothi Kendriya Vidyalaya, about 2 minutes' walk.",
   },
-  'chemical-peels': {
-    image: '/images/medical_peel_glow.jpg',
-    alt: 'Dermatological Chemical Peels for Skin Texture and Congestion',
+  {
+    q: 'Can I ask a question on WhatsApp?',
+    a: <>Yes, for booking and general questions. To diagnose a problem or prescribe medicine, Dr. Sujay needs to examine you, so please book a consultation.</>,
+    text: 'Yes, for booking and general questions. To diagnose a problem or prescribe medicine, Dr. Sujay needs to examine you, so please book a consultation.',
   },
-  'hair-loss-treatment': {
-    image: '/images/card_hair_fall.jpg',
-    alt: 'Hair Loss and Thinning Assessment with Growth Factor Therapy',
+  {
+    q: 'What should I bring?',
+    a: <>The creams, soaps and medicines you use (or photos of their labels), and any old prescriptions or lab reports.</>,
+    text: 'The creams, soaps and medicines you use (or photos of their labels), and any old prescriptions or lab reports.',
   },
-};
+];
 
 export default function Home() {
-  const featured = treatments.filter((x) =>
-    ['acne-treatment', 'acne-scar-treatment', 'melasma-treatment', 'pigmentation-treatment', 'hair-loss-treatment', 'chemical-peels'].includes(x.slug)
-  );
-
-  const homepageSchema = {
+  const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       clinicEntity,
       physicianEntity,
-      {
-        '@type': 'WebSite',
-        '@id': `${site.url}/#website`,
-        url: site.url,
-        name: site.name,
-        description: 'Dermatologist-led skin, hair and aesthetic consultations in South Bengaluru near Yelachenahalli Metro Station.',
-        publisher: { '@id': `${site.url}/#clinic` }
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${site.url}/#faq`,
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Can Q-Switched laser safely treat melasma and dark spots on Indian skin?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes, when performed with low-fluence Nd:YAG protocols. Indian skin tones (Fitzpatrick IV–VI) have higher melanin content and can experience rebound darkening if treated with high heat. Dr. Sujay M utilizes calibrated sub-thermolytic energy parameters to gently shatter melanin clusters without heat buildup, backed by strict photoprotection protocols.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What is HydraFacial and how does it differ from a regular beauty parlour facial?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'HydraFacial is a medical device treatment combining vortex vacuum suction, gentle chemical exfoliation, extraction, and concentrated antioxidant-peptide infusion. Unlike salon facials that involve manual steaming and physical pinching that can cause micro-tears or broken capillaries, HydraFacial uses calibrated fluidics to purify pores and restore dewy hydration with minimal social downtime.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is laser hair reduction permanent, and does it suit Indian skin tones?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Laser hair reduction gives long-term reduction, not permanent removal. Most people need 6 to 8 sessions, and settings are adjusted for your skin type. Mild redness for a few hours is common; Dr. Sujay explains the risks for your skin before you decide.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What is the expected recovery time after Acne Scar Subcision?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Subcision combined with fractional microneedling RF may cause mild swelling or pinpoint redness for 24-48 hours. Most patients resume regular work and daily activities the very next day with broad-spectrum sunscreen and doctor-prescribed barrier recovery creams.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How does Growth Factor Therapy (GFT) treat severe hair fall?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Growth factor therapy uses growth factors concentrated from your own blood and can help some types of hair thinning. Dr. Sujay first finds the cause of hair fall (with blood tests if needed) and tells you whether it suits you. Results, if any, take months.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Do I need a prior appointment before visiting Medicare Skin Clinic?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'While walk-ins are accommodated based on doctor availability, prior booking via our website or WhatsApp (+91 92428 55707) is recommended to reduce waiting time and reserve a consultation slot with Dr. Sujay M.'
-            }
-          }
-        ]
-      }
-    ]
+      { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, inLanguage: 'en-IN', publisher: { '@id': `${site.url}/#clinic` } },
+      faqSchema(FAQS, `${site.url}/`),
+    ],
   };
+  const d = brandClinic.doctor;
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(homepageSchema) }}
-      />
+    <div className="ms">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 
-      {/* 1st Section: Specialised Dermatology Protocols & Checkups Hero Slide */}
-      <HeroFeatureSlides asHero={true} />
-
-      {/* 2nd Section: Clinic introduction (H1) */}
-      <PremierHeroBanner isH1={true} />
-
-      {/* 3rd Section: Meet Your Dermatologist Dr. Sujay M */}
-      <div id="doctor">
-        <DoctorConsultingCard asH1={false} showMiniNav={false} />
-      </div>
-
-      {/* 4th Section: Instant Consultation Booking & Doctor Assessment */}
-      <section className="homepage-booking-section" id="book-consultation">
-        <div className="container">
-          <div className="section-head center">
-            <span className="eyebrow-pill">REQUEST AN APPOINTMENT</span>
-            <h2 className="section-title">Request an appointment</h2>
-            <p className="hero-lede center-block">
-              Send your details and we call you back to confirm a time. Every consultation is with Dr. Sujay M (MBBS, DDVL), near Yelachenahalli Metro, Kanakapura Road.
+      {/* Hero. The arch holds a photograph of the clinic once the photo shoot is done
+          (kit G3). Never a doctor's photograph here (NMC, 6 Oct 2026). */}
+      <section className="ms-hero" aria-labelledby="hero-title">
+        <div className="ms-container ms-hero__grid">
+          <div className="ms-hero__text">
+            <p className="ms-eyebrow">Skin, hair &amp; aesthetic clinic</p>
+            <h1 className="ms-hero__title" id="hero-title">
+              Doctor-led dermatology. Naturally <em>refined</em> results.
+              <span className="ms-hero__place">Dermatologist in Yelachenahalli, Kanakapura Road, Bengaluru</span>
+            </h1>
+            <p className="ms-lead ms-hero__lead">
+              Skin, hair and nail care, and cosmetic procedures, by {d.name}, {d.qualifications}. Every treatment begins with a consultation and a plan in writing.
             </p>
+            <div className="ms-hero__actions" data-hide-fab>
+              <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
+              <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
+              <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp</a>
+            </div>
+            <ClinicStatus />
           </div>
+          <figure className="ms-hero__media">
+            <div className="ms-arch ms-arch--placeholder" role="img" aria-label="Photograph of the clinic (coming soon)" />
+          </figure>
+        </div>
+      </section>
 
-          {/* 4 Trust Value Pillars */}
-          <div className="booking-trust-pillars-row" aria-label="Clinical Quality Standards">
-            <div className="booking-trust-pillar">
-              <span className="pillar-badge-icon" aria-hidden="true">🛡️</span>
-              <div>
-                <strong>KMC Reg. No. 63284</strong>
-                <span>Karnataka Medical Council</span>
-              </div>
-            </div>
-            <div className="booking-trust-pillar">
-              <span className="pillar-badge-icon" aria-hidden="true">👩‍⚕️</span>
-              <div>
-                <strong>Senior Dermatologist</strong>
-                <span>MBBS, DDVL (BMC 2005)</span>
-              </div>
-            </div>
-            <div className="booking-trust-pillar">
-              <span className="pillar-badge-icon" aria-hidden="true">🎯</span>
-              <div>
-                <strong>Custom Tailored Care</strong>
-                <span>Formulated for Indian skin</span>
-              </div>
-            </div>
-            <div className="booking-trust-pillar">
-              <span className="pillar-badge-icon" aria-hidden="true">⚡</span>
-              <div>
-                <strong>Risks explained first</strong>
-                <span>Downtime and fees told before any procedure</span>
-              </div>
-            </div>
-          </div>
+      {/* Credentials strip: facts only, in place of a press strip. */}
+      <section className="ms-credentials" aria-label="About the clinic">
+        <div className="ms-container">
+          <dl className="ms-credentials__list">
+            <div className="ms-credentials__item"><dt className="ms-eyebrow">Qualifications</dt><dd>{d.qualifications}</dd></div>
+            <div className="ms-credentials__item"><dt className="ms-eyebrow">Trained at</dt><dd>{d.school}</dd></div>
+            <div className="ms-credentials__item"><dt className="ms-eyebrow">Qualified in</dt><dd>{d.practisingSince}</dd></div>
+            <div className="ms-credentials__item"><dt className="ms-eyebrow">Nearest metro</dt><dd>Yelachenahalli, 2&nbsp;minutes&rsquo; walk</dd></div>
+          </dl>
+        </div>
+      </section>
 
-          <div className="homepage-booking-grid">
-            {/* Left Column: Doctor Profile & Fast-Track Actions */}
-            <div className="booking-info-card">
-              <div className="booking-info-top">
-                <div className="doctor-badge-row">
-                  <img loading="lazy"
-                    src="/images/dr_sujaya.jpeg"
-                    alt="Dr. (Mrs.) Sujay M"
-                    className="doctor-avatar-img"
-                    width={62}
-                    height={62}
-                  />
-                  <div>
-                    <span className="info-card-eyebrow">CONSULTING DERMATOLOGIST</span>
-                    <h3 className="doctor-card-name">Dr. (Mrs.) Sujay M</h3>
-                    <p className="doctor-card-deg">MBBS, DDVL · 18+ Yrs Dedicated Practice</p>
-                  </div>
-                </div>
-
-                <div className="clinic-schedule-box">
-                  <h4 className="schedule-box-title">Consultation Schedule</h4>
-                  <div className="schedule-row">
-                    <span className="schedule-day">Monday – Saturday</span>
-                    <span className="schedule-time">10:30 AM – 1:30 PM &amp; 5:30 PM – 8:30 PM</span>
-                  </div>
-                  <div className="schedule-row">
-                    <span className="schedule-day">Sunday</span>
-                    <span className="schedule-time">10:30 AM – 1:00 PM (Prior Appt)</span>
-                  </div>
-                </div>
-
-                <div className="clinic-location-mini">
-                  <h4 className="schedule-box-title">Clinic Location &amp; Landmark</h4>
-                  <p className="location-text">
-                    Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078
+      {/* Find your treatment: Face, Skin, Body, Hair. Every concern links to its own page. */}
+      <section className="ms-section ms-tone-sand" id="treatments" aria-labelledby="treatments-title">
+        <div className="ms-container">
+          <header className="ms-section-head">
+            <p className="ms-eyebrow">Find your treatment</p>
+            <h2 id="treatments-title">What would you like help with?</h2>
+            <p>Choose a concern to see how it is treated, how many sessions it usually takes and what to expect.</p>
+          </header>
+          <div className="ms-finder">
+            {finderGroups.map((g, gi) => (
+              <div className="ms-finder__group" key={g.name}>
+                <h3>{g.name}</h3>
+                <ul className="ms-finder__list">
+                  {g.items.map((t) => (
+                    <li key={t.href}>
+                      <Link className="ms-finder__item" href={t.href}>
+                        <span className="ms-finder__name">{t.name}</span>
+                        <span className="ms-finder__desc">{t.desc}</span>
+                        <Icon name="chevron" className="ms-finder__go" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                {gi === finderGroups.length - 1 && (
+                  <p className="ms-finder__unsure">
+                    Not sure which applies? <a href="#book" data-concern="Not sure, general consultation">Book a general consultation</a>.
                   </p>
-                  <p className="landmark-badge">
-                    Directly Opp. Yelachenahalli Metro (Pillar 100)
-                  </p>
-                </div>
-              </div>
-
-              <div className="booking-quick-actions">
-                <div className="booking-actions-row">
-                  <a className="btn-call-compact" href={`tel:${site.phoneE164}`}>
-                    <span>Call {site.phoneDisplay}</span>
-                  </a>
-                  <a
-                    className="btn-wa-compact"
-                    href={waLink('Hello Medicare Skin, I would like to book a consultation with Dr. Sujay M.')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon size={16} color="#25D366" />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-                <a
-                  className="map-link-text"
-                  href={mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Directions on Google Maps →
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Interactive Booking Form */}
-            <div className="booking-form-col">
-              <BookingForm />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5th Section: Specialized Clinical Care (12 Advanced Treatments with Tabs) */}
-      <SpecializedClinicalCare />
-
-      {/* 6th Section: Seamless Care Pathway & The Medicare Advantage */}
-      <MedicareAdvantage />
-
-      {/* Health Conditions Carousel matching User Reference Image 5 */}
-      <ConditionsCarousel />
-
-      {/* Interactive Concern Navigator: Clinical Guidance tailored to Indian Skin */}
-      <InteractiveConcernNavigator />
-
-      {/* How treatment is planned */}
-      <TransformationReveal />
-
-      {/* Patient Experiences matching User Reference Image 2 */}
-      <PatientExperiences />
-
-      {/* Transparent Treatment Cost Planner & Estimator */}
-      <TreatmentCostPlanner />
-
-      {/* Care That Starts With Your Concern */}
-      <section className="container section">
-        <SectionHeading
-          label="CLINICAL DEPARTMENTS"
-          title="What would you like clinical guidance with?"
-          description="Find a starting point tailored to your condition without needing to know technical medical terminology."
-        />
-        <div className="category-grid">
-          {categories.map((c) => (
-            <Link
-              key={c.name}
-              className="category-card"
-              href={`/treatments/?category=${encodeURIComponent(c.name)}`}
-            >
-              <div
-                style={{
-                  borderRadius: '14px',
-                  overflow: 'hidden',
-                  height: '140px',
-                  marginBottom: '14px',
-                  position: 'relative',
-                  background: '#F3F4F6',
-                }}
-              >
-                <img loading="lazy"
-                  src={c.image}
-                  alt={`${c.name} Care at Medicare Skin Clinic`}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              </div>
-              <span className="category-icon" aria-hidden="true">
-                {c.icon}
-              </span>
-              <h3>{c.name}</h3>
-              <p>{c.caption}</p>
-              <span className="card-link">Explore Care Plan →</span>
-            </Link>
-          ))}
-        </div>
-        <div className="center space-top">
-          <Link href="/concerns/" className="btn outline">
-            Not sure which concern fits? Use our guided concern navigator →
-          </Link>
-        </div>
-      </section>
-
-      {/* Common Reasons to Consult */}
-      <section className="section soft">
-        <div className="container">
-          <SectionHeading
-            label="POPULAR TREATMENTS"
-            title="Evidence-Based Skin &amp; Hair Therapies"
-            description="Each procedure page outlines clinical indications, suitability, expected session timelines, and post-care guidance."
-          />
-          <div className="cards">
-            {featured.map((t) => {
-              const imgInfo = treatmentImages[t.slug];
-              return (
-                <article className="card" key={t.slug}>
-                  {imgInfo && (
-                    <div
-                      style={{
-                        borderRadius: '12px',
-                        overflow: 'hidden',
-                        marginBottom: '14px',
-                        height: '180px',
-                        background: '#F8F6F2',
-                      }}
-                    >
-                      <img loading="lazy"
-                        src={imgInfo.image}
-                        alt={imgInfo.alt}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      />
-                    </div>
-                  )}
-                  <span className="eyebrow-pill">{t.category}</span>
-                  <h3>
-                    <Link href={treatmentPath(t)}>{t.title}</Link>
-                  </h3>
-                  <p>{t.summary}</p>
-                  <Link className="card-link" href={treatmentPath(t)}>
-                    Read treatment guidance →
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-          <div className="center space-top">
-            <Link className="btn outline" href="/treatments/">
-              View all 25+ treatment categories →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-
-      {/* Patient Journey */}
-      <section className="section soft">
-        <div className="container">
-          <SectionHeading
-            label="PATIENT JOURNEY"
-            title="Consultation in four transparent steps"
-            description="What to expect before, during, and after your visit to our clinic."
-          />
-          <div className="steps-grid">
-            {[
-              ['01', 'Choose your concern', 'Browse skin, hair, laser, or aesthetic conditions online.'],
-              ['02', 'Request appointment', 'Select a convenient morning or evening time slot.'],
-              ['03', 'Consult with Dr. Sujay', '30-minute thorough assessment, skin examination & diagnosis.'],
-              ['04', 'Follow care plan', 'Structured prescription, aftercare instructions & clinical review.']
-            ].map(([n, t, desc]) => (
-              <div className="step-card" key={n}>
-                <span>{n}</span>
-                <h3>{t}</h3>
-                <p style={{ fontSize: '0.86rem', color: 'var(--muted)', marginTop: '8px' }}>{desc}</p>
+                )}
               </div>
             ))}
           </div>
-          <div className="center space-top">
-            <Link className="btn primary" href="/book-appointment/">
-              Request an appointment online →
-            </Link>
+        </div>
+      </section>
+
+      {/* Signature treatments 01-05: usual sessions, gap, downtime and fee (fees are
+          allowed patient information under the NMC guidelines). */}
+      <section className="ms-section" id="signature" aria-labelledby="signature-title">
+        <div className="ms-container">
+          <header className="ms-section-head">
+            <p className="ms-eyebrow">Signature treatments</p>
+            <h2 id="signature-title">Five procedures, explained before you begin</h2>
+            <p>Usual sessions, recovery time and fee per session for each procedure, so you can plan.</p>
+          </header>
+          <ol className="ms-signature">
+            {signatureTreatments.map((t) => (
+              <li className="ms-signature__item" key={t.id}>
+                <h3 className="ms-signature__name"><Link href={t.href}>{t.name}</Link></h3>
+                <p className="ms-signature__desc">{t.desc}</p>
+                <dl className="ms-signature__facts">
+                  <div><dt className="ms-eyebrow">Sessions</dt><dd>{t.sessions}</dd></div>
+                  <div><dt className="ms-eyebrow">Gap</dt><dd>{t.gap}</dd></div>
+                  <div><dt className="ms-eyebrow">Downtime</dt><dd>{t.downtime}</dd></div>
+                  <div><dt className="ms-eyebrow">Per session</dt><dd>{approvedFeeLabel(t.id) ?? 'Given after examination'}</dd></div>
+                </dl>
+                <Icon name="chevron" className="ms-signature__go" />
+              </li>
+            ))}
+          </ol>
+          <p className="ms-signature-more ms-muted">
+            Usual ranges for planning, not a promise of results. Dr. Sujay confirms your plan and its cost after examining you. <Link href="/fees/">All fees and sessions</Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Meet the doctor: directory facts only. */}
+      <section className="ms-section ms-tone-sand" id="doctor" aria-labelledby="doctor-title">
+        <div className="ms-container ms-doctor">
+          <figure className="ms-doctor__media">
+            <div className="ms-arch ms-arch--placeholder" role="img" aria-label="Photograph of the consultation room (coming soon)" />
+          </figure>
+          <div className="ms-doctor__text">
+            <p className="ms-eyebrow">Meet the doctor</p>
+            <h2 id="doctor-title">{d.name}</h2>
+            <p className="ms-doctor__role">Consultant dermatologist</p>
+            <p>Dr. Sujay trained in dermatology at {d.school} and qualified in {d.practisingSince}.</p>
+            <dl className="ms-facts">
+              <dt>Qualifications</dt>
+              <dd>MBBS; DDVL (Diploma in Dermatology, Venereology and Leprosy), {d.school}</dd>
+              {d.kmc ? (<><dt>Registration</dt><dd>Karnataka Medical Council, Reg. No. {d.kmc}</dd></>) : null}
+              <dt>Main areas</dt>
+              <dd>Acne and scars, pigmentation and melasma, hair fall, skin allergies and eczema, laser hair reduction</dd>
+              <dt>Consultations</dt>
+              <dd>Monday to Saturday, and Sunday mornings by prior appointment, at this clinic</dd>
+            </dl>
+            <Link className="ms-link-icon ms-link-quiet" href="/doctors/dr-sujay-m/">Read Dr. Sujay&rsquo;s full profile</Link>
           </div>
         </div>
       </section>
 
-      {/* Technology & Safety */}
-      <section className="container section">
-        <SectionHeading
-          label="PROCEDURE SAFETY &amp; TECHNOLOGY"
-          title="Advanced Medical Devices Calibrated for Indian Skin"
-          description="Treating Indian skin types (Fitzpatrick III to V) requires specific laser wavelengths to avoid post-inflammatory hyperpigmentation (PIH). All devices and fluence parameters at Medicare Skin Clinic are calibrated directly by Dr. (Mrs.) Sujay M."
-        />
-
-        <div className="cards three" style={{ marginTop: '28px' }}>
-          <div className="card">
-            <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', height: '180px' }}>
-              <img loading="lazy"
-                src="/images/q_switched_procedure.jpg"
-                alt="Q-Switched Nd:YAG Laser Melasma Procedure"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            </div>
-            <span className="eyebrow-pill">PIGMENTATION &amp; MELASMA</span>
-            <h3 style={{ marginTop: '8px' }}>Q-Switched Nd:YAG Laser</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: '6px' }}>
-              Dual wavelength (1064nm / 532nm) photoacoustic precision targeting pigment, with settings adjusted for your skin type.
-            </p>
-            <div style={{ marginTop: '14px', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--magenta)' }}>
-              Freckles &amp; selected pigmentation
-            </div>
-          </div>
-
-          <div className="card">
-            <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', height: '180px' }}>
-              <img loading="lazy"
-                src="/images/hydrafacial_procedure.jpg"
-                alt="Medical-Grade HydraFacial Procedure"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            </div>
-            <span className="eyebrow-pill">PORE CLEANSING &amp; HYDRATION</span>
-            <h3 style={{ marginTop: '8px' }}>Medical-Grade HydraFacial</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: '6px' }}>
-              Multi-step vortex suction extraction with medical-grade hyaluronic acid and antioxidant infusion to clarify congested pores.
-            </p>
-            <div style={{ marginTop: '14px', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--magenta)' }}>
-              Exfoliation · Hydration
-            </div>
-          </div>
-
-          <div className="card">
-            <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '14px', height: '180px' }}>
-              <img loading="lazy"
-                src="/images/laser_device_console.jpg"
-                alt="Microneedling RF Device Console"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            </div>
-            <span className="eyebrow-pill">SCAR REMODELING</span>
-            <h3 style={{ marginTop: '8px' }}>Microneedling RF (MNRF)</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: '6px' }}>
-              Gold-plated insulated micro-electrodes delivering fractional radiofrequency into deep dermis to rebuild collagen and lift pitted acne scars.
-            </p>
-            <div style={{ marginTop: '14px', fontSize: '0.8125rem', fontWeight: 700, color: 'var(--magenta)' }}>
-              Atrophic Scars · Pore Tightening
-            </div>
-          </div>
-        </div>
-
-        <div className="center space-top">
-          <Link className="btn outline" href="/technology/">
-            Explore Our Technology &amp; Safety Standards →
-          </Link>
+      {/* Your treatment plan: sits where the brand standard has before/after photos. */}
+      <section className="ms-section" id="plan" aria-labelledby="plan-title">
+        <div className="ms-container">
+          <header className="ms-section-head">
+            <p className="ms-eyebrow">Your treatment plan</p>
+            <h2 id="plan-title">From first consultation to follow-up</h2>
+          </header>
+          <ol className="ms-steps">
+            {[
+              ['Book a consultation', 'Call, WhatsApp or use the form below. We call you back to confirm a time.'],
+              ['Examination', 'Dr. Sujay examines your skin, hair or nails and explains what she finds. Bring the creams and medicines you use.'],
+              ['Your plan in writing', 'Number of sessions, cost per session, aftercare and your next visit. You decide whether and when to start.'],
+              ['Treatment and review', 'Each session comes with aftercare advice, and your progress is reviewed before the next one.'],
+            ].map(([t, p], i) => (
+              <li key={t}>
+                <p className="ms-eyebrow" aria-hidden="true">Step {i + 1}</p>
+                <h3>{t}</h3>
+                <p>{p}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Physical Practice & Clinical Environment Showcase Slider */}
-      <FacilityGallerySlider />
+      {/* Patient reviews: a link to Google, not quoted testimonials (NMC, 6 Oct 2026). */}
+      <section className="ms-section ms-tone-mist" id="reviews" aria-labelledby="reviews-title">
+        <div className="ms-container ms-reviews">
+          <p className="ms-eyebrow">Patient reviews</p>
+          <h2 id="reviews-title">Read patients&rsquo; reviews on Google</h2>
+          <p>Patients review their visits on our Google Business Profile. You can read them there, and leave your own after a visit.</p>
+          <a className="ms-btn ms-btn--secondary" href={brandClinic.links.googleReviews} target="_blank" rel="noopener noreferrer">Read reviews on Google</a>
+        </div>
+      </section>
 
-      {/* Location & Contact Section matching User Reference Image 3 */}
-      <LocationSection />
+      {/* Visiting the clinic + map on tap. */}
+      <section className="ms-section" id="visit" aria-labelledby="visit-title">
+        <div className="ms-container ms-visit">
+          <div>
+            <p className="ms-eyebrow">Visiting the clinic</p>
+            <h2 id="visit-title">On Kanakapura Road, near Yelachenahalli Metro</h2>
+            <address className="ms-address">
+              <strong>{brandClinic.name}</strong><br />
+              {brandClinic.address.line1}<br />
+              {brandClinic.address.line2}<br />
+              {brandClinic.address.city} {brandClinic.address.pin}
+            </address>
+            <p>{brandClinic.address.landmark}.</p>
+            <ClinicStatus />
+            <HoursTable />
+            <div className="ms-btn-row">
+              <a className="ms-btn ms-btn--secondary" href={brandClinic.map.directionsUrl} target="_blank" rel="noopener noreferrer"><Icon name="directions" /> Get directions</a>
+              <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> {brandClinic.phoneDisplay}</a>
+            </div>
+          </div>
+          <MapOnDemand />
+        </div>
+      </section>
 
-      {/* Direct Contact & QR Code Access */}
-      <div className="container" style={{ marginTop: '16px', marginBottom: '24px' }}>
-        <ContactQrPanel compact={true} />
-      </div>
+      <section className="ms-section ms-tone-sand" id="faq" aria-labelledby="faq-title">
+        <div className="ms-container">
+          <header className="ms-section-head">
+            <p className="ms-eyebrow">Questions</p>
+            <h2 id="faq-title">Before your visit</h2>
+          </header>
+          <FaqList items={FAQS} />
+          <p className="ms-finder__unsure"><Link href="/faqs/">More questions and answers</Link></p>
+        </div>
+      </section>
 
-      {/* Frequently Asked Questions matching User Reference Image 4 */}
-      <FAQSection />
-
-      {/* Global CTA */}
-      <div className="container section">
-        <CTA />
-      </div>
-    </>
+      <BookingBand />
+    </div>
   );
 }

@@ -1,247 +1,147 @@
-import { MapOnTap } from '@/components/MapOnTap';
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site, waLink, mapUrl } from '@/lib/site';
-import { meta, physicianEntity, jsonLd } from '@/lib/metadata';
-import { CTA } from '@/components/Elements';
-import { ClinicalTrustMetrics } from '@/components/ClinicalTrustMetrics';
-import { DoctorConsultingCard } from '@/components/DoctorConsultingCard';
+import type { Metadata } from 'next';
+import { site } from '@/lib/site';
+import { breadcrumbs, jsonLd, meta, physicianEntity } from '@/lib/metadata';
+import { brandClinic, finderGroups, waHref } from '@/lib/brand-clinic';
+import { Icon } from '@/components/brand/Icon';
+import { ClinicStatus, HoursTable } from '@/components/brand/ClinicWidgets';
+import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
+
+/*
+ * Doctor profile (Website Kit v2 page-doctor-profile.html). Directory-style facts only:
+ * qualifications, registration, training, hours. No superlatives or patient counts.
+ *
+ * PORTRAIT (kit decision G4): the NMC guidelines (6 Oct 2026) bar a doctor's photograph
+ * used for self-advertisement. Dr. Sujay decides whether a plain identification
+ * portrait appears on this page only. To show it, set SHOW_PORTRAIT to true; it then
+ * also goes back into the Physician schema as "image".
+ */
+const SHOW_PORTRAIT = false;
+const PORTRAIT = '/images/dr_sujay_m_official.jpg';
 
 export const metadata: Metadata = meta(
-  'Dr. (Mrs.) Sujay M – Consultant Dermatologist in South Bengaluru',
-  'Meet Dr. (Mrs.) Sujay M, MBBS, DDVL. 18+ years clinical experience in root-cause acne management, scar remodeling, melasma, and hair thinning at Medicare Skin Clinic near Yelachenahalli Metro.',
+  'Dr. Sujay M, Dermatologist in Yelachenahalli | Medicare',
+  'Dr. Sujay M (MBBS, DDVL, Bangalore Medical College), dermatologist in Yelachenahalli, Kanakapura Road. Qualifications, registration, hours and booking.',
   '/doctors/dr-sujay-m/'
 );
 
-const CLINICAL_SPECIALTIES = [
+const FAQS: Faq[] = [
   {
-    title: 'Acne & Pitted Scar Revision',
-    desc: 'Medical comedone extraction, chemical peels, and subcision with Microneedling RF (MNRF) with settings adjusted to lower the risk of post-inflammatory hyperpigmentation.'
+    q: 'How do I book an appointment with Dr. Sujay?',
+    a: <>Call or WhatsApp <a href={brandClinic.phoneLink}>{brandClinic.phoneDisplay}</a>, or use the form on this page. We call you back to confirm a time.</>,
+    text: `Call or WhatsApp ${site.phoneDisplay}, or use the form on this page. We call you back to confirm a time.`,
   },
   {
-    title: 'Melasma & Resistant Pigmentation',
-    desc: 'Prescription creams, sun protection, peels and Q-switched Nd:YAG laser where suitable. Melasma can be controlled but often returns.'
+    q: 'Can Dr. Sujay diagnose a problem over WhatsApp?',
+    a: <>WhatsApp is for booking and general questions. A new skin, hair or nail problem needs an examination in the clinic before it can be diagnosed or treated.</>,
+    text: 'WhatsApp is for booking and general questions. A new skin, hair or nail problem needs an examination in the clinic before it can be diagnosed or treated.',
   },
   {
-    title: 'Hair Fall & Follicle Diagnostics',
-    desc: 'Trichoscopy-guided follicle assessment, nutritional/hormonal panel reviews, and medical growth factor therapies for androgenetic alopecia and telogen effluvium.'
+    q: 'Are consultations available on Sunday?',
+    a: <>Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only.</>,
+    text: 'Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only.',
   },
-  {
-    title: 'Medical Dermatology & Allergies',
-    desc: 'Evidence-based management of chronic eczema, psoriasis, vitiligo, contact dermatitis, and fungal or bacterial infections.'
-  },
-  {
-    title: 'Laser Dermatology for Indian Skin',
-    desc: 'Conservative fluence parameters and safe wavelengths (1064nm) specifically calibrated for Fitzpatrick skin types III through V.'
-  },
-  {
-    title: 'Anti-Ageing & Collagen Remodeling',
-    desc: 'Non-surgical skin tightening, focused ultrasound, and barrier-restorative aesthetic protocols.'
-  }
 ];
 
 export default function DoctorPage() {
+  const d = brandClinic.doctor;
+  const url = `${site.url}/doctors/dr-sujay-m/`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { ...physicianEntity, url, ...(SHOW_PORTRAIT ? { image: `${site.url}${PORTRAIT}` } : {}) },
+      { '@type': 'ProfilePage', '@id': `${url}#webpage`, url, name: `${d.name}, ${d.qualifications}`, mainEntity: { '@id': physicianEntity['@id'] }, inLanguage: 'en-IN' },
+      faqSchema(FAQS, url),
+    ],
+  };
+
   return (
-    <article className="doctor-page-container">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLd({
-            '@context': 'https://schema.org',
-            ...physicianEntity
-          })
-        }}
-      />
-
-      {/* Exact UI/UX Doctor Hero Card matching reference design */}
-      <DoctorConsultingCard asH1={true} showMiniNav={true} />
-
-      {/* Relocated Clinical Trust & Performance Metrics Band */}
-      <ClinicalTrustMetrics />
-
-      {/* Doctor Detailed Biography & Verified Credentials */}
-      <section className="container section" id="credentials">
-        <div className="two-cols align-center" style={{ gap: '48px' }}>
-          <div className="authentic-photo-slot portrait" style={{ maxWidth: '420px', margin: '0 auto' }}>
-            <img
-              src="/images/dr_sujay_m_official.jpg"
-              alt="Dr. (Mrs.) Sujay M MBBS DDVL in clinic at Medicare Skin South Bengaluru"
-              className="authentic-photo-img"
-              style={{ borderRadius: '20px', width: '100%', height: 'auto', objectFit: 'cover' }}
-            />
-            <div className="authentic-photo-caption">
-              <span className="caption-badge">Verified Registration</span>
-              <span className="caption-title">Karnataka Medical Council Registered &bull; 18+ Years</span>
-            </div>
-          </div>
-
+    <div className="ms">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'Home', path: '/' }, { name: d.name, path: '/doctors/dr-sujay-m/' }])) }} />
+      <div className="ms-container">
+        <Crumbs current={d.name} />
+        <header className="ms-page-hero ms-page-hero--split">
           <div>
-            <span className="eyebrow-pill">CLINICAL REGISTRATION &amp; BACKGROUND</span>
-            <h2 style={{ fontSize: '2.1rem', margin: '12px 0 16px' }}>
-              Academic Training &amp; Dermatology Background
-            </h2>
-            <p style={{ lineHeight: 1.65, color: 'var(--ink)', marginBottom: '14px' }}>
-              Dr. (Mrs.) Sujay M completed her undergraduate medical degree (MBBS) followed by postgraduate specialization in Dermatology, Venereology, and Leprosy (DDVL) from prestigious government medical institutions.
+            <p className="ms-eyebrow">Consultant dermatologist</p>
+            <h1>{d.name}, {d.qualifications}</h1>
+            <p className="ms-lead">
+              Dermatologist at {brandClinic.name} in Yelachenahalli, Kanakapura Road. Trained in dermatology at {d.school} and qualified in {d.practisingSince}.
             </p>
-            <p style={{ lineHeight: 1.65, color: '#4A3A32', marginBottom: '22px' }}>
-              Over the last 18+ years, she has served thousands of patients across South Bengaluru, treating complex chronic dermatoses, difficult hormonal acne, recalcitrant melasma, and pattern hair loss. Her clinical ethos centers on honest patient counseling, avoiding exaggerated cosmetic claims, and prescribing root-cause therapies calibrated for Indian skin types.
-            </p>
-
-            <div className="credentials-pills-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '26px' }}>
-              <span className="pill-badge" style={{ background: '#FFFFFF', border: '1px solid var(--line)', padding: '6px 14px', borderRadius: '9999px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--purple)' }}>
-                • MBBS Qualified Physician
-              </span>
-              <span className="pill-badge" style={{ background: '#FFFFFF', border: '1px solid var(--line)', padding: '6px 14px', borderRadius: '9999px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--purple)' }}>
-                • DDVL Post Graduate Specialist
-              </span>
-              <span className="pill-badge" style={{ background: '#FFFFFF', border: '1px solid var(--line)', padding: '6px 14px', borderRadius: '9999px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--purple)' }}>
-                • 18+ Years Dedicated Clinical Practice
-              </span>
-              <span className="pill-badge" style={{ background: '#FFFFFF', border: '1px solid var(--line)', padding: '6px 14px', borderRadius: '9999px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--purple)' }}>
-                • Karnataka Medical Council Registered
-              </span>
+            <div className="ms-hero__actions" data-hide-fab>
+              <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
+              <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
+              <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp</a>
             </div>
-
-            <div className="buttons">
-              <Link href="/book-appointment/" className="btn primary">
-                Schedule Consultation With Dr. Sujay →
-              </Link>
-              <a
-                href={waLink('Hello Dr. Sujay M, I would like to schedule a consultation at Medicare Skin Clinic.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn outline"
-              >
-                Inquire on WhatsApp →
-              </a>
-            </div>
+            <ClinicStatus />
           </div>
-        </div>
-      </section>
+          <figure className="ms-page-hero__media">
+            {SHOW_PORTRAIT ? (
+              <div className="ms-arch"><img src={PORTRAIT} width={840} height={1050} alt={d.name} /></div>
+            ) : (
+              <div className="ms-arch ms-arch--placeholder" role="img" aria-label="Photograph of the consultation room (coming soon)" />
+            )}
+          </figure>
+        </header>
+      </div>
 
-      {/* Clinical Philosophy & Patient Commitment */}
-      <section className="container section">
-        <div style={{ maxWidth: '780px', margin: '0 auto 40px', textAlign: 'center' }}>
-          <span className="eyebrow-pill">CLINICAL ETHICS &amp; GOVERNANCE</span>
-          <h2 style={{ fontSize: '2.2rem', marginTop: '12px' }}>
-            Why Direct In-Person Dermatology Matters
-          </h2>
-          <p style={{ color: 'var(--muted)', fontSize: '1rem', lineHeight: 1.6 }}>
-            Skin and hair issues are medical conditions, not cosmetic inconveniences. At Medicare Skin Clinic, every diagnosis and treatment plan is formulated directly by Dr. Sujay M.
-          </p>
-        </div>
+      <div className="ms-container ms-two-col">
+        <article className="ms-prose">
+          <h2>Qualifications and registration</h2>
+          <dl className="ms-glance">
+            <div><dt>MBBS</dt><dd>Bangalore Medical College and Research Institute, {d.practisingSince}</dd></div>
+            <div><dt>DDVL</dt><dd>Diploma in Dermatology, Venereology and Leprosy, {d.school}</dd></div>
+            {d.kmc ? <div><dt>Registration</dt><dd>Karnataka Medical Council, Reg. No. {d.kmc}</dd></div> : null}
+            <div><dt>Practises at</dt><dd>{brandClinic.name}, Yelachenahalli, Kanakapura Main Road</dd></div>
+          </dl>
 
-        <div className="cards three">
-          <div className="card">
-            <span className="eyebrow-pill">DIAGNOSIS FIRST</span>
-            <h3 style={{ marginTop: '10px' }}>Comprehensive Medical Assessment</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.55 }}>
-              We evaluate symptom history, family predisposition, metabolic panels (PCOS, thyroid, ferritin), and skincare history before prescribing topicals or procedural interventions.
-            </p>
-          </div>
-
-          <div className="card">
-            <span className="eyebrow-pill">INDIAN SKIN EXPERTISE</span>
-            <h3 style={{ marginTop: '10px' }}>Calibrated for Fitzpatrick III–V</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.55 }}>
-              Melanin-rich skin reacts sharply to aggressive heat and harsh peels with post-inflammatory hyperpigmentation. Dr. Sujay carefully adjusts laser fluences and peel concentrations for maximum safety.
-            </p>
-          </div>
-
-          <div className="card">
-            <span className="eyebrow-pill">ETHICAL TRANSPARENCY</span>
-            <h3 style={{ marginTop: '10px' }}>Zero Outsourced Treatments</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.55 }}>
-              No commercial packages pushed by sales staff. Every recommended procedure has a clear clinical indication, realistic timeline, and transparent cost structure.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Areas of Clinical Specialization */}
-      <section className="section soft">
-        <div className="container">
-          <div style={{ maxWidth: '760px', margin: '0 auto 36px', textAlign: 'center' }}>
-            <span className="eyebrow-pill">CLINICAL EXPERTISE</span>
-            <h2 style={{ fontSize: '2.2rem', marginTop: '12px' }}>
-              Specialised Treatment Areas
-            </h2>
-            <p style={{ color: 'var(--muted)', fontSize: '1rem' }}>
-              Evidence-based medical, surgical, and laser protocols tailored to individual patient profiles.
-            </p>
-          </div>
-
-          <div className="cards three">
-            {CLINICAL_SPECIALTIES.map((spec) => (
-              <div className="card" key={spec.title}>
-                <h3 style={{ fontSize: '1.15rem', color: 'var(--purple)', marginBottom: '8px' }}>
-                  {spec.title}
-                </h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.55 }}>
-                  {spec.desc}
-                </p>
+          <h2>What Dr. Sujay treats</h2>
+          <p>Conditions of the skin, hair and nails, and dermatologist-led cosmetic procedures. Each link explains the treatment and the usual number of sessions.</p>
+          <div className="ms-areas">
+            {finderGroups.map((g) => (
+              <div key={g.name}>
+                <h3>{g.name}</h3>
+                <ul className="ms-related">
+                  {g.items.map((t) => (
+                    <li key={t.href}><Link href={t.href}>{t.name} <Icon name="chevron" /></Link></li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Consultation Timings & Location */}
-      <section className="container section">
-        <div className="two-cols align-center" style={{ gap: '48px' }}>
-          <div>
-            <span className="eyebrow-pill">CLINIC VISITS</span>
-            <h2>Consultation Timings &amp; Clinic Hours</h2>
-            <p style={{ lineHeight: 1.6, color: 'var(--ink)' }}>
-              Dr. (Mrs.) Sujay M conducts in-person outpatient consultations at Medicare Skin &amp; Cosmetic Clinic in South Bengaluru:
-            </p>
-            <div style={{ padding: '20px', background: 'var(--bg-soft)', borderRadius: '18px', border: '1px solid var(--line)', margin: '20px 0' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '10px', borderBottom: '1px solid var(--line)' }}>
-                <strong>Monday to Saturday</strong>
-                <span style={{ fontWeight: 700, color: 'var(--purple)' }}>10:30 AM – 1:30 PM &amp; 5:30 PM – 8:30 PM</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '10px' }}>
-                <strong>Sunday</strong>
-                <span style={{ color: 'var(--muted)' }}>By Prior Confirmed Appointment Only</span>
-              </div>
-            </div>
-            <p style={{ fontSize: '0.9rem', color: 'var(--muted)', lineHeight: 1.55 }}>
-              Appointments are scheduled at spaced intervals to ensure each patient receives thorough, unhurried clinical attention.
-            </p>
-            <div className="buttons space-top">
-              <Link href="/book-appointment/" className="btn primary">
-                Request Preferred Consultation Slot →
-              </Link>
-              <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="btn outline">
-                View Location on Google Maps ↗
-              </a>
-            </div>
+          <h2>How a consultation works</h2>
+          <p>
+            Dr. Sujay examines you and explains what she finds. If you need treatment, you get the plan in writing: the number of sessions, the cost per session and the aftercare. You decide whether and when to start.
+          </p>
+
+          <h2>Consultation hours</h2>
+          <HoursTable />
+
+          <h2 id="faq">Questions</h2>
+          <FaqList items={FAQS} />
+        </article>
+
+        <aside aria-label="About this page">
+          <div className="ms-reviewed">
+            <p className="ms-eyebrow">Registration</p>
+            <p><strong>{d.name}</strong>, {d.qualifications}{d.kmc ? <><br />Karnataka Medical Council Reg. No. {d.kmc}</> : null}</p>
           </div>
-
-          <div className="embedded-map-card">
-            <MapOnTap className="embedded-map-iframe" />
-            <div className="map-floating-overlay">
-              <div className="map-overlay-info">
-                <span className="map-overlay-title">Medicare Skin &amp; Cosmetic Clinic</span>
-                <span className="map-overlay-sub">Jyothi Layout, Yelachenahalli, Bengaluru</span>
-              </div>
-              <a
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="map-overlay-btn"
-              >
-                Open in Google Maps ↗
-              </a>
-            </div>
+          <div className="ms-side-cta">
+            <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
+            <a className="ms-btn ms-btn--secondary" href={waHref()} rel="noopener"><Icon name="chat" /> Ask on WhatsApp</a>
           </div>
-        </div>
-      </section>
-
-      {/* CTA Footer */}
-      <div className="container section">
-        <CTA />
+          <p className="ms-eyebrow">Related</p>
+          <ul className="ms-related">
+            <li><Link href="/fees/">Fees and sessions <Icon name="chevron" /></Link></li>
+            <li><Link href="/contact/">Directions and hours <Icon name="chevron" /></Link></li>
+            <li><Link href="/treatments/">All treatments <Icon name="chevron" /></Link></li>
+            <li><Link href="/editorial-policy/">How our medical pages are reviewed <Icon name="chevron" /></Link></li>
+          </ul>
+        </aside>
       </div>
-    </article>
+
+      <BookingBand />
+    </div>
   );
 }

@@ -1,0 +1,118 @@
+/* =====================================================================
+   brand-layer.css  -  INTERIM brand layer for the current WordPress site
+   (medicareskin.com) until the new pages in folder C replace the theme.
+   ---------------------------------------------------------------------
+   Changes typefaces, colours, links, buttons and form fields only.
+   It does not move or hide anything.
+   The live theme could not be inspected for this kit (the site turns
+   away automated readers), so: install on a staging copy first, check
+   the pages listed in README.md, then copy to the live site.
+   Loaded after the theme by medicare-brand.php (mu-plugin).
+   Fonts: put the fonts/ folder next to this file.
+   ===================================================================== */
+
+/* Fonts (self-hosted, SIL Open Font Licence) */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/jost-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Brand tokens (same names and values as the brand standard) */
+:root {
+  --midnight-indigo: #1C0345;
+  --orchid-plum: #8D096E;
+  --champagne-gold: #B8976A;
+  --champagne-ink: #8A6A3F;
+  --ivory: #FAF6F1;
+  --porcelain: #FFFFFF;
+  --cashmere-sand: #EFE7DD;
+  --orchid-mist: #F3E6EE;
+  --ink: #2B2230;
+  --taupe: #6B5E6E;
+  --hairline: #E2D8CC;
+  --on-brand: #FAF6F1;
+  --error: #A3242B;
+  --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --sans: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 1. Ground, text and type -------------------------------------------- */
+body {
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: var(--sans) !important;
+  font-weight: 300;
+}
+body :is(p, li, dd, dt, td, th, label, address, blockquote, figcaption, input, select, textarea, nav a, .menu-item a) {
+  font-family: var(--sans) !important;
+}
+body :is(h1, h2, h3, h4, h5, h6, .entry-title, .page-title, .widget-title, .sc_item_title, .sc_title, .elementor-heading-title) {
+  font-family: var(--serif) !important;
+  color: var(--midnight-indigo);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body h1 { font-weight: 300; }
+strong, b { font-weight: 500; }
+::selection { background: var(--orchid-mist); color: var(--midnight-indigo); }
+
+/* 2. Links inside page content: plum, champagne underline ---------------- */
+body :is(.entry-content, .post_content, .page_content_wrap, .elementor-widget-text-editor) a:not([class*="button"]):not(.sc_button) {
+  color: var(--orchid-plum);
+  text-decoration: underline;
+  text-decoration-color: var(--champagne-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+body :is(.entry-content, .post_content, .page_content_wrap, .elementor-widget-text-editor) a:not([class*="button"]):not(.sc_button):hover {
+  text-decoration-color: currentColor;
+}
+
+/* 3. Buttons: plum fill, ivory uppercase Jost, near-square corners ------- */
+body :is(.wp-block-button__link, .elementor-button, .sc_button, .wpcf7-submit, input[type="submit"], button[type="submit"]) {
+  background-color: var(--orchid-plum) !important;
+  border-color: var(--orchid-plum) !important;
+  color: var(--on-brand) !important;
+  border-radius: 2px !important;
+  font-family: var(--sans) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+body :is(.wp-block-button__link, .elementor-button, .sc_button, .wpcf7-submit, input[type="submit"], button[type="submit"]):hover {
+  background-color: var(--midnight-indigo) !important;
+  border-color: var(--midnight-indigo) !important;
+}
+
+/* 4. Form fields: 16px text (no zoom on iPhone), visible borders --------- */
+body :is(input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="number"], select, textarea) {
+  font-size: 16px !important;
+  color: var(--ink);
+  background-color: var(--porcelain);
+  border: 1px solid var(--taupe);
+  border-radius: 2px;
+}
+body .wpcf7-not-valid-tip { color: var(--error); }
+
+/* 5. Keyboard focus, visible on every element ------------------------- */
+body :focus-visible { outline: 2px solid var(--orchid-plum) !important; outline-offset: 3px; }

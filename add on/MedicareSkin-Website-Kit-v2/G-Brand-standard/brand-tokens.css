@@ -1,0 +1,76 @@
+/* =====================================================================
+   brand-tokens.css  -  Medicare Skin & Cosmetic Clinic brand standard
+   ---------------------------------------------------------------------
+   Generated from brand-tokens.json (the design system's tokens.json).
+   Use these names everywhere: website, WordPress, emails, print specs.
+   medicare.css (folder C) already contains the same values.
+   Proportion rule 60 / 25 / 10 / 5: ivory + porcelain grounds,
+   midnight-indigo, orchid-plum, champagne-gold.
+   ===================================================================== */
+:root {
+  /* Colour (light theme "Ivory", the default) */
+  --midnight-indigo: #1C0345;
+  --orchid-plum:     #8D096E;
+  --champagne-gold:  #B8976A;
+  --champagne-ink:   #8A6A3F;
+  --ivory:           #FAF6F1;
+  --porcelain:       #FFFFFF;
+  --cashmere-sand:   #EFE7DD;
+  --orchid-mist:     #F3E6EE;
+  --ink:             #2B2230;
+  --taupe:           #6B5E6E;
+  --hairline:        #E2D8CC;
+  --on-brand:        #FAF6F1;
+  --success:         #2F6B4F;
+  --error:           #A3242B;
+
+  /* Added for accessibility: champagne-ink is under 4.5:1 on sand and
+     mist, so small gold text there uses this shade; muted ivory text
+     on midnight-indigo. */
+  --champagne-ink-deep: #7F623A;
+  --on-brand-muted: #D3CAD8;
+
+  /* Type */
+  --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --sans: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+  /* display-xl 72/76 300 -0.5px . display-l 52/58 300 . heading-1 40/46 400
+     heading-2 30/36 500 . quote 26/36 400 italic          (Cormorant Garamond)
+     eyebrow 12/16 500 3px caps . heading-3 18/26 500 . body-l 18/30 300
+     body 16/26 300 . caption 13/20 400 . button 13/16 500 2px caps  (Jost) */
+
+  /* Spacing (space-6 is 72px on phones) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 120px;
+
+  /* Shape: square cards and photos, near-square buttons, arch frames */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-arch: 999px;
+
+  /* Layout */
+  --container-max: 1320px;
+  --text-measure: 640px;
+}
+
+/* Optional dark theme "Midnight Aubergine". Not switched on by default:
+   it needs the reversed (ivory) logo in the header. */
+[data-theme="dark"] {
+  --midnight-indigo: #1C0345;
+  --orchid-plum:     #D77BBD;
+  --champagne-gold:  #CDB088;
+  --champagne-ink:   #CDB088;
+  --ivory:           #1A1220;
+  --porcelain:       #241A2B;
+  --cashmere-sand:   #2E2335;
+  --orchid-mist:     #3A1F35;
+  --ink:             #F4EDE6;
+  --taupe:           #B3A6B5;
+  --hairline:        #3A2E42;
+  --on-brand:        #1A1220;
+  --success:         #7FC4A2;
+  --error:           #F08A8F;
+}

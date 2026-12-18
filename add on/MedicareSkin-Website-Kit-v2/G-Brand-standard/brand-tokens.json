@@ -1,0 +1,65 @@
+{
+  "name": "Medicare Skin & Cosmetic Clinic",
+  "version": 1,
+  "color": {
+    "themes": [{"id": "light", "name": "Ivory (default)"}, {"id": "dark", "name": "Midnight Aubergine"}],
+    "tokens": [
+      {"name": "midnight-indigo", "value": {"light": "#1C0345", "dark": "#1C0345"}, "usage": "Primary brand colour, taken exactly from the logo wordmark and dark petals. Logo, headings on ivory, footer and hero overlays. 15.9:1 on ivory."},
+      {"name": "orchid-plum", "value": {"light": "#8D096E", "dark": "#D77BBD"}, "usage": "Secondary brand colour, taken from the logo's magenta petals and swoosh. Primary buttons, links, active states, one accent word per headline. Max ~10% of any layout. 7.8:1 on ivory; white text on it 8.3:1."},
+      {"name": "champagne-gold", "value": {"light": "#B8976A", "dark": "#CDB088"}, "usage": "Luxury accent. Hairlines, thin icon strokes, dividers, numerals, award badges. Decorative only on ivory (2.5:1) — never body text in light theme."},
+      {"name": "champagne-ink", "value": {"light": "#8A6A3F", "dark": "#CDB088"}, "usage": "Champagne for small text: eyebrow labels, captions, prices. 4.6:1 on ivory."},
+      {"name": "ivory", "value": {"light": "#FAF6F1", "dark": "#1A1220"}, "usage": "Page background. Warm off-white instead of pure white gives the spa/editorial feel."},
+      {"name": "porcelain", "value": {"light": "#FFFFFF", "dark": "#241A2B"}, "usage": "Raised surfaces: cards, forms, booking panel."},
+      {"name": "cashmere-sand", "value": {"light": "#EFE7DD", "dark": "#2E2335"}, "usage": "Alternate section bands, treatment-card image mats, footer top."},
+      {"name": "orchid-mist", "value": {"light": "#F3E6EE", "dark": "#3A1F35"}, "usage": "Soft brand tint behind testimonials, offers and selected filters. Orchid-plum text on it 6.9:1."},
+      {"name": "ink", "value": {"light": "#2B2230", "dark": "#F4EDE6"}, "usage": "Body text on ivory, porcelain and sand."},
+      {"name": "taupe", "value": {"light": "#6B5E6E", "dark": "#B3A6B5"}, "usage": "Secondary text: descriptions, meta, form hints. 5.6:1 on ivory, 5.0:1 on sand."},
+      {"name": "hairline", "value": {"light": "#E2D8CC", "dark": "#3A2E42"}, "usage": "1px rules and card borders. Borders, not shadows."},
+      {"name": "on-brand", "value": {"light": "#FAF6F1", "dark": "#1A1220"}, "usage": "Text and icons on midnight-indigo or orchid-plum fills."},
+      {"name": "success", "value": {"light": "#2F6B4F", "dark": "#7FC4A2"}, "usage": "Booking confirmed, form success only."},
+      {"name": "error", "value": {"light": "#A3242B", "dark": "#F08A8F"}, "usage": "Form errors only."}
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "serif": "\"Cormorant Garamond\", \"Cormorant\", Georgia, \"Times New Roman\", serif",
+      "sans": "\"Jost\", \"Futura\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "groups": [
+      {"name": "Display (serif)", "family": "serif", "styles": [
+        {"name": "display-xl", "fontSize": "72px", "lineHeight": "76px", "fontWeight": 300, "letterSpacing": "-0.5px"},
+        {"name": "display-l", "fontSize": "52px", "lineHeight": "58px", "fontWeight": 300},
+        {"name": "heading-1", "fontSize": "40px", "lineHeight": "46px", "fontWeight": 400},
+        {"name": "heading-2", "fontSize": "30px", "lineHeight": "36px", "fontWeight": 500},
+        {"name": "quote", "fontSize": "26px", "lineHeight": "36px", "fontWeight": 400, "fontStyle": "italic"}
+      ]},
+      {"name": "Text (sans)", "family": "sans", "styles": [
+        {"name": "eyebrow", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 500, "letterSpacing": "3px", "textTransform": "uppercase"},
+        {"name": "heading-3", "fontSize": "18px", "lineHeight": "26px", "fontWeight": 500, "letterSpacing": "0.5px"},
+        {"name": "body-l", "fontSize": "18px", "lineHeight": "30px", "fontWeight": 300},
+        {"name": "body", "fontSize": "16px", "lineHeight": "26px", "fontWeight": 300},
+        {"name": "caption", "fontSize": "13px", "lineHeight": "20px", "fontWeight": 400},
+        {"name": "button", "fontSize": "13px", "lineHeight": "16px", "fontWeight": 500, "letterSpacing": "2px", "textTransform": "uppercase"}
+      ]}
+    ]
+  },
+  "spacing": {"tokens": [
+    {"name": "space-1", "value": "8px", "usage": "Icon-to-label gap, tight stacks."},
+    {"name": "space-2", "value": "16px", "usage": "Paragraph spacing, form field gaps."},
+    {"name": "space-3", "value": "24px", "usage": "Card padding (mobile), grid gutter."},
+    {"name": "space-4", "value": "40px", "usage": "Card padding (desktop), heading-to-content."},
+    {"name": "space-5", "value": "64px", "usage": "Gap between blocks inside a section."},
+    {"name": "space-6", "value": "120px", "usage": "Vertical padding of every page section on desktop (72px on mobile). Generous white space is the luxury signal."}
+  ]},
+  "radius": {"tokens": [
+    {"name": "radius-none", "value": "0px", "usage": "Photography, section bands, cards — editorial square corners."},
+    {"name": "radius-sm", "value": "2px", "usage": "Inputs and buttons: crisp, almost square."},
+    {"name": "radius-arch", "value": "999px", "usage": "Arch-topped image frames (top corners only) and round icon buttons — echoes the lotus petal."}
+  ]},
+  "layout": {"tokens": [
+    {"name": "container-max", "value": "1320px", "usage": "Max content width on medicareskin.com."},
+    {"name": "text-measure", "value": "640px", "usage": "Max width of body copy columns."},
+    {"name": "grid-columns", "value": "12", "usage": "Desktop grid: 12 columns, 24px gutters, 64px outer margins (20px on mobile, 4 columns)."}
+  ]}
+}
