@@ -101,7 +101,7 @@ export default function FeesPage() {
             </div>
             <div>
               <h3>Paying</h3>
-              <p>You pay per session, after it is done. Ask the front desk which payment methods are accepted.</p>
+              <p>You pay per session, after it is done, by {brandClinic.payment.slice(0, -1).join(', ')} or {brandClinic.payment.at(-1)}.</p>
             </div>
             <div>
               <h3>Your plan in writing</h3>

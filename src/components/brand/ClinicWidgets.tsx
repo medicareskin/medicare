@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { brandClinic, clinicNow, DAY_LONG, formatSlots, statusText, waHref } from '@/lib/brand-clinic';
+import { brandClinic, clinicNow, DAY_LONG, formatSlots, hoursSentence, statusText, waHref } from '@/lib/brand-clinic';
 import { Icon } from './Icon';
 import { BrandMapOnTap } from '@/components/MapOnTap';
 
-/** "Open now, closes at 1:30 pm" / "Closed now. Opens today at 5:30 pm" (clinic time). */
+/** "Open now, closes at 6 pm" / "Closed now. Opens tomorrow at 10 am" (clinic time). */
 export function ClinicStatus() {
   const [s, setS] = useState<{ open: boolean; text: string } | null>(null);
   useEffect(() => {
@@ -18,7 +18,7 @@ export function ClinicStatus() {
   return (
     <p className="ms-status" data-open={s?.open ? 'true' : 'false'}>
       <span className="ms-status__dot" aria-hidden="true" />
-      <span className="ms-status__text">{s ? s.text : 'Monday to Saturday, 10:30 am to 1:30 pm and 5:30 pm to 8:30 pm'}</span>
+      <span className="ms-status__text">{s ? s.text : hoursSentence}</span>
     </p>
   );
 }
@@ -34,10 +34,7 @@ export function HoursTable() {
         {[1, 2, 3, 4, 5, 6, 0].map((day) => (
           <tr key={day} aria-current={day === today ? 'date' : undefined}>
             <th scope="row">{DAY_LONG[day]}</th>
-            <td>
-              {formatSlots(brandClinic.hours[day] || [])}
-              {day === 0 && (brandClinic.hours[0] || []).length ? ` (${brandClinic.sundayNote})` : ''}
-            </td>
+            <td>{formatSlots(brandClinic.hours[day] || [])}</td>
           </tr>
         ))}
       </tbody>

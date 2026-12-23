@@ -11,7 +11,7 @@ export const CLINIC_INFO = {
   phoneE164: "+919242855707",
   rawPhone: "+919242855707",
   email: "medicareskin.cosmeticclinic@gmail.com",
-  address: "Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078",
+  address: "30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078",
   hours: "Monday – Saturday: 10:00 AM – 7:00 PM | Sunday: Closed",
   whatsappNumber: "919242855707",
   googleMapsLink: "https://maps.app.goo.gl/G5NWQuyQ9cP4xdPA9",

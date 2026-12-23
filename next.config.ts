@@ -66,6 +66,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // medicareskin.com is the main site: when the .in domain points at this deployment,
+      // every URL moves to the same path on .com (kit B, correction 16).
+      ...[['/', '/'], ['/:path+', '/:path+/']].map(([source, to]) => ({
+        source,
+        has: [{ type: 'host' as const, value: '(?:www\\.)?medicareskin\\.in' }],
+        destination: `https://www.medicareskin.com${to}`,
+        permanent: true,
+      })),
       ...[...FIX_KIT_REDIRECTS, ...LEGACY_PAGE_REDIRECTS].flatMap(([from, to]) => [
         { source: from, destination: to, permanent: true },
         { source: `${from}/`, destination: to, permanent: true },

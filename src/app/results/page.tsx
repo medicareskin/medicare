@@ -271,7 +271,7 @@ export default function ResultsPage() {
                 <h3>Yelachenahalli Metro</h3>
               </div>
               <p className="route-desc">
-                Located directly opposite Yelachenahalli Metro Station Gate 2 (Green Line, Pillar 100). Under 2 minutes walk from train exit.
+                About 2 minutes&rsquo; walk from Yelachenahalli Metro Station (Green Line), near the back gate of Jyothi Kendriya Vidyalaya.
               </p>
               <div className="route-tag">
                 <span>Green Line Metro Corridor</span>

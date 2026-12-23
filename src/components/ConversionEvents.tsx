@@ -10,16 +10,15 @@ import { useEffect } from 'react';
  *   form_start      first input in a form, once per form per page view
  *   generate_lead   booking form submitted (BookingForm dispatches "clinic:lead")
  *
- * This component loads NO third-party script. It only sends events when a consented
- * gtag (GA4 / Google Ads) is already present on window. Until the clinic adds GA4 behind
- * consent, every call is a no-op. No names, numbers or health concerns are ever sent.
+ * This component loads NO third-party script. It only sends events when gtag is present,
+ * which ConsentedAnalytics loads after the visitor allows it. Before that every call is a
+ * no-op. No names, numbers or health concerns are ever sent.
  *
- * Set NEXT_PUBLIC_ADS_CONVERSION (e.g. "AW-16538695288/gAjTCOqyjrMdEPjsoc49") to also fire
- * the Google Ads conversion on call and WhatsApp taps.
+ * Call and WhatsApp taps also fire the clinic's existing Google Ads conversion (kit F).
  */
 type Gtag = (command: 'event', name: string, params?: Record<string, unknown>) => void;
 
-const ADS_CONVERSION = process.env.NEXT_PUBLIC_ADS_CONVERSION ?? '';
+const ADS_CONVERSION = 'AW-16538695288/gAjTCOqyjrMdEPjsoc49';
 
 function send(name: string, params: Record<string, unknown> = {}) {
   const gtag = (window as unknown as { gtag?: Gtag }).gtag;

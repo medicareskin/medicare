@@ -13,7 +13,7 @@ export const clinic = {
   telephone: PHONE,
   email: 'medicareskin.cosmeticclinic@gmail.com',
   postalAddress: {
-    streetAddress: 'Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road',
+    streetAddress: '30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road',
     addressLocality: 'Bengaluru',
     addressRegion: 'Karnataka',
     postalCode: '560078',
@@ -23,21 +23,14 @@ export const clinic = {
   // Publication gates: source document ID and date of verification are mandatory.
   openingHours: [
     {
-      source: 'Clinic Master Schedule 2026',
-      verifiedAt: '2026-11-17',
+      source: 'Clinic corrections sheet, 19 Dec 2026 (Sunday closed)',
+      verifiedAt: '2026-12-19',
       weekdays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       opens: '10:00',
-      closes: '20:30',
-    },
-    {
-      source: 'Clinic Master Schedule 2026',
-      verifiedAt: '2026-11-17',
-      weekdays: ['Sunday'],
-      opens: '10:00',
-      closes: '13:00',
+      closes: '18:00',
     },
   ] as null | { source: string; verifiedAt: string; weekdays: string[]; opens: string; closes: string }[],
-  doctorConsultationHours: 'Mon–Sat: 10:30 AM – 1:30 PM & 5:30 PM – 8:30 PM; Sun: 10:30 AM – 1:00 PM (Prior Appointment)',
+  doctorConsultationHours: 'Mon–Sat: 10:00 AM – 6:00 PM; Sunday closed',
   coordinates: { latitude: 12.8943407, longitude: 77.5712319, source: 'Google Business Profile pin, checked 9 Dec 2026 (Fix Kit E1)' } as null | { latitude: number; longitude: number; source: string },
   medicalRegistration: { council: 'Karnataka Medical Council', number: '63284', evidence: 'KMC Registration 63284 (Practo & Clinic Record)' } as null | { council: string; number: string; evidence: string },
   medicalSchool: { school: 'Bangalore Medical College & Research Institute (BMCRI)', graduationYear: 2005, evidence: 'Verified Degree Record' } as null | { school: string; graduationYear?: number; evidence: string },

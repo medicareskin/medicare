@@ -1,7 +1,35 @@
 import type { Metadata } from 'next';
 import { indexingEnabled, site } from './site';
+import { brandClinic, DAY_LONG } from './brand-clinic';
+import { approvedFeeLabel } from './pricing';
 
-export function meta(title: string, description: string, path: string, approved = true): Metadata {
+/** Schema hours, grouped by identical opening times, from the one hours table. */
+const openingHoursSpecification = Object.entries(
+  Object.entries(brandClinic.hours).reduce<Record<string, string[]>>((acc, [day, slots]) => {
+    slots.forEach(([opens, closes]) => { (acc[`${opens}-${closes}`] ||= []).push(DAY_LONG[Number(day)]); });
+    return acc;
+  }, {})
+).map(([key, dayOfWeek]) => {
+  const [opens, closes] = key.split('-');
+  return { '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes };
+});
+const consultationFee = approvedFeeLabel('consultation');
+
+/** Search results cut descriptions near 160 characters: end on a whole sentence, else a whole word. */
+export function clipDescription(text: string, max = 158): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const sentence = cut.lastIndexOf('. ');
+  if (sentence >= 90) return cut.slice(0, sentence + 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:(]+$/, '')}…`;
+}
+
+/** "23 December 2026" from an ISO date, so the visible date always matches the machine-readable one. */
+export const longDate = (iso: string) =>
+  new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+export function meta(title: string, rawDescription: string, path: string, approved = true): Metadata {
+  const description = clipDescription(rawDescription);
   const index = indexingEnabled() && approved;
   const canonicalUrl = `${site.url}${path}`;
 
@@ -51,6 +79,7 @@ export const physicianEntity = {
     'https://www.practo.com/bangalore/doctor/dr-sujay-m-dermatologist-cosmetologist?practice_id=776524&specialization=Dermatologist'
   ],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bangalore Medical College and Research Institute' },
+  knowsLanguage: [...brandClinic.languages],
   worksFor: { '@id': `${site.url}/#clinic` }
 };
 
@@ -65,14 +94,17 @@ export const clinicEntity = {
   logo: `${site.url}/brand/logo-512.png`,
   isAcceptingNewPatients: true,
   currenciesAccepted: 'INR',
-  image: `${site.url}/images/clinic_location_facade.jpg`,
+  image: `${site.url}/brand/logo-512.png`,
   telephone: site.phoneE164,
   email: site.email,
-  priceRange: '₹₹',
+  priceRange: consultationFee ? `Consultation ${consultationFee}` : '₹₹',
+  paymentAccepted: 'Cash, Credit Card, Debit Card, UPI (Google Pay)',
+  knowsLanguage: [...brandClinic.languages],
+  amenityFeature: { '@type': 'LocationFeatureSpecification', name: 'Parking', value: true },
   medicalSpecialty: 'https://schema.org/Dermatologic',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road',
+    streetAddress: site.streetAddress,
     addressLocality: 'Bengaluru',
     addressRegion: 'Karnataka',
     postalCode: '560078',
@@ -101,26 +133,7 @@ export const clinicEntity = {
     site.instagramUrl,
     'https://www.practo.com/Bangalore/clinic/medicare-skin-cosmetic-clinic-jp-nagar-1-phase-1'
   ],
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '10:30',
-      closes: '13:30'
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '17:30',
-      closes: '20:30'
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday'],
-      opens: '10:30',
-      closes: '13:00'
-    }
-  ],
+  openingHoursSpecification,
   knowsAbout: [
     'Clinical Dermatology',
     'Acne Scar Treatment',

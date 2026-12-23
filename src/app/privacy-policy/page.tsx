@@ -4,7 +4,7 @@ import { meta } from '@/lib/metadata';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = meta(
-  'Privacy Policy & Analytics Preferences | Medicare Skin Clinic Bengaluru',
+  'Privacy Policy & Analytics Choices | Medicare Skin',
   'Information about appointment form data, patient confidentiality, and website analytics preferences at Medicare Skin & Cosmetic Clinic.',
   '/privacy-policy/',
   false
@@ -113,7 +113,7 @@ export default function PrivacyPolicyPage() {
               <span style={{ color: '#942876' }}>4.</span> Website Analytics &amp; Cookie Preferences
             </h2>
             <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: '0 0 12px' }}>
-              Our website uses strictly minimal, privacy-centric telemetry. Non-essential usage analytics runs only if you explicitly provide affirmative consent.
+              Our website uses strictly minimal, privacy-centric telemetry. Non-essential usage analytics runs only if you explicitly provide affirmative consent. If you allow it, Google Analytics and the Google Ads tag count page visits and taps on the call, WhatsApp, directions and booking buttons. Advertising personalisation is switched off, and you can withdraw consent by clearing this site&rsquo;s data in your browser.
             </p>
             <div style={{ background: '#FAF7FA', padding: '16px 20px', borderRadius: '14px', border: '1px solid #ECE7F2', fontSize: '0.88rem', color: '#5C5268', lineHeight: 1.6 }}>
               <strong style={{ color: '#2B1B4D', display: 'block', marginBottom: '4px' }}>
@@ -155,7 +155,7 @@ export default function PrivacyPolicyPage() {
               <div><strong>Telephone:</strong> {site.phoneDisplay}</div>
               <div><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></div>
               <div><strong>Address:</strong> {site.address}</div>
-              <div><strong>Last updated:</strong> 12 December 2026</div>
+              <div><strong>Last updated:</strong> 23 December 2026</div>
             </div>
           </section>
         </div>

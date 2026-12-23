@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 import { breadcrumbs, jsonLd, meta, physicianEntity } from '@/lib/metadata';
-import { brandClinic, finderGroups, waHref } from '@/lib/brand-clinic';
+import { brandClinic, finderGroups, hoursSummary, waHref } from '@/lib/brand-clinic';
 import { Icon } from '@/components/brand/Icon';
 import { ClinicStatus, HoursTable } from '@/components/brand/ClinicWidgets';
 import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
@@ -38,8 +38,8 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Are consultations available on Sunday?',
-    a: <>Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only.</>,
-    text: 'Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only.',
+    a: <>No. Dr. Sujay consults {hoursSummary[0].days}, {hoursSummary[0].time}. The clinic is closed on Sundays.</>,
+    text: `No. Dr. Sujay consults ${hoursSummary[0].days}, ${hoursSummary[0].time}. The clinic is closed on Sundays.`,
   },
 ];
 
@@ -93,6 +93,7 @@ export default function DoctorPage() {
             <div><dt>DDVL</dt><dd>Diploma in Dermatology, Venereology and Leprosy, {d.school}</dd></div>
             {d.kmc ? <div><dt>Registration</dt><dd>Karnataka Medical Council, Reg. No. {d.kmc}</dd></div> : null}
             <div><dt>Practises at</dt><dd>{brandClinic.name}, Yelachenahalli, Kanakapura Main Road</dd></div>
+            <div><dt>Languages</dt><dd>{brandClinic.languages.join(', ')}</dd></div>
           </dl>
 
           <h2>What Dr. Sujay treats</h2>

@@ -1,11 +1,11 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {meta} from '@/lib/metadata';
+import {breadcrumbs, jsonLd, meta} from '@/lib/metadata';
 import {categories, treatments, categoryToSlug, treatmentPath} from '@/lib/treatments';
-import {indexingEnabled} from '@/lib/site';
+import {indexingEnabled, site} from '@/lib/site';
 
 export const metadata: Metadata = meta(
-  'Skin, Hair & Aesthetic Treatments',
+  'Skin, Hair & Laser Treatments in Bengaluru | Medicare Skin',
   'Browse dermatologist-led treatment information for skin, hair, laser, aesthetic and medical skin concerns at Medicare Skin Bengaluru.',
   '/treatments/'
 );
@@ -21,8 +21,26 @@ export default async function Treatments({
     (t) => (!indexingEnabled() || t.available) && (!active || t.category === active)
   );
 
+  const listed = treatments.filter((t) => t.available);
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${site.url}/treatments/#webpage`,
+    url: `${site.url}/treatments/`,
+    name: 'Skin, hair and laser treatments',
+    about: { '@id': `${site.url}/#clinic` },
+    inLanguage: 'en-IN',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: listed.length,
+      itemListElement: listed.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${site.url}${treatmentPath(t)}` })),
+    },
+  };
+
   return (
     <section className="container section">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Treatments', path: '/treatments/' }])) }} />
       <p className="eyebrow">CLINICAL SERVICES</p>
       <h1>Explore Treatments & Skin Concerns</h1>
       <p className="hero-lede">

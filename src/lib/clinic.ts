@@ -8,7 +8,7 @@ export const clinic = {
   email: "medicareskin.cosmeticclinic@gmail.com",
   locationName: "Yelachenahalli, South Bengaluru",
   address: {
-    streetAddress: "Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road",
+    streetAddress: "30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road",
     addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
     postalCode: "560078",

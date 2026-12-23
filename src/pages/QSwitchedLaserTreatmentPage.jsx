@@ -89,7 +89,7 @@ export default function QSwitchedLaserTreatmentPage({ onOpenBooking, onNavigateP
           "telephone": "+91-9242855707",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road",
+            "streetAddress": "30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road",
             "addressLocality": "Bengaluru",
             "addressRegion": "Karnataka",
             "postalCode": "560078",
@@ -1206,7 +1206,7 @@ export default function QSwitchedLaserTreatmentPage({ onOpenBooking, onNavigateP
 
             <div style={{ fontSize: '13.5px', color: '#CDBACF', lineHeight: 1.6, borderTop: '1px solid rgba(255, 255, 255, 0.15)', paddingTop: '20px' }}>
               <div>Website: <strong style={{ color: '#FFFFFF' }}>www.medicareskin.com</strong></div>
-              <div>Location: <strong>Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru – 560078.</strong></div>
+              <div>Location: <strong>30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru – 560078.</strong></div>
               <div style={{ marginTop: '10px', fontSize: '12px', opacity: 0.85, fontStyle: 'italic' }}>
                 Medical disclaimer: This page provides general educational information and does not replace an individual clinical examination. Treatment suitability and outcomes vary.
               </div>

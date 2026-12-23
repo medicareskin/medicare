@@ -31,7 +31,7 @@ test('Fees are shown only when approved by the clinic', () => {
 });
 
 test('Clarity loads only with a project id and the visitor\'s consent', () => {
-  const c = file('src/components/ClarityConsented.tsx');
+  const c = file('src/components/ConsentedAnalytics.tsx');
   assert.match(c, /NEXT_PUBLIC_CLARITY_PROJECT_ID/);
   assert.match(c, /localStorage\.getItem\(KEY\)/);
   assert.match(c, /consentv2/);

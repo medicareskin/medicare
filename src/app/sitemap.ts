@@ -5,7 +5,7 @@ import { articles, articleModified } from '@/lib/articles';
 import { areas, AREAS_LAST_UPDATED } from '@/lib/areas';
 
 /** Last content change on non-blog pages. Move it only when those pages actually change. */
-const SITE_LAST_MODIFIED = '2026-12-08';
+const SITE_LAST_MODIFIED = '2026-12-23';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!indexingEnabled()) return [];
@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     '/about/',
     '/contact/',
+    '/fees/',
     '/concerns/',
     '/treatments/',
     '/treatments/aesthetic-dermatology/',

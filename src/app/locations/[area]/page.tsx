@@ -5,7 +5,7 @@ import { MapOnTap } from '@/components/MapOnTap';
 import { ContactStrip } from '@/components/Elements';
 import { site, mapUrl, waLink } from '@/lib/site';
 import { clinic } from '@/lib/clinic-facts';
-import { meta, jsonLd, clinicEntity } from '@/lib/metadata';
+import { meta, jsonLd, clinicEntity, longDate } from '@/lib/metadata';
 import { areas, findArea, AREAS_LAST_UPDATED } from '@/lib/areas';
 
 export const dynamicParams = false;
@@ -187,7 +187,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
           ))}
         </p>
         <p className="micro" style={{ opacity: 0.75, marginTop: '12px' }}>
-          Page updated <time dateTime={AREAS_LAST_UPDATED}>16 December 2026</time>. Information on this page is
+          Page updated <time dateTime={AREAS_LAST_UPDATED}>{longDate(AREAS_LAST_UPDATED)}</time>. Information on this page is
           general and does not replace an in-person consultation.
         </p>
       </div>

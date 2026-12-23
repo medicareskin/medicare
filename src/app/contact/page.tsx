@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 import { breadcrumbs, clinicEntity, jsonLd, meta } from '@/lib/metadata';
-import { brandClinic, waHref } from '@/lib/brand-clinic';
+import { brandClinic, hoursSummary, waHref } from '@/lib/brand-clinic';
 import { Icon } from '@/components/brand/Icon';
 import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
 import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
@@ -17,13 +17,28 @@ export const metadata: Metadata = meta(
 const FAQS: Faq[] = [
   {
     q: 'Are you open on Sundays?',
-    a: <>Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only. Please call or WhatsApp first.</>,
-    text: 'Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only. Please call or WhatsApp first.',
+    a: <>No. The clinic is open {hoursSummary[0].days}, {hoursSummary[0].time}, and is closed on Sundays.</>,
+    text: `No. The clinic is open ${hoursSummary[0].days}, ${hoursSummary[0].time}, and is closed on Sundays.`,
   },
   {
     q: 'Do I need an appointment?',
     a: <>Booking means you won&rsquo;t wait long. Walk-ins are seen when Dr. Sujay has a free slot.</>,
     text: "Booking means you won't wait long. Walk-ins are seen when Dr. Sujay has a free slot.",
+  },
+  {
+    q: 'Is there parking at the clinic?',
+    a: <>Yes. {brandClinic.parking}.</>,
+    text: `Yes. ${brandClinic.parking}.`,
+  },
+  {
+    q: 'Which languages are spoken at the clinic?',
+    a: <>{brandClinic.languages.join(', ')}.</>,
+    text: `${brandClinic.languages.join(', ')}.`,
+  },
+  {
+    q: 'How can I pay?',
+    a: <>By {brandClinic.payment.slice(0, -1).join(', ')} or {brandClinic.payment.at(-1)}.</>,
+    text: `By ${brandClinic.payment.slice(0, -1).join(', ')} or ${brandClinic.payment.at(-1)}.`,
   },
   {
     q: 'Which areas do patients come from?',
@@ -77,7 +92,13 @@ export default function ContactPage() {
             </ul>
             <h3>Getting here</h3>
             <p><strong>By metro:</strong> Yelachenahalli station, Green Line. Leave towards Jyothi Layout; the clinic is about 2 minutes&rsquo; walk.</p>
-            <p><strong>By road:</strong> off Kanakapura Main Road at Yelachenahalli, near the back gate of Jyothi Kendriya Vidyalaya.</p>
+            <p><strong>By road:</strong> off Kanakapura Main Road at Yelachenahalli, near the back gate of Jyothi Kendriya Vidyalaya. {brandClinic.parking}.</p>
+            <h3>Good to know</h3>
+            <dl className="ms-facts">
+              <dt>Languages</dt><dd>{brandClinic.languages.join(', ')}</dd>
+              <dt>Payment</dt><dd>{brandClinic.payment.join(', ')}</dd>
+              <dt>Parking</dt><dd>{brandClinic.parking}</dd>
+            </dl>
           </div>
           <MapOnDemand />
         </div>

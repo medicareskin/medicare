@@ -101,7 +101,7 @@ export default function About() {
               Serving Patients Across South Bengaluru
             </h2>
             <p style={{ fontSize: '0.98rem', lineHeight: 1.6, color: 'var(--ink)', marginBottom: '14px' }}>
-              Conveniently located on Kanakapura Main Road, directly opposite Yelachenahalli Metro Station, Medicare Skin Clinic is easily accessible from JP Nagar, Banashankari, Jayanagar, and Konanakunte.
+              Located just off Kanakapura Main Road, about 2 minutes&rsquo; walk from Yelachenahalli Metro Station, Medicare Skin Clinic is easily accessible from JP Nagar, Banashankari, Jayanagar, and Konanakunte.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '22px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.92rem' }}>
@@ -130,11 +130,11 @@ export default function About() {
             <div style={{ borderTop: '1px solid var(--line)', paddingTop: '14px', marginBottom: '14px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.92rem', marginBottom: '8px' }}>
                 <strong>Monday – Saturday:</strong>
-                <span>10:30 AM – 1:30 PM &amp; 5:30 PM – 8:30 PM</span>
+                <span>10:00 AM – 6:00 PM</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.92rem' }}>
                 <strong>Sunday:</strong>
-                <span style={{ color: 'var(--magenta)' }}>By Prior Appointment</span>
+                <span style={{ color: 'var(--magenta)' }}>Closed</span>
               </div>
             </div>
             <a

@@ -1,3 +1,4 @@
+const STREET = "30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road";
 export const site = {
   name: "Medicare Skin & Cosmetic Clinic",
   shortName: "Medicare Skin",
@@ -5,9 +6,9 @@ export const site = {
   phoneDisplay: "+91 92428 55707",
   phoneE164: "+919242855707",
   whatsappNumber: "919242855707",
-  // Confirm with Google Business Profile and clinic owner before production.
   email: "medicareskin.cosmeticclinic@gmail.com",
-  address: "Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078",
+  streetAddress: STREET,
+  address: `${STREET}, Bengaluru 560078`,
   addressShort: "Jyothi Layout, near Yelachenahalli Metro Station, Bengaluru 560078",
   doctor: "Dr. (Mrs.) Sujay M",
   qualification: "MBBS, DDVL",

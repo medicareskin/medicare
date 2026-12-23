@@ -7,7 +7,7 @@ import {
   categoryToSlug,
 } from '@/lib/treatments';
 import {getClinicalArticle} from '@/lib/clinicalContent';
-import {meta, jsonLd, breadcrumbs} from '@/lib/metadata';
+import {meta, jsonLd, breadcrumbs, longDate} from '@/lib/metadata';
 import {CTA, Breadcrumbs, PhotoSlot} from '@/components/Elements';
 import {site, waLink, indexingEnabled} from '@/lib/site';
 
@@ -57,6 +57,7 @@ export default async function CategoryTreatmentPage({
     {label: t.title, href: `/treatments/${category}/${slug}/`},
   ];
 
+  const reviewedOn = article?.medicalReviewer?.isoDate || '2026-12-08';
   const structuredItems: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
@@ -72,7 +73,7 @@ export default async function CategoryTreatmentPage({
         honorificPrefix: 'Dr.',
         description: 'MBBS, DDVL · Senior Consultant Dermatologist at Medicare Skin & Cosmetic Clinic',
       },
-      lastReviewed: article?.medicalReviewer?.isoDate || '2026-12-08',
+      lastReviewed: reviewedOn,
     },
     breadcrumbs(parts.map((x) => ({name: x.label, path: x.href}))),
   ];
@@ -308,7 +309,7 @@ export default async function CategoryTreatmentPage({
                 Dermatology (AAD) guidance and Indian skin epidemiology. Treatment is customized after in-person
                 examination at our clinic near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru.
               </p>
-              <p className="micro muted">Last clinical review: 16 November 2026 · Clinical registration verified</p>
+              <p className="micro muted">Last clinical review: <time dateTime={reviewedOn}>{longDate(reviewedOn)}</time> · KMC Reg. No. 63284</p>
             </section>
 
             {article?.references && article.references.length > 0 && (

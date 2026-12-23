@@ -38,7 +38,7 @@ export default function LocalSeoPage({ initialLocality = 'kanakapura-road', onOp
       tagline: 'Directly at Yelachenahalli Metro Station, Kanakapura Main Road',
       distance: '0.1 km (1 min walk from Yelachenahalli Metro Station Gate 2)',
       commuteInfo: '1 minute walk from Yelachenahalli Metro (Green Line). Dedicated customer parking available right outside the clinic.',
-      landmark: 'Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout',
+      landmark: '30/3, 2nd Main, 2nd Cross, Jyothi Layout',
       intro: 'Medicare Skin & Cosmetic Clinic is the neighborhood dermatology hub for Yelachenahalli, Jyothi Layout, and Kanakapura Road. Senior Dermatologist Dr. Sujay M (MBBS, DDVL) provides clinical expertise in melasma, acne scar reconstruction, HydraFacial skin hydration, Q-switched laser toning, and trichology with over 18 years of dedicated practice.',
       treatmentsAvailable: [
         'Q-Switched Nd:YAG Laser Toning for Melasma & Pigmentation',
@@ -57,7 +57,7 @@ export default function LocalSeoPage({ initialLocality = 'kanakapura-road', onOp
       localFaqs: [
         {
           q: 'Where is Medicare Skin Clinic located in Yelachenahalli?',
-          a: 'Medicare Skin & Cosmetic Clinic is located at Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, Yelachenahalli, South Bengaluru 560078. It is just a 1-minute walk from Yelachenahalli Metro Station on the Green Line.'
+          a: 'Medicare Skin & Cosmetic Clinic is located at 30/3, 2nd Main, 2nd Cross, Jyothi Layout, Yelachenahalli, South Bengaluru 560078. It is just a 1-minute walk from Yelachenahalli Metro Station on the Green Line.'
         },
         {
           q: 'Is parking available at the clinic in Yelachenahalli?',
@@ -344,7 +344,7 @@ export default function LocalSeoPage({ initialLocality = 'kanakapura-road', onOp
     'medicalSpecialty': ['Dermatology', 'CosmeticDermatology'],
     'address': {
       '@type': 'PostalAddress',
-      'streetAddress': 'Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road',
+      'streetAddress': '30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road',
       'addressLocality': 'Bengaluru',
       'addressRegion': 'Karnataka',
       'postalCode': '560078',

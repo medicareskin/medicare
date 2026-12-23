@@ -4,7 +4,7 @@ export const runtime='nodejs';
 export const dynamic='force-dynamic';
 const fail=(message:string,status:number)=>NextResponse.json({error:message},{status,headers:{'Cache-Control':'no-store'}});
 function istDate(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=(t:string)=>parts.find(p=>p.type===t)?.value;return `${get('year')}-${get('month')}-${get('day')}`;}
-const validDate=(value:string)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const time=Date.parse(`${value}T00:00:00Z`);return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===value&&value>=istDate()&&time<Date.now()+365*86400000;};
+const validDate=(value:string)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const time=Date.parse(`${value}T00:00:00Z`);return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===value&&new Date(time).getUTCDay()!==0&&value>=istDate()&&time<Date.now()+365*86400000;};
 export async function POST(req:NextRequest){
  // Appointment data can be sensitive: no console logging, analytics pixels or GET endpoint.
  const origin=req.headers.get('origin');if(origin&&new URL(origin).host!==req.nextUrl.host)return fail('Request origin was rejected.',403);

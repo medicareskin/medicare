@@ -29,7 +29,7 @@ export default function BlogDirectoryPage() {
       telephone: site.phoneE164,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road',
+        streetAddress: '30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road',
         addressLocality: 'Bengaluru',
         addressRegion: 'Karnataka',
         postalCode: '560078',

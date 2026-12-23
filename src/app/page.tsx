@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 import { clinicEntity, physicianEntity, jsonLd, meta } from '@/lib/metadata';
-import { brandClinic, finderGroups, signatureTreatments, waHref } from '@/lib/brand-clinic';
+import { brandClinic, finderGroups, hoursSummary, signatureTreatments, waHref } from '@/lib/brand-clinic';
 import { approvedFeeLabel } from '@/lib/pricing';
 import { Icon } from '@/components/brand/Icon';
 import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
@@ -22,6 +22,10 @@ export const metadata: Metadata = meta(
   '/'
 );
 
+const consultationFee = approvedFeeLabel('consultation');
+const feeText = consultationFee ? `The consultation fee is ${consultationFee}. ` : '';
+const payText = `You can pay by ${brandClinic.payment.slice(0, -1).join(', ')} or ${brandClinic.payment.at(-1)}.`;
+
 const FAQS: Faq[] = [
   {
     q: 'Do I need an appointment?',
@@ -30,18 +34,23 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How much does a consultation cost?',
-    a: <><ConsultationFee /> If you need a procedure, you get the number of sessions and the total cost before anything is done. <Link href="/fees/">Fees and sessions</Link></>,
-    text: 'If you need a procedure, you get the number of sessions and the total cost before anything is done. See the fees page for usual sessions and fees.',
+    a: <><ConsultationFee /> If you need a procedure, you get the number of sessions and the total cost before anything is done. {payText} <Link href="/fees/">Fees and sessions</Link></>,
+    text: `${feeText}If you need a procedure, you get the number of sessions and the total cost before anything is done. ${payText}`,
   },
   {
     q: 'Are you open on Sundays?',
-    a: <>Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only. Please call or WhatsApp first.</>,
-    text: 'Yes, on Sunday mornings from 10:30 am to 1 pm, by prior appointment only. Please call or WhatsApp first.',
+    a: <>No. The clinic is open {hoursSummary[0].days}, {hoursSummary[0].time}, and is closed on Sundays.</>,
+    text: `No. The clinic is open ${hoursSummary[0].days}, ${hoursSummary[0].time}, and is closed on Sundays.`,
   },
   {
     q: 'How do I reach the clinic by metro?',
     a: <>Get off at Yelachenahalli station on the Green Line. The clinic is near the back gate of Jyothi Kendriya Vidyalaya, about 2 minutes&rsquo; walk. <a href={brandClinic.map.placeUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>.</>,
     text: "Get off at Yelachenahalli station on the Green Line. The clinic is near the back gate of Jyothi Kendriya Vidyalaya, about 2 minutes' walk.",
+  },
+  {
+    q: 'Which languages can I speak at the clinic?',
+    a: <>{brandClinic.languages.join(', ')}.</>,
+    text: `${brandClinic.languages.join(', ')}.`,
   },
   {
     q: 'Can I ask a question on WhatsApp?',
@@ -191,7 +200,9 @@ export default function Home() {
               <dt>Main areas</dt>
               <dd>Acne and scars, pigmentation and melasma, hair fall, skin allergies and eczema, laser hair reduction</dd>
               <dt>Consultations</dt>
-              <dd>Monday to Saturday, and Sunday mornings by prior appointment, at this clinic</dd>
+              <dd>{hoursSummary[0].days}, {hoursSummary[0].time}, at this clinic</dd>
+              <dt>Languages</dt>
+              <dd>{brandClinic.languages.join(', ')}</dd>
             </dl>
             <Link className="ms-link-icon ms-link-quiet" href="/doctors/dr-sujay-m/">Read Dr. Sujay&rsquo;s full profile</Link>
           </div>
@@ -244,7 +255,7 @@ export default function Home() {
               {brandClinic.address.line2}<br />
               {brandClinic.address.city} {brandClinic.address.pin}
             </address>
-            <p>{brandClinic.address.landmark}.</p>
+            <p>{brandClinic.address.landmark}. {brandClinic.parking}.</p>
             <ClinicStatus />
             <HoursTable />
             <div className="ms-btn-row">

@@ -8,7 +8,7 @@ import { ContactQrPanel } from '@/components/ContactQrPanel';
 import { areas } from '@/lib/areas';
 
 export const metadata: Metadata = meta(
-  'Dermatologist Near Yelachenahalli Metro, South Bengaluru | Medicare Skin',
+  'Dermatologist near Yelachenahalli Metro | Medicare Skin',
   'Find Medicare Skin & Cosmetic Clinic in Jyothi Layout, Kanakapura Main Road near Yelachenahalli Metro Station. Consultation with Dr. (Mrs.) Sujay M (MBBS, DDVL).',
   '/locations/yelachenahalli/'
 );

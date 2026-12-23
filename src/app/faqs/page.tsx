@@ -71,7 +71,7 @@ const faqCategories = [
     questions: [
       {
         q: 'Where is Medicare Skin Clinic located and is there parking?',
-        a: 'The clinic is situated at Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, Kanakapura Main Road, directly opposite Yelachenahalli Metro Station (Green Line) in South Bengaluru. Dedicated two-wheeler and street car parking are available.'
+        a: 'The clinic is situated at 30/3, 2nd Main, 2nd Cross, Jyothi Layout, Kanakapura Main Road, about 2 minutes\' walk from Yelachenahalli Metro Station (Green Line) in South Bengaluru. Ample parking is available. The clinic is open Monday to Saturday, 10:00 am to 6:00 pm, and closed on Sunday.'
       },
       {
         q: 'How do I book or reschedule an appointment?',

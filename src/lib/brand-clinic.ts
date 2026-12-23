@@ -6,10 +6,10 @@
  * messages all read from here. The same facts must appear word for word on
  * Google Business Profile and every directory (kit E-Local-SEO/nap-and-hours-master.md).
  *
- * HOURS: these are the consultation hours already published on this site
- * (schema in src/lib/metadata.ts and the booking schedule). Google Business
- * Profile showed Mon-Sat 10 am-6 pm on 17 Dec 2026, so the clinic must
- * confirm one set of hours and update Google, this file and the schema together.
+ * CONFIRMED BY THE CLINIC (corrections sheet, 19 Dec 2026): Monday to Saturday
+ * 10 am to 6 pm, Sunday closed; door number 30/3; consultation fee in
+ * src/lib/pricing.ts; languages, payment and parking below. The schema in
+ * src/lib/metadata.ts reads its hours from here.
  */
 import { site } from './site';
 import { clinic as facts } from './clinic-facts';
@@ -31,7 +31,7 @@ export const brandClinic = {
   whatsappNumber: site.whatsappNumber,
   email: site.email,
   address: {
-    line1: '2nd Main, 2nd Cross, Jyothi Layout',
+    line1: '30/3, 2nd Main, 2nd Cross, Jyothi Layout',
     line2: 'Yelachenahalli, Kanakapura Main Road',
     city: 'Bengaluru, Karnataka',
     pin: '560078',
@@ -47,21 +47,22 @@ export const brandClinic = {
   timeZone: 'Asia/Kolkata',
   /** 0 = Sunday ... 6 = Saturday, 24-hour "HH:MM". Empty list = closed. */
   hours: {
-    0: [['10:30', '13:00']],
-    1: [['10:30', '13:30'], ['17:30', '20:30']],
-    2: [['10:30', '13:30'], ['17:30', '20:30']],
-    3: [['10:30', '13:30'], ['17:30', '20:30']],
-    4: [['10:30', '13:30'], ['17:30', '20:30']],
-    5: [['10:30', '13:30'], ['17:30', '20:30']],
-    6: [['10:30', '13:30'], ['17:30', '20:30']],
+    0: [],
+    1: [['10:00', '18:00']],
+    2: [['10:00', '18:00']],
+    3: [['10:00', '18:00']],
+    4: [['10:00', '18:00']],
+    5: [['10:00', '18:00']],
+    6: [['10:00', '18:00']],
   } as Record<number, Slot[]>,
-  /** Sunday consultations are by prior appointment only. */
-  sundayNote: 'by prior appointment',
+  languages: ['English', 'Kannada', 'Hindi'],
+  payment: ['Google Pay (UPI)', 'card', 'cash'],
+  parking: 'Ample parking available',
   closedDates: ['2026-12-25', '2027-01-01'],
   /** `api` is the value the appointment API accepts for preferred_window. */
   bookingWindows: [
-    { from: '10:30', to: '13:30', label: 'Morning, 10:30 am to 1:30 pm', api: 'Morning' },
-    { from: '17:30', to: '20:30', label: 'Evening, 5:30 pm to 8:30 pm', api: 'Evening' },
+    { from: '10:00', to: '13:00', label: 'Morning, 10 am to 1 pm', api: 'Morning' },
+    { from: '13:00', to: '18:00', label: 'Afternoon, 1 pm to 6 pm', api: 'Afternoon' },
   ],
   bookingDaysAhead: 10,
   links: {
@@ -123,8 +124,10 @@ export const formatSlots = (slots: readonly Slot[]) =>
 /** Static summary for server-rendered text (footer, fallbacks). */
 export const hoursSummary = [
   { days: 'Monday to Saturday', time: formatSlots(brandClinic.hours[1]) },
-  { days: 'Sunday', time: `${formatSlots(brandClinic.hours[0])}, ${brandClinic.sundayNote}` },
+  { days: 'Sunday', time: formatSlots(brandClinic.hours[0]) },
 ];
+/** "Monday to Saturday, 10 am to 6 pm. Closed on Sunday." */
+export const hoursSentence = `${hoursSummary[0].days}, ${hoursSummary[0].time}. Closed on Sunday.`;
 
 export function statusText(date?: Date): { open: boolean; text: string } {
   const now = clinicNow(date);

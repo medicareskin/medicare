@@ -5,7 +5,7 @@ import {BrandHeader} from '@/components/brand/BrandHeader';
 import {BrandFooter} from '@/components/brand/Sections';
 import {WhatsAppFab} from '@/components/brand/ClinicWidgets';
 import {ConversionEvents} from '@/components/ConversionEvents';
-import {ClarityConsented} from '@/components/ClarityConsented';
+import {ConsentedAnalytics} from '@/components/ConsentedAnalytics';
 import './globals.css';
 import '@/styles/brand-v2.css';
 
@@ -42,5 +42,5 @@ export const metadata:Metadata={
   robots:{index:indexingEnabled(),follow:indexingEnabled()}
 };
 export const viewport={themeColor:'#FAF6F1',width:'device-width',initialScale:1,viewportFit:'cover' as const};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-IN" className={`${cormorant.variable} ${jost.variable}`}><body><a className="skip" href="#main">Skip to main content</a><BrandHeader/><main id="main">{children}</main><BrandFooter/><WhatsAppFab/><ConversionEvents/><ClarityConsented/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-IN" className={`${cormorant.variable} ${jost.variable}`}><body><a className="skip" href="#main">Skip to main content</a><BrandHeader/><main id="main">{children}</main><BrandFooter/><WhatsAppFab/><ConversionEvents/><ConsentedAnalytics/></body></html>}
 

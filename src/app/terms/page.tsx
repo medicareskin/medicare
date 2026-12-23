@@ -4,7 +4,7 @@ import { meta } from '@/lib/metadata';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = meta(
-  'Website Terms of Service & Clinic Policies | Medicare Skin Bengaluru',
+  'Terms of Use & Clinic Policies | Medicare Skin, Bengaluru',
   'Official website terms of service, appointment request policy, medical disclaimers, and consultation guidelines for Medicare Skin & Cosmetic Clinic in South Bengaluru.',
   '/terms/',
   true
@@ -153,7 +153,7 @@ export default function TermsPage() {
               <div><strong>Chief Dermatologist:</strong> Dr. (Mrs.) Sujay M, MBBS, DDVL</div>
               <div><strong>Official Clinic Email:</strong> <a href="mailto:medicareskin.cosmeticclinic@gmail.com" style={{ color: '#942876', textDecoration: 'none', fontWeight: 600 }}>medicareskin.cosmeticclinic@gmail.com</a></div>
               <div><strong>Official Telephone:</strong> <a href="tel:+919242855707" style={{ color: '#942876', textDecoration: 'none', fontWeight: 600 }}>+91 92428 55707</a></div>
-              <div><strong>Postal Address:</strong> Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078</div>
+              <div><strong>Postal Address:</strong> 30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078</div>
               <div><strong>Governing Law &amp; Jurisdiction:</strong> Bengaluru, Karnataka, India</div>
             </div>
           </section>

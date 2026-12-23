@@ -29,13 +29,13 @@ export type Area = {
 
 const CLINIC = 'Medicare Skin & Cosmetic Clinic';
 
-export const AREAS_LAST_UPDATED = '2026-12-16';
+export const AREAS_LAST_UPDATED = '2026-12-23';
 
 export const areas: Area[] = [
   {
     slug: 'jp-nagar',
     name: 'JP Nagar',
-    title: 'Dermatologist near JP Nagar, Bengaluru | Medicare Skin, Yelachenahalli',
+    title: 'Dermatologist near JP Nagar, Bengaluru | Medicare Skin',
     description:
       'Skin, hair and laser consultations with Dr. (Mrs.) Sujay M (MBBS, DDVL) for JP Nagar residents. The clinic is in Jyothi Layout, one Green Line metro stop south of JP Nagar station.',
     quickAnswer: `${CLINIC} is one Namma Metro Green Line stop south of JP Nagar station, near Yelachenahalli Metro on Kanakapura Main Road. There is no branch in JP Nagar itself. Dermatologist Dr. (Mrs.) Sujay M (MBBS, DDVL) sees patients for skin, hair and laser concerns by appointment.`,
@@ -78,7 +78,7 @@ export const areas: Area[] = [
   {
     slug: 'jayanagar',
     name: 'Jayanagar',
-    title: 'Dermatologist for Jayanagar Residents | Medicare Skin, South Bengaluru',
+    title: 'Dermatologist for Jayanagar Residents | Medicare Skin',
     description:
       'Jayanagar residents can consult Dr. (Mrs.) Sujay M (MBBS, DDVL) at Medicare Skin near Yelachenahalli Metro, on the same Green Line as Jayanagar station. Skin, hair and laser care.',
     quickAnswer: `${CLINIC} is on the same Namma Metro Green Line as Jayanagar station, four stops south at Yelachenahalli, off Kanakapura Main Road. There is no branch in Jayanagar. Dr. (Mrs.) Sujay M (MBBS, DDVL) offers dermatology, hair and laser consultations by appointment.`,
@@ -121,7 +121,7 @@ export const areas: Area[] = [
   {
     slug: 'banashankari',
     name: 'Banashankari',
-    title: 'Dermatologist near Banashankari | Medicare Skin, Yelachenahalli Metro',
+    title: 'Dermatologist near Banashankari, Bengaluru | Medicare Skin',
     description:
       'Banashankari residents can see Dr. (Mrs.) Sujay M (MBBS, DDVL) at Medicare Skin, two Green Line metro stops south of Banashankari station. Skin, hair and laser consultations.',
     quickAnswer: `${CLINIC} is two Namma Metro Green Line stops south of Banashankari station, near Yelachenahalli Metro on Kanakapura Main Road. There is no branch in Banashankari. Dr. (Mrs.) Sujay M (MBBS, DDVL) sees patients for skin, hair and laser concerns by appointment.`,
@@ -189,7 +189,7 @@ export const areas: Area[] = [
       {
         question: 'Where exactly is Medicare Skin on Kanakapura Road?',
         answer:
-          'At Jyothi Kendriya Vidyalaya back gate, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078.',
+          'At 30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078.',
       },
       {
         question: 'Is the clinic close to Konanakunte Cross?',
@@ -199,7 +199,7 @@ export const areas: Area[] = [
       {
         question: 'Is the clinic open on Sundays?',
         answer:
-          'The doctor sees patients on Sunday mornings by prior appointment. Please call or WhatsApp the clinic to confirm the time before you visit.',
+          'No. The clinic is open Monday to Saturday, 10 am to 6 pm, and is closed on Sundays.',
       },
     ],
     nearby: ['jp-nagar', 'banashankari', 'jayanagar'],
