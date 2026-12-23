@@ -45,14 +45,8 @@ Open `http://localhost:3000`. Preview pages work without credentials; **appointm
 ## Indexing and domain migration
 
 - Before launch, inspect old `.com` and `.in` URLs and export Search Console/backlinks. Create a **manual URL-to-URL redirect map**. Do not enable blanket redirects or lose ranking pages.
-- Preview Vercel projects: keep `NEXT_PUBLIC_ALLOW_INDEXING=false`. In the actual production deployment, set:
-
-```dotenv
-NEXT_PUBLIC_SITE_URL=https://www.medicareskin.com
-NEXT_PUBLIC_ALLOW_INDEXING=true
-```
-
-- `src/lib/site.ts` additionally checks `VERCEL_ENV=production`; previews remain `noindex`. `app/robots.ts` disallows preview crawling and `app/sitemap.ts` emits only when indexing enabled.
+- The Vercel production deployment on `www.medicareskin.com` is indexable by default. To switch it off, set `NEXT_PUBLIC_ALLOW_INDEXING=false` (meta robots, robots.txt, sitemap) and `PUBLIC_LAUNCH_APPROVED=false` (`X-Robots-Tag` header) in the production environment.
+- `src/lib/site.ts` and `src/lib/publication.ts` check `VERCEL_ENV=production`; previews and local builds remain `noindex`. `app/robots.ts` disallows preview crawling and `app/sitemap.ts` emits only when indexing enabled.
 - Verify every canonical, sitemap, heading and search snippet through Google Search Console, along with schema validator and live-page inspection.
 - See `docs/CONTENT_AND_MIGRATION.md` and `docs/DEPLOYMENT_CHECKLIST.md`.
 

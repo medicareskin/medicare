@@ -3,7 +3,9 @@ import { isApprovedProductionHost } from './lib/publication';
 
 export function proxy(request: NextRequest) {
   const response = NextResponse.next();
-  if (!isApprovedProductionHost(request.nextUrl.host)) {
+  // The public hostname: behind `next start` nextUrl.host is the listening address.
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? request.nextUrl.host;
+  if (!isApprovedProductionHost(host)) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
   return response;
