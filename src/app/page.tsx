@@ -6,6 +6,7 @@ import { clinicEntity, physicianEntity, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, finderGroups, hoursSummary, signatureTreatments, waHref } from '@/lib/brand-clinic';
 import { approvedFeeLabel } from '@/lib/pricing';
 import { Icon } from '@/components/brand/Icon';
+import { HeroSlides } from '@/components/brand/HeroSlides';
 import { Glyph, type GlyphName } from '@/components/brand/Art';
 import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
 import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
@@ -84,6 +85,14 @@ const TREATMENT_PHOTO: Record<string, string> = {
   'chemical-peel': '/images/medical_peel_glow.jpg', 'prp-hair': '/images/cat_hair_care.jpg', 'hifu-rf': '/images/poreless_glass_skin_glow.jpg',
 };
 
+const HERO_SLIDES = [
+  { src: '/images/hero_flagship_radiant_woman.jpg', label: 'Skin care', href: '/treatments/' },
+  { src: '/images/slide_acne_new.jpg', label: 'Acne and acne scars', href: '/treatments/skin/acne-treatment/' },
+  { src: '/images/slide_hair_new.jpg', label: 'Hair fall and thinning', href: '/treatments/hair/hair-loss-treatment/' },
+  { src: '/images/slide_hydra_glow_new.jpg', label: 'Pigmentation and peels', href: '/treatments/skin/pigmentation-treatment/' },
+  { src: '/images/hero_banner_laser.webp', label: 'Laser hair reduction', href: '/treatments/laser/laser-hair-reduction/' },
+];
+
 /* Hero shortcuts: the first concern of each group, then the next from Face. */
 const QUICK_CONCERNS = [...finderGroups.map((g) => g.items[0]), finderGroups[0].items[2]];
 
@@ -139,7 +148,7 @@ export default function Home() {
             </nav>
           </div>
           <figure className="ms-hero__media">
-            <div className="ms-arch"><Image src="/images/hero_flagship_radiant_woman.jpg" alt="" fill priority sizes="(min-width: 960px) 520px, 100vw" /></div>
+            <HeroSlides slides={HERO_SLIDES} />
             <div className="ms-hero__chip ms-hero__chip--metro">
               <Glyph name="metro" />
               <span><strong>Yelachenahalli Metro</strong>2&nbsp;minutes&rsquo; walk</span>

@@ -891,3 +891,17 @@ html { scroll-padding-top: 92px; }
 .ms-card-photo img { object-fit: cover; object-position: center 25%; }
 .ms-arch img { object-fit: cover; object-position: center top; }
 @media (min-width: 1100px) { .ms-signature__item:first-child .ms-card-photo { aspect-ratio: 16 / 6; } }
+
+/* Hero slideshow (components/brand/HeroSlides.tsx) */
+.ms-slides { position: relative; z-index: 1; }
+.ms-slides__img { opacity: 0; transition: opacity 0.8s ease; }
+.ms-slides__img[data-active="true"] { opacity: 1; }
+.ms-slides__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-top: var(--space-2); }
+.ms-slides__label { font-family: var(--serif); font-size: var(--fs-name); line-height: 1.2; font-weight: 500; color: var(--midnight-indigo); }
+.ms-slides__dots { display: flex; }
+.ms-slides__dot { position: relative; width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.ms-slides__dot::before { content: ""; position: absolute; left: 4px; right: 4px; top: 21px; height: 2px; background: var(--hairline); transition: background-color 0.2s ease; }
+.ms-slides__dot[aria-current="true"]::before, .ms-slides__dot:hover::before { background: var(--orchid-plum); }
+.ms-hero__chip--status { bottom: 84px; }
+@media (min-width: 960px) { .ms-hero__chip--status { bottom: 104px; } }
+.ms-hero__media::before { bottom: 60px; }
