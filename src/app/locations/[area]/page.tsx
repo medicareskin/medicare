@@ -140,7 +140,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       <div className="section short">
         <h2>Skin, hair and laser care</h2>
         <p style={{ color: 'var(--muted)', maxWidth: '780px', margin: '8px 0 16px' }}>
-          People from {area.localities.join(', ')} and nearby consult Dr. (Mrs.) Sujay M ({site.qualification}, KMC 63284)
+          People from {area.localities.join(', ')} and nearby consult Dr. Sujay M ({site.qualification}, KMC 63284)
           for medical and aesthetic dermatology. Every treatment starts with an in-person assessment; suitability and
           results vary from person to person.
         </p>

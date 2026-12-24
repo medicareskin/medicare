@@ -45,8 +45,8 @@ export default async function ArticlePage({
       inLanguage: 'en-IN',
       author: {
         '@type': 'Person',
-        name: article.author || 'Dr. (Mrs.) Sujay M',
-        jobTitle: 'Consultant Dermatologist & Dermatosurgeon',
+        name: article.author || 'Dr. Sujay M',
+        jobTitle: 'Consultant Dermatologist',
         worksFor: {
           '@type': 'MedicalClinic',
           name: site.name
@@ -54,7 +54,7 @@ export default async function ArticlePage({
       },
       reviewedBy: {
         '@type': 'Physician',
-        name: 'Dr. (Mrs.) Sujay M',
+        name: 'Dr. Sujay M',
         medicalSpecialty: 'Dermatology',
         hasCredential: [
           { '@type': 'EducationalOccupationalCredential', name: 'MBBS' },
@@ -169,7 +169,7 @@ export default async function ArticlePage({
           }}
         >
           <div>
-            <strong>Author &amp; Reviewer:</strong> {article.author || 'Dr. (Mrs.) Sujay M (MBBS, DDVL)'}
+            <strong>Author &amp; Reviewer:</strong> {article.author || 'Dr. Sujay M (MBBS, DDVL)'}
           </div>
           <div style={{ color: '#D1D5DB' }}>|</div>
           <div>
@@ -320,7 +320,7 @@ export default async function ArticlePage({
           Have Questions About Your Skin or Hair Concern?
         </h3>
         <p style={{ color: 'rgba(255, 255, 255, 0.9)', maxWidth: '600px', margin: '0 auto 20px', fontSize: '0.98rem' }}>
-          Schedule an in-person clinical assessment with <strong>Dr. (Mrs.) Sujay M (MBBS, DDVL)</strong> at Medicare Skin &amp; Cosmetic Clinic near Yelachenahalli Metro Station, South Bengaluru.
+          Schedule an in-person clinical assessment with <strong>Dr. Sujay M (MBBS, DDVL)</strong> at Medicare Skin &amp; Cosmetic Clinic near Yelachenahalli Metro Station, South Bengaluru.
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
           <Link

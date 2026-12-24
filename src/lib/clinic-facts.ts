@@ -9,7 +9,7 @@ export const WHATSAPP = '919242855707';
 
 export const clinic = {
   name: 'Medicare Skin & Cosmetic Clinic',
-  doctor: { displayName: 'Dr. (Mrs.) Sujay M', degrees: ['MBBS', 'DDVL'] },
+  doctor: { displayName: 'Dr. Sujay M', degrees: ['MBBS', 'DDVL'] },
   telephone: PHONE,
   email: 'medicareskin.cosmeticclinic@gmail.com',
   postalAddress: {

@@ -179,7 +179,7 @@ export const finderGroups = [
       { name: 'Acne scars', desc: 'Pitted or uneven skin left after acne', href: '/treatments/skin/acne-scar-treatment/' },
       { name: 'Pigmentation and melasma', desc: 'Dark patches, tanning, uneven skin tone', href: '/treatments/skin/pigmentation-treatment/' },
       { name: 'Chemical peels', desc: 'For tanning, marks and dull, uneven skin', href: '/treatments/skin/chemical-peels/' },
-      { name: 'Skin tightening', desc: 'HIFU and RF for early sagging of the face and neck', href: '/treatments/aesthetics/mnrf/' },
+      { name: 'Skin tightening', desc: 'HIFU and RF for early sagging of the face and neck', href: '/fees/#hifu-rf' },
     ],
   },
   {
@@ -250,7 +250,7 @@ export const signatureTreatments = [
   { id: 'prp-hair', name: 'PRP for hair thinning', href: '/treatments/hair/prp-gfc/', note: 'After the cause of hair fall is checked',
     desc: 'Platelet-rich plasma from your own blood, used once the cause of hair fall has been checked.',
     sessions: '3 to 4, then occasional top-ups', gap: 'About 4 weeks', downtime: 'Scalp tenderness for a day', downtimeLong: 'Scalp tenderness for a day' },
-  { id: 'hifu-rf', name: 'HIFU and RF skin tightening', href: '/treatments/aesthetics/mnrf/', note: 'Face and neck',
+  { id: 'hifu-rf', name: 'HIFU and RF skin tightening', href: '/fees/#hifu-rf', note: 'Face and neck',
     desc: 'Non-surgical tightening for early sagging of the face and neck.',
     sessions: 'Usually 1', gap: 'Repeat after about a year if needed', downtime: 'Mild redness or tenderness for a few days', downtimeLong: 'Mild redness or tenderness for a few days' },
 ] as const;

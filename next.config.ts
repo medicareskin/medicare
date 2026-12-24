@@ -17,12 +17,14 @@ const FIX_KIT_REDIRECTS: [string, string][] = [
   ['/vitiligo-treatment', '/treatments/medical-dermatology/vitiligo/'],
   ['/eczema-treatment', '/treatments/medical-dermatology/eczema/'],
   ['/chemical-peels', '/treatments/skin/chemical-peels/'],
-  ['/skin-tightening-hifu-rf', '/treatments/aesthetics/mnrf/'],
+  ['/skin-tightening-hifu-rf', '/fees/#hifu-rf'],
 ];
 
 // Files in src/pages belong to the old Vite app, but Next.js also publishes them as routes.
 // Send those URLs to the real pages so outdated copy is never served or indexed.
 const LEGACY_PAGE_REDIRECTS: [string, string][] = [
+  // The cost calculator had no approved prices to show; fees and sessions are on /fees/.
+  ['/treatment-cost-guide', '/fees/'],
   ['/AboutDoctorPage', '/doctors/dr-sujay-m/'],
   ['/AboutUsPage', '/about/'],
   ['/AllTreatmentsPage', '/treatments/'],
@@ -71,6 +73,13 @@ const nextConfig: NextConfig = {
       ...[['/', '/'], ['/:path+', '/:path+/']].map(([source, to]) => ({
         source,
         has: [{ type: 'host' as const, value: '(?:www\\.)?medicareskin\\.in' }],
+        destination: `https://www.medicareskin.com${to}`,
+        permanent: true,
+      })),
+      // One host only: medicareskin.com (no www) moves to www, the host in the sitemap and canonicals.
+      ...[['/', '/'], ['/:path+', '/:path+/']].map(([source, to]) => ({
+        source,
+        has: [{ type: 'host' as const, value: 'medicareskin\\.com' }],
         destination: `https://www.medicareskin.com${to}`,
         permanent: true,
       })),
@@ -211,12 +220,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/treatments/skin/skin-tightening-rf',
-        destination: '/treatments/aesthetics/mnrf/',
+        destination: '/fees/#hifu-rf',
         permanent: true,
       },
       {
         source: '/treatments/skin/skin-tightening-rf/',
-        destination: '/treatments/aesthetics/mnrf/',
+        destination: '/fees/#hifu-rf',
         permanent: true,
       },
       {

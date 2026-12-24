@@ -20,7 +20,7 @@ export default function ResultsPage() {
               Advanced <span className="highlight-text">Dermatology Care</span> with a Personal Touch
             </h1>
             <p className="results-lead-desc">
-              Specialized clinical consultations, surgical revision, and evidence-based laser care led by Dr. (Mrs.) Sujay M (MBBS, DDVL), Consultant Dermatologist &amp; Dermatosurgeon.
+              Specialized clinical consultations, surgical revision, and evidence-based laser care led by Dr. Sujay M (MBBS, DDVL), Consultant Dermatologist.
             </p>
             <div className="results-hero-actions">
               <Link href="/book-appointment/" className="btn primary results-primary-btn">
@@ -200,11 +200,11 @@ export default function ResultsPage() {
             <div className="doc-spotlight-photo-col">
               <img
                 src="/images/dr_sujaya.jpeg"
-                alt="Dr. (Mrs.) Sujay M MBBS DDVL Consultant Dermatologist"
+                alt="Dr. Sujay M MBBS DDVL Consultant Dermatologist"
                 className="doc-spotlight-photo"
               />
               <div className="doc-spotlight-photo-badge">
-                <strong>Dr. (Mrs.) Sujay M</strong>
+                <strong>Dr. Sujay M</strong>
                 <span>MBBS, DDVL &bull; 18+ Yrs Exp</span>
               </div>
             </div>
@@ -325,7 +325,7 @@ export default function ResultsPage() {
             <span className="eyebrow-pill">DIRECT DERMATOLOGIST CONSULTATION</span>
             <h2>Book a consultation</h2>
             <p>
-              Schedule an in-person assessment with Dr. (Mrs.) Sujay M (MBBS, DDVL) near Yelachenahalli Metro Station.
+              Schedule an in-person assessment with Dr. Sujay M (MBBS, DDVL) near Yelachenahalli Metro Station.
             </p>
             <div className="buttons">
               <Link href="/book-appointment/" className="btn primary">

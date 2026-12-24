@@ -6,8 +6,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = meta(
   'Privacy Policy & Analytics Choices | Medicare Skin',
   'Information about appointment form data, patient confidentiality, and website analytics preferences at Medicare Skin & Cosmetic Clinic.',
-  '/privacy-policy/',
-  false
+  '/privacy-policy/'
 );
 
 export default function PrivacyPolicyPage() {
@@ -72,13 +71,12 @@ export default function PrivacyPolicyPage() {
               <span style={{ color: '#942876' }}>1.</span> Information We Collect
             </h2>
             <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: '0 0 10px' }}>
-              When you submit a consultation request through our online booking form, we collect only the necessary details required to coordinate your medical triage and schedule an appointment with Dr. (Mrs.) Sujay M:
+              When you submit a consultation request through our online booking form, we collect only the necessary details required to coordinate your medical triage and schedule an appointment with Dr. Sujay M:
             </p>
             <ul style={{ paddingLeft: '20px', fontSize: '0.92rem', color: '#5C5268', lineHeight: 1.7, margin: 0 }}>
               <li>Full Name and Contact Mobile Number for SMS/WhatsApp appointment confirmations.</li>
               <li>Broad dermatological or cosmetic concern category (e.g., Acne, Scar Revision, Melasma, Hair Loss).</li>
               <li>Preferred consultation date and time slot.</li>
-              <li>Optional referral attribution (e.g., family physician, patient recommendation, or web search).</li>
             </ul>
           </section>
 
@@ -113,7 +111,7 @@ export default function PrivacyPolicyPage() {
               <span style={{ color: '#942876' }}>4.</span> Website Analytics &amp; Cookie Preferences
             </h2>
             <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: '0 0 12px' }}>
-              Our website uses strictly minimal, privacy-centric telemetry. Non-essential usage analytics runs only if you explicitly provide affirmative consent. If you allow it, Google Analytics and the Google Ads tag count page visits and taps on the call, WhatsApp, directions and booking buttons. Advertising personalisation is switched off, and you can withdraw consent by clearing this site&rsquo;s data in your browser.
+              Our website uses strictly minimal, privacy-centric telemetry. Non-essential usage analytics runs only if you explicitly provide affirmative consent. If you allow it, Google Analytics and the Google Ads tag count page visits and taps on the call, WhatsApp, directions and booking buttons. Advertising personalisation is switched off, and you can change your choice at any time with the &ldquo;Analytics choice&rdquo; link at the foot of every page.
             </p>
             <div style={{ background: '#FAF7FA', padding: '16px 20px', borderRadius: '14px', border: '1px solid #ECE7F2', fontSize: '0.88rem', color: '#5C5268', lineHeight: 1.6 }}>
               <strong style={{ color: '#2B1B4D', display: 'block', marginBottom: '4px' }}>
@@ -128,7 +126,7 @@ export default function PrivacyPolicyPage() {
               <span style={{ color: '#942876' }}>5.</span> Who Else Processes Your Data
             </h2>
             <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: 0 }}>
-              Service providers process booking details on our behalf: our website host and database provider, and Cloudflare Turnstile for spam protection. If you choose to message us on WhatsApp, or open the Google map on this site, those services receive your data under their own privacy policies.
+              Service providers process booking details on our behalf: our website host and database provider, and, when the spam check is switched on, Cloudflare Turnstile. If you choose to message us on WhatsApp, or open the Google map on this site, those services receive your data under their own privacy policies.
             </p>
           </section>
 
@@ -144,14 +142,14 @@ export default function PrivacyPolicyPage() {
           {/* Section 5 */}
           <section style={{ marginBottom: '16px' }}>
             <h2 style={{ fontSize: '1.28rem', color: '#2B1B4D', marginBottom: '10px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ color: '#942876' }}>7.</span> Clinic Contact &amp; Grievance Officer
+              <span style={{ color: '#942876' }}>7.</span> Clinic Contact
             </h2>
             <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: '0 0 12px' }}>
               For any questions regarding patient privacy, data retention, or updating your records, contact our clinic administration:
             </p>
             <div style={{ fontSize: '0.9rem', color: '#2B1B4D', lineHeight: 1.8 }}>
               <div><strong>Clinic:</strong> Medicare Skin &amp; Cosmetic Clinic</div>
-              <div><strong>Physician:</strong> Dr. (Mrs.) Sujay M (MBBS, DDVL)</div>
+              <div><strong>Physician:</strong> Dr. Sujay M (MBBS, DDVL)</div>
               <div><strong>Telephone:</strong> {site.phoneDisplay}</div>
               <div><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></div>
               <div><strong>Address:</strong> {site.address}</div>

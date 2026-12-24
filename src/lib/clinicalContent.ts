@@ -78,7 +78,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
   "quickAnswer": {
     "question": "What is the best treatment for facial pigmentation?",
     "answer": "Facial pigmentation means that some areas of skin appear darker than the surrounding skin. The right treatment depends on why the pigment developed: melasma, marks after acne, sun-related spots, freckles and other conditions may require different approaches. A dermatologist may recommend daily sun protection, prescription skincare and, in selected cases, procedures such as chemical peels or pigment-targeting lasers. There is no single cream or procedure that works best for everyone.",
-    "consultationPrompt": "Book a pigmentation consultation: Call +91 92428 55707 or request an appointment with Dr. (Mrs.) Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic, near Yelachenahalli Metro Station, South Bengaluru."
+    "consultationPrompt": "Book a pigmentation consultation: Call +91 92428 55707 or request an appointment with Dr. Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic, near Yelachenahalli Metro Station, South Bengaluru."
   },
   "sections": [
     {
@@ -134,7 +134,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     {
       "heading": "4. Laser-based treatment",
       "paragraphs": [
-        "A pigment-targeting laser, such as a Q-switched system, may be considered for certain spots. Laser is not automatically the first choice for melasma; outcomes can be variable, and melasma may worsen or recur. Device type and suitability must be confirmed before offering this procedure."
+        "A pigment-targeting laser, such as a Q-switched system, may be considered for certain spots. Laser is not automatically the first choice for melasma; outcomes can be variable, and melasma may worsen or recur."
       ],
       "listItems": []
     },
@@ -162,14 +162,14 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     {
       "heading": "Pigmentation treatment cost in Bengaluru",
       "paragraphs": [
-        "Cost depends on the diagnosis, size of the affected area, medicines, whether a peel or laser is appropriate and the number of required visits. A medically suitable treatment plan may be less intensive than a commercial multi-session package. Medicare Skin should quote current approved prices after assessment; do not publish unverified promotional rates."
+        "Cost depends on the diagnosis, size of the affected area, medicines, whether a peel or laser is appropriate and the number of required visits. A medically suitable treatment plan may be less intensive than a commercial multi-session package. You are given the cost of your plan after assessment."
       ],
       "listItems": []
     },
     {
       "heading": "Why consider Medicare Skin in South Bengaluru?",
       "paragraphs": [
-        "Patients can seek dermatologist-led evaluation with Dr. (Mrs.) Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic near Yelachenahalli Metro Station, Kanakapura Main Road. The clinic is accessible from JP Nagar, Banashankari, Kumaraswamy Layout and nearby areas. The emphasis of this page is understanding the condition before choosing a procedure."
+        "Patients can seek dermatologist-led evaluation with Dr. Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic near Yelachenahalli Metro Station, Kanakapura Main Road. The clinic is accessible from JP Nagar, Banashankari, Kumaraswamy Layout and nearby areas. The emphasis of this page is understanding the condition before choosing a procedure."
       ],
       "listItems": []
     }
@@ -257,7 +257,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -411,7 +411,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -469,7 +469,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
         "Laser vs waxing, shaving and electrolysis",
         "Shaving cuts hair without changing follicles and must be repeated. Waxing removes the hair shaft temporarily but can irritate some skin types and must be stopped before certain laser sessions. Laser seeks long-term reduction over a series of visits, while electrolysis targets individual follicles and may be useful for some hair types or small areas. Your dermatologist can discuss which option best fits the treatment area and hair characteristics.",
         "Laser hair reduction costs in Bengaluru",
-        "Pricing varies by body area, hair density, session count and package terms. Request a written estimate clarifying whether consultation, test spot, repeat sessions, taxes and any maintenance are included. Do not publish fictional “full-body” or “per-session” prices."
+        "Pricing varies by body area, hair density, session count and package terms. Request a written estimate clarifying whether consultation, test spot, repeat sessions, taxes and any maintenance are included."
       ],
       "listItems": []
     }
@@ -553,7 +553,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -701,7 +701,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -722,7 +722,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
   "quickAnswer": {
     "question": "What is HydraFacial/hydrodermabrasion?",
     "answer": "Hydrodermabrasion is a device-assisted cosmetic treatment combining cleansing, gentle exfoliation, suction-based extraction and hydrating solutions. It may temporarily improve how smooth, fresh and hydrated the skin looks. HydraFacial is the name of a particular branded system, not a synonym that automatically applies to every similar device. The procedure does not change natural skin colour permanently or treat all causes of pigmentation and acne.",
-    "consultationPrompt": "For a skin evaluation at Medicare Skin near Yelachenahalli Metro Station, call +91 92428 55707. Confirm the exact facial service offered when booking."
+    "consultationPrompt": "For a skin evaluation at Medicare Skin near Yelachenahalli Metro Station, call +91 92428 55707. Ask which facial service is offered when you book."
   },
   "sections": [
     {
@@ -779,7 +779,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
   "faqs": [
     {
       "q": "Is HydraFacial the same as hydrodermabrasion?",
-      "a": "HydraFacial is a specific brand within the broader device-assisted facial category. Verify the equipment before using its name commercially."
+      "a": "HydraFacial is a specific brand within the broader device-assisted facial category. Ask the clinic which device is used for your facial."
     },
     {
       "q": "Does it make skin lighter?",
@@ -851,7 +851,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -1003,7 +1003,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -1080,7 +1080,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
       "paragraphs": [
         "Possibly. For pattern hair loss, evidence-based medical therapies may remain the cornerstone, with injections considered as an adjunct in selected cases. Do not stop effective prescribed treatment because an injection package promises permanent correction.",
         "PRP or GFC hair treatment cost in Bangalore",
-        "Ask for a written quotation explaining kit/procedure, planned visits, estimated total cost, separate consultation or medication charges, and what happens if response is limited. The website should not show invented prices or guarantee outcomes based on package size."
+        "Ask for a written quotation explaining kit/procedure, planned visits, estimated total cost, separate consultation or medication charges, and what happens if response is limited."
       ],
       "listItems": []
     }
@@ -1160,7 +1160,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -1182,7 +1182,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
   "quickAnswer": {
     "question": "Can eczema be cured permanently?",
     "answer": "Eczema is a group of conditions that cause itchy, inflamed or irritated skin. Atopic dermatitis, a common type, often follows a chronic relapsing course. While there may not be a permanent cure, effective skin-barrier care and appropriate anti-inflammatory treatment can control symptoms, reduce flare frequency and improve sleep and comfort. Different rashes can look like eczema, so persistent or widespread cases deserve examination.",
-    "consultationPrompt": "Consult Dr. (Mrs.) Sujay M, MBBS, DDVL, at Medicare Skin near Yelachenahalli Metro Station. Call +91 92428 55707."
+    "consultationPrompt": "Consult Dr. Sujay M, MBBS, DDVL, at Medicare Skin near Yelachenahalli Metro Station. Call +91 92428 55707."
   },
   "sections": [
     {
@@ -1230,7 +1230,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     {
       "heading": "Eczema treatment cost in Bengaluru",
       "paragraphs": [
-        "The overall cost depends on consultation, moisturizers, prescribed therapies, diagnostic testing where necessary and follow-up. Some patients can be managed with basic barrier care and topical medication; more severe disease may require specialist treatment pathways. Provide confirmed prices only."
+        "The overall cost depends on consultation, moisturizers, prescribed therapies, diagnostic testing where necessary and follow-up. Some patients can be managed with basic barrier care and topical medication; more severe disease may require specialist treatment pathways."
       ],
       "listItems": []
     }
@@ -1310,7 +1310,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -1367,7 +1367,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
         "Scalp and nail disease",
         "Prescription scalp solutions, medicated shampoos, scale-softening approaches or systemic treatment may be discussed. Nails often need longer treatment and careful infection assessment.",
         "Widespread or difficult psoriasis",
-        "For moderate-to-severe disease, dermatologist-supervised phototherapy, traditional systemic medicines, oral targeted therapies or biologic medicines may be appropriate. Choice depends on severity, joint involvement, infection screening, pregnancy planning and medical history. Do not claim the clinic administers biologics or phototherapy unless actually available; referral may be appropriate.",
+        "For moderate-to-severe disease, dermatologist-supervised phototherapy, traditional systemic medicines, oral targeted therapies or biologic medicines may be appropriate. Choice depends on severity, joint involvement, infection screening, pregnancy planning and medical history. Where a treatment is not provided at the clinic, a referral may be appropriate.",
         "Skin care between appointments",
         "Use gentle moisturizer, avoid trauma from picking plaques, follow the prescribed plan and discuss likely triggers. Avoid abrupt discontinuation of prescribed treatment and unregulated steroid mixtures. Maintain general health, including appropriate cardiovascular and metabolic risk management in consultation with your physician."
       ],
@@ -1467,7 +1467,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -1525,9 +1525,9 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
         "Targeted or whole-body phototherapy",
         "Narrowband UVB phototherapy and selected targeted light-based approaches may stimulate repigmentation for some patients. Multiple appointments over months are often needed, and responses are typically better on face/neck than fingertips or lips. Professional monitoring is essential.",
         "Newer topical treatments",
-        "Topical JAK inhibitors such as ruxolitinib cream have supporting clinical evidence and authorization for specific vitiligo indications in some jurisdictions. Availability, licensing and prescribing rules in India must be checked before listing it as a clinic treatment. This page does not recommend self-prescribing it.",
+        "Topical JAK inhibitors such as ruxolitinib cream have supporting clinical evidence and authorization for specific vitiligo indications in some jurisdictions. Availability, licensing and prescribing rules in India may differ. This page does not recommend self-prescribing it.",
         "Surgical or grafting approaches",
-        "For appropriately selected stable vitiligo, specialist surgical techniques may be considered when topical/light treatments are insufficient. Surgical treatment is not suitable for active spreading disease and requires careful counseling about graft success, scars and uneven repigmentation. Medicare Skin must verify whether its advertised vitiligo surgery service remains available before making a booking claim.",
+        "For appropriately selected stable vitiligo, specialist surgical techniques may be considered when topical/light treatments are insufficient. Surgical treatment is not suitable for active spreading disease and requires careful counseling about graft success, scars and uneven repigmentation. Ask at your consultation whether surgical treatment is suitable and available for you.",
         "Camouflage and psychological support",
         "Cosmetic camouflage is a valid choice, not a failure of treatment. Vitiligo can affect confidence and social experiences, and support for emotional impact is part of holistic care.",
         "Does vitiligo spread, and can treatment stop it?",
@@ -1631,7 +1631,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     }
   ],
   "medicalReviewer": {
-    "name": "Dr. (Mrs.) Sujay M",
+    "name": "Dr. Sujay M",
     "qualification": "MBBS, DDVL",
     "clinic": "Medicare Skin & Cosmetic Clinic",
     "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -1651,7 +1651,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     "quickAnswer": {
       "question": "How are acne scars evaluated and treated?",
       "answer": "Acne scar revision aims to improve depressed or raised scars after acne. A dermatologist assesses scar type, active acne, skin tone and healing risk before choosing treatments such as radiofrequency microneedling, fractional laser resurfacing or subcision. Improvement varies, multiple sessions may be needed, and complete scar removal cannot be promised.",
-      "consultationPrompt": "Book an acne scar consultation: Call +91 92428 55707 or request an appointment with Dr. (Mrs.) Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic."
+      "consultationPrompt": "Book an acne scar consultation: Call +91 92428 55707 or request an appointment with Dr. Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic."
     },
     "sections": [
       {
@@ -1735,7 +1735,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
       { "href": "/doctors/dr-sujay-m/", "note": "" }
     ],
     "medicalReviewer": {
-      "name": "Dr. (Mrs.) Sujay M",
+      "name": "Dr. Sujay M",
       "qualification": "MBBS, DDVL",
       "clinic": "Medicare Skin & Cosmetic Clinic",
       "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",
@@ -1756,7 +1756,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
     "quickAnswer": {
       "question": "How does microneedling help skin texture and scars?",
       "answer": "Microneedling creates controlled micro-injuries to stimulate skin remodeling and may improve selected acne scars and texture concerns. Conventional microneedling and radiofrequency microneedling are distinct techniques. A dermatologist should assess suitability, discuss alternatives and explain recovery and potential complications before treatment.",
-      "consultationPrompt": "Book a microneedling consultation: Call +91 92428 55707 or request an appointment with Dr. (Mrs.) Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic."
+      "consultationPrompt": "Book a microneedling consultation: Call +91 92428 55707 or request an appointment with Dr. Sujay M, MBBS, DDVL, at Medicare Skin & Cosmetic Clinic."
     },
     "sections": [
       {
@@ -1798,7 +1798,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
       { "href": "/doctors/dr-sujay-m/", "note": "" }
     ],
     "medicalReviewer": {
-      "name": "Dr. (Mrs.) Sujay M",
+      "name": "Dr. Sujay M",
       "qualification": "MBBS, DDVL",
       "clinic": "Medicare Skin & Cosmetic Clinic",
       "location": "Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078",

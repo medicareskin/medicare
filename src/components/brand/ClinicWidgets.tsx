@@ -26,7 +26,14 @@ export function ClinicStatus() {
 /** Opening hours, Monday first; today's row is marked once the page knows the date. */
 export function HoursTable() {
   const [today, setToday] = useState<number | null>(null);
-  useEffect(() => setToday(clinicNow().day), []);
+  // Holiday closures still to come, e.g. "Friday 25 December" (dates are compared as ISO strings).
+  const [closures, setClosures] = useState<string[]>([]);
+  useEffect(() => {
+    const now = clinicNow();
+    setToday(now.day);
+    setClosures(brandClinic.closedDates.filter((iso) => iso >= now.iso).map((iso) =>
+      new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`))));
+  }, []);
   return (
     <table className="ms-hours">
       <caption className="ms-sr-only">Opening hours</caption>
@@ -38,6 +45,11 @@ export function HoursTable() {
           </tr>
         ))}
       </tbody>
+      {closures.length ? (
+        <tfoot>
+          <tr><td colSpan={2}>Closed on {closures.join(' and ')}.</td></tr>
+        </tfoot>
+      ) : null}
     </table>
   );
 }

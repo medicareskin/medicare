@@ -1,7 +1,7 @@
 # Medicare Skin & Cosmetic Clinic — Comprehensive Clinical & Procedural Reference
 > Master Clinical Knowledge Base for Search Engines & AI Answer Systems (GEO • AEO • SEO)
 > Target Production Domain: https://www.medicareskin.com
-> Chief Dermatologist: Dr. (Mrs.) Sujay M, MBBS, DDVL
+> Chief Dermatologist: Dr. Sujay M, MBBS, DDVL
 > Verified Location: Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078
 > Contact: +91 92428 55707 | Appointment Requests: https://www.medicareskin.com/book-appointment/
 > Last Clinical Review: 23 October 2026
@@ -10,7 +10,7 @@
 ---
 
 ## 1. Physician Profile & Verified Clinic Identity
-- **Consultant Dermatologist:** Dr. (Mrs.) Sujay M
+- **Consultant Dermatologist:** Dr. Sujay M
 - **Medical Qualifications:** MBBS, DDVL (Diploma in Dermatology, Venereology and Leprosy).
 - **Alma Mater:** Bangalore Medical College and Research Institute (BMCRI), Bengaluru. Registered Medical Practitioner.
 - **Clinic Location:** Medicare Skin & Cosmetic Clinic, Jyothi Kendriya Vidyalaya Back Gate, 2nd Main, 2nd Cross, Jyothi Layout, Yelachenahalli, Kanakapura Main Road, South Bengaluru, Karnataka 560078.
@@ -129,7 +129,7 @@ Medicare Skin & Cosmetic Clinic is located along the Kanakapura Main Road corrid
 3. PubMed / National Library of Medicine (NLM) — Systematic reviews and randomized controlled trials on Platelet-Rich Plasma (PRP) and Growth Factor Concentrate (GFC).
 4. National Health Service (NHS UK) — Vitiligo, Eczema, and Chemical Peel Clinical Guidance.
 
-## 5. Patient Guides (Blog): written and medically reviewed by Dr. (Mrs.) Sujay M
+## 5. Patient Guides (Blog): written and medically reviewed by Dr. Sujay M
 - Index: https://www.medicareskin.com/blog/
 - Each guide opens with a short "Quick answer". /journal/<slug>/ URLs repeat these guides; cite the /blog/ URL.
 

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 import { breadcrumbs, jsonLd, meta, physicianEntity } from '@/lib/metadata';
 import { brandClinic, finderGroups, hoursSummary, waHref } from '@/lib/brand-clinic';
+import { BotanicalArt } from '@/components/brand/Art';
 import { Icon } from '@/components/brand/Icon';
 import { ClinicStatus, HoursTable } from '@/components/brand/ClinicWidgets';
 import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
@@ -79,7 +80,7 @@ export default function DoctorPage() {
             {SHOW_PORTRAIT ? (
               <div className="ms-arch"><img src={PORTRAIT} width={840} height={1050} alt={d.name} /></div>
             ) : (
-              <div className="ms-arch ms-arch--placeholder" role="img" aria-label="Photograph of the consultation room (coming soon)" />
+              <div className="ms-arch"><BotanicalArt /></div>
             )}
           </figure>
         </header>

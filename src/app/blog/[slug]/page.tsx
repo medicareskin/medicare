@@ -83,9 +83,9 @@ export default async function BlogPostDetailPage({
       author: {
         '@type': 'Person',
         '@id': doctorId,
-        name: article.author || 'Dr. (Mrs.) Sujay M',
+        name: article.author || 'Dr. Sujay M',
         url: `${site.url}/doctors/dr-sujay-m/`,
-        jobTitle: 'Consultant Dermatologist & Dermatosurgeon',
+        jobTitle: 'Consultant Dermatologist',
         worksFor: { '@id': `${site.url}/#clinic` }
       },
       publisher: {
@@ -365,7 +365,7 @@ export default async function BlogPostDetailPage({
             <div style={{ width: '84px', height: '84px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0, border: '2px solid #942876' }}>
               <img
                 src="/images/dr_sujaya.jpeg"
-                alt="Dr. (Mrs.) Sujay M"
+                alt="Dr. Sujay M"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
@@ -375,10 +375,10 @@ export default async function BlogPostDetailPage({
                 REVIEWED BY CONSULTING DERMATOLOGIST
               </span>
               <h3 style={{ fontSize: '1.25rem', color: '#2B1B4D', margin: '4px 0 6px', fontWeight: 750 }}>
-                Dr. (Mrs.) Sujay M (MBBS, DDVL)
+                Dr. Sujay M (MBBS, DDVL)
               </h3>
               <p style={{ margin: '0 0 14px', fontSize: '0.9rem', color: '#5C5268', lineHeight: 1.5 }}>
-                Senior Consultant Dermatologist &amp; Dermatosurgeon with over 18 years of clinical experience in South Bengaluru. Bangalore Medical College postgraduate (2005), Karnataka Medical Council registered.
+                Consultant Dermatologist with over 18 years of clinical experience in South Bengaluru. Bangalore Medical College postgraduate (2005), Karnataka Medical Council registered.
               </p>
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <Link

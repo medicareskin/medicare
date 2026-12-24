@@ -36,7 +36,7 @@ export async function POST(req:NextRequest){
  const utm=(input.utm&&typeof input.utm==='object'&&!Array.isArray(input.utm))?input.utm as Record<string,unknown>:{};
  const cleanUtm=(k:string)=>typeof utm[k]==='string'?(utm[k] as string).replace(/[^\w.-]/g,'').slice(0,80):null;
  const reference=`MS-${randomUUID().slice(0,8).toUpperCase()}`;
- const record={reference,name,phone:`+91${phone}`,concern_category:concern,doctor:'Dr. (Mrs.) Sujay M',clinic:'Yelachenahalli',preferred_date:date,preferred_window:time||null,status:'requested',service_consent:true,marketing_consent:input.marketingConsent===true,utm_source:cleanUtm('source'),utm_medium:cleanUtm('medium'),utm_campaign:cleanUtm('campaign')};
+ const record={reference,name,phone:`+91${phone}`,concern_category:concern,doctor:'Dr. Sujay M',clinic:'Yelachenahalli',preferred_date:date,preferred_window:time||null,status:'requested',service_consent:true,marketing_consent:input.marketingConsent===true,utm_source:cleanUtm('source'),utm_medium:cleanUtm('medium'),utm_campaign:cleanUtm('campaign')};
  try{
   const saved=await fetch(`${supa.replace(/\/$/,'')}/rest/v1/appointment_requests`,{method:'POST',headers:{apikey:key,Authorization:`Bearer ${key}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(record),signal:AbortSignal.timeout(8000),cache:'no-store'});
   if(!saved.ok)return fail('Unable to save the request. Please call the clinic.',503);

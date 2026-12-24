@@ -32,7 +32,7 @@ const PILLARS: Record<string, PillarConfig> = {
     title: 'Clinical Dermatology in Bengaluru',
     seoTitle: 'Clinical Dermatology in Bengaluru | Medicare Skin',
     description:
-      'Evidence-based diagnosis and medical management of acne, melasma, eczema, psoriasis, vitiligo, and skin infections by Dr. (Mrs.) Sujay M (MBBS, DDVL).',
+      'Evidence-based diagnosis and medical management of acne, melasma, eczema, psoriasis, vitiligo, and skin infections by Dr. Sujay M (MBBS, DDVL).',
     eyebrow: 'CLINICAL DERMATOLOGY · SOUTH BENGALURU',
     categories: ['Skin', 'Medical Dermatology'],
     featuredSlugs: ['acne-treatment', 'pigmentation-treatment', 'eczema', 'psoriasis', 'vitiligo'],
@@ -109,7 +109,7 @@ export default async function FlatTreatmentRoute({
         url: `${site.url}/treatments/${pillar.slug}/`,
         reviewedBy: {
           '@type': 'Physician',
-          name: 'Dr. (Mrs.) Sujay M',
+          name: 'Dr. Sujay M',
           medicalSpecialty: 'Dermatologist',
           honorificPrefix: 'Dr.',
         },
@@ -134,7 +134,7 @@ export default async function FlatTreatmentRoute({
             {pillar.description}
           </p>
           <p className="micro muted" style={{ marginTop: '0.75rem' }}>
-            Clinically reviewed by Dr. (Mrs.) Sujay M (MBBS, DDVL) · Treatment suitability, recovery and costs require individual clinical assessment.
+            Clinically reviewed by Dr. Sujay M (MBBS, DDVL) · Treatment suitability, recovery and costs require individual clinical assessment.
           </p>
         </header>
 

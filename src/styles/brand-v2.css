@@ -422,13 +422,29 @@ html {
   .ms-credentials dd { font-size: 1.5rem; }
 }
 
-/* 8. FIND YOUR TREATMENT (Face . Skin . Body . Hair) ---------------- */
-.ms-finder { display: grid; gap: var(--space-5) var(--space-4); }
-.ms-finder__group h3 { margin: 0; padding-bottom: var(--space-2); border-bottom: 1px solid var(--midnight-indigo); }
+/* 8. FIND YOUR TREATMENT (Face . Skin . Body . Hair) ----------------
+   One card per group: an arch tile with its pictogram, then the concerns. */
+.ms-finder { display: grid; gap: var(--space-3); }
+.ms-finder__group {
+  display: flex; flex-direction: column; padding: var(--space-3);
+  background: var(--porcelain); border: 1px solid var(--hairline);
+  transition: border-color 0.2s ease;
+}
+.ms-finder__group:hover, .ms-finder__group:focus-within { border-color: var(--champagne-gold); }
+.ms-finder__head { display: flex; align-items: flex-end; gap: var(--space-2); padding-bottom: var(--space-2); border-bottom: 1px solid var(--midnight-indigo); }
+.ms-finder__head h3 { margin: 0; }
+.ms-finder__count { margin: 0 0 4px auto; font-size: var(--fs-caption); line-height: 1.54; font-weight: 400; color: var(--fg-muted); white-space: nowrap; }
+.ms-tile {
+  display: grid; place-items: center; flex: none; width: 60px; height: 72px; padding-top: 8px;
+  border-radius: var(--radius-arch) var(--radius-arch) 0 0;
+  background: var(--orchid-mist); color: var(--orchid-plum);
+}
+.ms-tile .ms-glyph { width: 34px; height: 34px; }
 .ms-finder__list { list-style: none; margin: 0; padding: 0; }
+.ms-finder__list li:last-child .ms-finder__item { border-bottom: 0; padding-bottom: 0; }
 .ms-finder__item {
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px var(--space-2);
-  padding: var(--space-2) 0; border-bottom: 1px solid var(--rule);
+  padding: var(--space-2) 0; border-bottom: 1px solid var(--hairline);
   color: var(--fg); text-decoration: none;
 }
 .ms-finder__name { font-family: var(--serif); font-size: var(--fs-name); line-height: 1.2; font-weight: 500; color: var(--midnight-indigo); transition: color 0.2s ease; }
@@ -438,7 +454,7 @@ html {
 .ms-finder__item:hover .ms-finder__go { transform: translateX(4px); }
 .ms-finder__unsure { margin: var(--space-3) 0 0; font-size: var(--fs-small); line-height: 1.57; font-weight: 400; color: var(--fg-muted); }
 @media (min-width: 700px) { .ms-finder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .ms-finder { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); } }
+@media (min-width: 1180px) { .ms-finder { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* 9. DOCTOR --------------------------------------------------------- */
 .ms-doctor { display: grid; gap: var(--space-5); align-items: center; }
@@ -455,13 +471,29 @@ html {
 }
 @media (min-width: 900px) { .ms-doctor { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-5) clamp(48px, 7vw, 120px); } }
 
-/* 10. TREATMENT PLAN STEPS (a real sequence, so numbered) ----------- */
-.ms-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
-.ms-steps li { padding-top: var(--space-3); border-top: 1px solid var(--champagne-gold); }
+/* 10. TREATMENT PLAN STEPS (a real sequence: a timeline) ------------
+   Phones and tablets: marks down the left, joined by a line.
+   Desktop: four across, joined along the top.                         */
+.ms-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); max-width: 760px; }
+.ms-steps li { position: relative; padding-left: 80px; min-height: 56px; }
+.ms-steps li:not(:last-child)::before {
+  content: ""; position: absolute; left: 28px; top: 56px; bottom: calc(-1 * var(--space-4)); width: 1px;
+  background: var(--champagne-gold);
+}
+.ms-steps__mark {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 56px; height: 56px;
+  border: 1px solid var(--champagne-gold); border-radius: 50%;
+  background: var(--porcelain); color: var(--orchid-plum);
+}
+.ms-steps__mark .ms-glyph { width: 28px; height: 28px; }
+.ms-steps .ms-eyebrow { margin-bottom: 6px; }
 .ms-steps h3 { font-size: var(--fs-heading-2); margin-bottom: var(--space-1); }
 .ms-steps p:last-child { margin: 0; color: var(--fg-muted); }
-@media (min-width: 700px) { .ms-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); } }
-@media (min-width: 1100px) { .ms-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .ms-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); max-width: none; }
+  .ms-steps li { padding: 80px 0 0; }
+  .ms-steps li:not(:last-child)::before { left: 56px; right: calc(-1 * var(--space-4)); top: 28px; bottom: auto; width: auto; height: 1px; }
+}
 
 /* 11. PATIENT REVIEWS LINK (no testimonials on the site: NMC 2026) --- */
 .ms-reviews { max-width: var(--text-measure); margin-inline: auto; text-align: center; }
@@ -589,38 +621,39 @@ html {
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
 }
 
-/* 17. SIGNATURE TREATMENTS 01-05 ------------------------------------ */
-.ms-signature { list-style: none; margin: 0; padding: 0; counter-reset: sig; border-top: 1px solid var(--champagne-gold); }
+/* 17. SIGNATURE TREATMENTS 01-05 (cards; the whole card is the link) - */
+.ms-signature { list-style: none; margin: 0; padding: 0; counter-reset: sig; display: grid; gap: var(--space-3); }
 .ms-signature__item {
   position: relative; counter-increment: sig;
-  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--space-1) var(--space-2);
-  padding: var(--space-4) 32px var(--space-4) 0; border-bottom: 1px solid var(--champagne-gold);
+  display: flex; flex-direction: column; padding: var(--space-3);
+  background: var(--porcelain); border: 1px solid var(--hairline); border-top-color: var(--champagne-gold);
+  transition: border-color 0.2s ease, transform 0.25s ease;
 }
-.ms-signature__item::before {
+.ms-signature__item:hover, .ms-signature__item:focus-within { border-color: var(--champagne-gold); transform: translateY(-3px); }
+.ms-signature__top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-3); }
+.ms-signature__top::after {
   content: counter(sig, decimal-leading-zero);
   content: counter(sig, decimal-leading-zero) / "";       /* numbers are decoration: the list is already ordered */
-  grid-row: 1 / span 3;
-  font-family: var(--serif); font-size: 2.5rem; line-height: 0.9; font-weight: 300;
-  color: var(--champagne-gold);
+  font-family: var(--serif); font-size: 2.75rem; line-height: 0.8; font-weight: 300; color: var(--champagne-gold);
 }
-.ms-signature__name { margin: 0; font-size: var(--fs-heading-2); }
+.ms-signature__name { margin: 0 0 var(--space-1); font-size: var(--fs-heading-2); }
 .ms-signature__name a { color: var(--midnight-indigo); text-decoration: none; }
-.ms-signature__name a::after { content: ""; position: absolute; inset: 0; }      /* whole row is the link */
+.ms-signature__name a::after { content: ""; position: absolute; inset: 0; }
 .ms-signature__item:hover .ms-signature__name a { color: var(--orchid-plum); }
-.ms-signature__desc { margin: 0; max-width: 36em; }
-.ms-signature__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); margin: var(--space-2) 0 0; }
+.ms-signature__desc { margin: 0 0 var(--space-3); color: var(--fg-muted); }
+.ms-signature__facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-3);
+  margin: auto 0 0; padding-top: var(--space-3); border-top: 1px solid var(--hairline);
+}
 .ms-signature__facts dt { margin-bottom: 2px; }
 .ms-signature__facts dd { margin: 0; font-size: var(--fs-small); line-height: 1.5; font-weight: 400; color: var(--fg); }
-.ms-signature__go { position: absolute; right: 0; top: var(--space-4); color: var(--champagne-gold); transition: transform 0.2s ease; }
-.ms-signature__item:hover .ms-signature__go { transform: translateX(4px); }
-.ms-signature-more { margin: var(--space-4) 0 0; }
-@media (min-width: 900px) {
-  .ms-signature__item { grid-template-columns: 96px minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-1) var(--space-4); padding-right: 48px; }
-  .ms-signature__item::before { font-size: 3.5rem; grid-row: 1 / span 2; }
-  .ms-signature__name { grid-column: 2; }
-  .ms-signature__desc { grid-column: 2; }
-  .ms-signature__facts { grid-column: 3; grid-row: 1 / span 2; margin: 0; align-self: start; }
-  .ms-signature__go { top: calc(var(--space-4) + 6px); }
+.ms-signature-more { margin: var(--space-4) 0 0; max-width: var(--text-measure); }
+@media (min-width: 700px) { .ms-signature { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .ms-signature { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ms-signature__item:first-child { grid-column: span 2; }
+  .ms-signature__item:first-child .ms-signature__desc { max-width: 34em; }
+  .ms-signature__item:first-child .ms-signature__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* 18. TREATMENT PAGE PARTS ------------------------------------------- */
@@ -736,3 +769,119 @@ html { scroll-padding-top: 92px; }
 .ms-consent { position: fixed; z-index: 70; left: 16px; right: 16px; bottom: 16px; max-width: 520px; padding: var(--space-3); background: var(--porcelain); border: 1px solid var(--hairline); border-top: 1px solid var(--champagne-gold); font-size: var(--fs-small); }
 .ms-consent p { margin-bottom: var(--space-2); }
 .ms-fees-table tbody th a { color: var(--midnight-indigo); text-decoration-color: var(--champagne-gold); }
+
+/* 21. ILLUSTRATION + HOME LAYOUT (redesign, Dec 2026) ----------------
+   Illustrations stand in for photography until the clinic's photo shoot
+   (see components/brand/Art.tsx). They follow the brand: flat colour,
+   champagne hairlines, no shadows, arch frames.                         */
+.ms-glyph { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.ms-glyph * { vector-effect: non-scaling-stroke; }
+
+.ms-art {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  --art-bg: var(--cashmere-sand); --art-sun: var(--orchid-mist); --art-line: var(--champagne-gold);
+  --art-far: #E4D2DC; --art-mid: #C7A1BD; --art-near: var(--midnight-indigo);
+  --art-leaf: var(--midnight-indigo); --art-leaf-line: var(--orchid-plum);
+}
+.ms-art--indigo {
+  --art-bg: var(--midnight-indigo); --art-sun: #3B1568; --art-far: #2B0A58; --art-mid: #5A0E63; --art-near: var(--orchid-plum);
+  --art-leaf: var(--ivory); --art-leaf-line: var(--champagne-gold);
+}
+.ms-arch .ms-art { height: 100%; }
+.ms-art__bg { fill: var(--art-bg); }
+.ms-art__sun { fill: var(--art-sun); }
+.ms-art__line { fill: none; stroke: var(--art-line); stroke-width: 1; }
+.ms-art__hill--far { fill: var(--art-far); }
+.ms-art__hill--mid { fill: var(--art-mid); }
+.ms-art__hill--near { fill: var(--art-near); }
+.ms-art__stem { fill: none; stroke: var(--art-leaf); stroke-width: 1.25; stroke-linecap: round; }
+.ms-art__leaf { fill: var(--art-bg); stroke: var(--art-leaf-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ms-art__leaf--solid { fill: var(--art-leaf); stroke: none; }
+.ms-art__vein { fill: none; stroke: var(--art-line); stroke-width: 1; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* Hero: a soft orchid wash behind the arch, two fact cards on it, and
+   shortcuts to the concerns people ask about most.                      */
+.ms-hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 100% 0%, var(--orchid-mist) 0%, rgba(243, 230, 238, 0) 68%),
+    var(--ivory);
+}
+.ms-hero__actions { margin-bottom: 0; }
+.ms-hero__media { margin-bottom: var(--space-3); }
+.ms-hero__chip {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px;
+  max-width: 250px; padding: 14px 18px;
+  background: var(--porcelain); border: 1px solid var(--hairline);
+  font-size: var(--fs-small); line-height: 1.4; font-weight: 400; color: var(--midnight-indigo);
+}
+.ms-hero__chip .ms-glyph { width: 28px; height: 28px; flex: none; color: var(--champagne-gold); }
+.ms-hero__chip strong { display: block; font-weight: 500; }
+.ms-hero__chip--status { left: -12px; bottom: 28px; }
+.ms-hero__chip--metro { right: -16px; top: 24%; }
+.ms-quick { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--hairline); }
+.ms-quick__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ms-chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  background: var(--porcelain); border: 1px solid var(--hairline); border-radius: var(--radius-arch);
+  font-size: var(--fs-small); line-height: 1.2; font-weight: 400; color: var(--midnight-indigo); text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.ms-chip:hover { border-color: var(--orchid-plum); color: var(--orchid-plum); }
+@media (min-width: 960px) {
+  .ms-hero__chip--status { left: -40px; bottom: 48px; }
+}
+
+/* Credentials: a pictogram above each fact */
+.ms-credentials dt .ms-glyph { width: 28px; height: 28px; margin-bottom: 12px; color: var(--champagne-gold); }
+
+/* Section head with a link on the right (desktop) */
+.ms-section-head--split { max-width: none; display: grid; gap: var(--space-3); align-items: end; }
+.ms-section-head--split > div { max-width: var(--text-measure); }
+.ms-section-head--split > div > p:last-child { margin-bottom: 0; color: var(--fg-muted); font-size: var(--fs-body-l); line-height: var(--lh-body-l); }
+@media (min-width: 900px) { .ms-section-head--split { grid-template-columns: 1fr auto; } }
+
+/* Visiting: metro > walk > door, above the map */
+.ms-route { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; background: var(--porcelain); border: 1px solid var(--hairline); }
+.ms-route li { display: grid; grid-template-columns: 28px 1fr; gap: 2px 14px; align-items: start; padding: var(--space-2); border-top: 1px solid var(--hairline); font-size: var(--fs-small); line-height: 1.43; font-weight: 400; color: var(--fg-muted); }
+.ms-route li:first-child { border-top: 0; }
+.ms-route .ms-glyph { grid-row: 1 / span 2; width: 28px; height: 28px; color: var(--orchid-plum); }
+.ms-route strong { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.2; font-weight: 500; color: var(--midnight-indigo); }
+.ms-route span { grid-column: 2; }
+@media (min-width: 620px) {
+  .ms-route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ms-route li { grid-template-columns: 1fr; gap: 6px; border-top: 0; border-left: 1px solid var(--hairline); }
+  .ms-route li:first-child { border-left: 0; }
+  .ms-route .ms-glyph { grid-row: auto; margin-bottom: 4px; }
+  .ms-route span { grid-column: auto; }
+}
+
+/* FAQ: heading stays beside the questions on desktop */
+.ms-faq-grid { display: grid; gap: var(--space-4); }
+.ms-faq-grid .ms-section-head { margin-bottom: 0; }
+@media (min-width: 1000px) {
+  .ms-faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(48px, 7vw, 120px); align-items: start; }
+  .ms-faq-grid .ms-section-head { position: sticky; top: calc(var(--bar) + var(--space-4)); }
+  .ms-faq-grid .ms-faq { max-width: none; }
+}
+
+/* Sections rise into view as you scroll (CSS only; skipped where unsupported,
+   for reduced motion and in print). */
+@keyframes ms-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .ms-reveal { animation: ms-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+}
+
+/* Footer: the email never breaks mid-word; "Analytics choice" looks like its sibling links. */
+.ms-footer-email { overflow-wrap: anywhere; }
+@media (min-width: 800px) { .ms-footer-email { overflow-wrap: normal; white-space: nowrap; } .ms-footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+.ms-footer-choice { padding: 0; border: 0; background: none; font: inherit; color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line); text-decoration-thickness: 1px; text-underline-offset: 0.28em; cursor: pointer; }
+
+/* WhatsApp button on phones: icon only, so it does not sit over the text. */
+@media (max-width: 599px) {
+  .ms-wa-fab { width: 52px; padding: 0; justify-content: center; }
+  .ms-wa-fab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.ms-hours tfoot td { border-bottom: 0; font-size: var(--fs-small); font-weight: 400; color: var(--orchid-plum); }

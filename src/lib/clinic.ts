@@ -15,7 +15,7 @@ export const clinic = {
     addressCountry: "IN"
   },
   doctor: {
-    name: "Dr. (Mrs.) Sujay M",
+    name: "Dr. Sujay M",
     degrees: ["MBBS", "DDVL"],
     role: "Dermatologist & Cosmetologist",
     profileUrl: `${SITE_URL}/doctors/dr-sujay-m/`,

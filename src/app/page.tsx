@@ -5,6 +5,7 @@ import { clinicEntity, physicianEntity, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, finderGroups, hoursSummary, signatureTreatments, waHref } from '@/lib/brand-clinic';
 import { approvedFeeLabel } from '@/lib/pricing';
 import { Icon } from '@/components/brand/Icon';
+import { BotanicalArt, Glyph, type GlyphName } from '@/components/brand/Art';
 import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
 import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 
@@ -15,6 +16,9 @@ import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/co
  * Two sections differ from the brand standard to meet the NMC guidelines (6 Oct 2026):
  * "Your treatment plan" replaces before/after photos, and the reviews section links to
  * Google instead of quoting testimonials. No ratings, patient counts or "best" claims.
+ *
+ * Pictures are brand illustrations (components/brand/Art.tsx), not photographs: the
+ * clinic has no approved photographs yet. Never a doctor's photograph in the hero.
  */
 export const metadata: Metadata = meta(
   'Dermatologist in Yelachenahalli, Kanakapura Rd | Medicare',
@@ -64,6 +68,22 @@ const FAQS: Faq[] = [
   },
 ];
 
+/* Pictograms for the sections below, keyed by the data in lib/brand-clinic.ts. */
+const GROUP_GLYPH: Record<string, GlyphName> = { Face: 'face', Skin: 'skin', Body: 'body', Hair: 'hair' };
+const TREATMENT_GLYPH: Record<string, GlyphName> = {
+  'acne-scar': 'needles', 'laser-hair': 'laser', 'chemical-peel': 'peel', 'prp-hair': 'tube', 'hifu-rf': 'waves',
+};
+
+/* Hero shortcuts: the first concern of each group, then the next from Face. */
+const QUICK_CONCERNS = [...finderGroups.map((g) => g.items[0]), finderGroups[0].items[2]];
+
+const STEPS: [GlyphName, string, string][] = [
+  ['calendar', 'Book a consultation', 'Call, WhatsApp or use the form below. We call you back to confirm a time.'],
+  ['exam', 'Examination', 'Dr. Sujay examines your skin, hair or nails and explains what she finds. Bring the creams and medicines you use.'],
+  ['plan', 'Your plan in writing', 'Number of sessions, cost per session, aftercare and your next visit. You decide whether and when to start.'],
+  ['review', 'Treatment and review', 'Each session comes with aftercare advice, and your progress is reviewed before the next one.'],
+];
+
 export default function Home() {
   const schema = {
     '@context': 'https://schema.org',
@@ -80,8 +100,8 @@ export default function Home() {
     <div className="ms">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 
-      {/* Hero. The arch holds a photograph of the clinic once the photo shoot is done
-          (kit G3). Never a doctor's photograph here (NMC, 6 Oct 2026). */}
+      {/* Hero. The arch holds an illustration until the clinic's photo shoot (kit G3);
+          then a photograph of the clinic. Never a doctor's photograph here (NMC, 6 Oct 2026). */}
       <section className="ms-hero" aria-labelledby="hero-title">
         <div className="ms-container ms-hero__grid">
           <div className="ms-hero__text">
@@ -98,10 +118,23 @@ export default function Home() {
               <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
               <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp</a>
             </div>
-            <ClinicStatus />
+            <nav className="ms-quick" aria-labelledby="quick-title">
+              <p className="ms-eyebrow" id="quick-title">Often asked about</p>
+              <ul className="ms-quick__list">
+                {QUICK_CONCERNS.map((t) => (
+                  <li key={t.href}><Link className="ms-chip" href={t.href}>{t.name}</Link></li>
+                ))}
+                <li><a className="ms-chip" href="#treatments">All concerns</a></li>
+              </ul>
+            </nav>
           </div>
           <figure className="ms-hero__media">
-            <div className="ms-arch ms-arch--placeholder" role="img" aria-label="Photograph of the clinic (coming soon)" />
+            <div className="ms-arch"><BotanicalArt /></div>
+            <div className="ms-hero__chip ms-hero__chip--metro">
+              <Glyph name="metro" />
+              <span><strong>Yelachenahalli Metro</strong>2&nbsp;minutes&rsquo; walk</span>
+            </div>
+            <div className="ms-hero__chip ms-hero__chip--status"><ClinicStatus /></div>
           </figure>
         </div>
       </section>
@@ -110,10 +143,10 @@ export default function Home() {
       <section className="ms-credentials" aria-label="About the clinic">
         <div className="ms-container">
           <dl className="ms-credentials__list">
-            <div className="ms-credentials__item"><dt className="ms-eyebrow">Qualifications</dt><dd>{d.qualifications}</dd></div>
-            <div className="ms-credentials__item"><dt className="ms-eyebrow">Trained at</dt><dd>{d.school}</dd></div>
-            <div className="ms-credentials__item"><dt className="ms-eyebrow">Qualified in</dt><dd>{d.practisingSince}</dd></div>
-            <div className="ms-credentials__item"><dt className="ms-eyebrow">Nearest metro</dt><dd>Yelachenahalli, 2&nbsp;minutes&rsquo; walk</dd></div>
+            <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="degree" />Qualifications</dt><dd>{d.qualifications}</dd></div>
+            <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="college" />Trained at</dt><dd>{d.school}</dd></div>
+            <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="calendar" />Qualified in</dt><dd>{d.practisingSince}</dd></div>
+            <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="metro" />Nearest metro</dt><dd>Yelachenahalli, 2&nbsp;minutes&rsquo; walk</dd></div>
           </dl>
         </div>
       </section>
@@ -121,15 +154,19 @@ export default function Home() {
       {/* Find your treatment: Face, Skin, Body, Hair. Every concern links to its own page. */}
       <section className="ms-section ms-tone-sand" id="treatments" aria-labelledby="treatments-title">
         <div className="ms-container">
-          <header className="ms-section-head">
+          <header className="ms-section-head ms-reveal">
             <p className="ms-eyebrow">Find your treatment</p>
             <h2 id="treatments-title">What would you like help with?</h2>
             <p>Choose a concern to see how it is treated, how many sessions it usually takes and what to expect.</p>
           </header>
-          <div className="ms-finder">
-            {finderGroups.map((g, gi) => (
+          <div className="ms-finder ms-reveal">
+            {finderGroups.map((g) => (
               <div className="ms-finder__group" key={g.name}>
-                <h3>{g.name}</h3>
+                <div className="ms-finder__head">
+                  <span className="ms-tile"><Glyph name={GROUP_GLYPH[g.name] ?? 'skin'} /></span>
+                  <h3>{g.name}</h3>
+                  <p className="ms-finder__count">{g.items.length} concerns</p>
+                </div>
                 <ul className="ms-finder__list">
                   {g.items.map((t) => (
                     <li key={t.href}>
@@ -141,14 +178,12 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                {gi === finderGroups.length - 1 && (
-                  <p className="ms-finder__unsure">
-                    Not sure which applies? <a href="#book" data-concern="Not sure, general consultation">Book a general consultation</a>.
-                  </p>
-                )}
               </div>
             ))}
           </div>
+          <p className="ms-finder__unsure">
+            Not sure which applies? <a href="#book" data-concern="Not sure, general consultation">Book a general consultation</a>.
+          </p>
         </div>
       </section>
 
@@ -156,14 +191,18 @@ export default function Home() {
           allowed patient information under the NMC guidelines). */}
       <section className="ms-section" id="signature" aria-labelledby="signature-title">
         <div className="ms-container">
-          <header className="ms-section-head">
-            <p className="ms-eyebrow">Signature treatments</p>
-            <h2 id="signature-title">Five procedures, explained before you begin</h2>
-            <p>Usual sessions, recovery time and fee per session for each procedure, so you can plan.</p>
+          <header className="ms-section-head ms-section-head--split ms-reveal">
+            <div>
+              <p className="ms-eyebrow">Signature treatments</p>
+              <h2 id="signature-title">Five procedures, explained before you begin</h2>
+              <p>Usual sessions, recovery time and fee per session for each procedure, so you can plan.</p>
+            </div>
+            <Link className="ms-btn ms-btn--secondary" href="/fees/">All fees and sessions</Link>
           </header>
-          <ol className="ms-signature">
+          <ol className="ms-signature ms-reveal">
             {signatureTreatments.map((t) => (
               <li className="ms-signature__item" key={t.id}>
+                <div className="ms-signature__top"><span className="ms-tile"><Glyph name={TREATMENT_GLYPH[t.id] ?? 'skin'} /></span></div>
                 <h3 className="ms-signature__name"><Link href={t.href}>{t.name}</Link></h3>
                 <p className="ms-signature__desc">{t.desc}</p>
                 <dl className="ms-signature__facts">
@@ -172,12 +211,11 @@ export default function Home() {
                   <div><dt className="ms-eyebrow">Downtime</dt><dd>{t.downtime}</dd></div>
                   <div><dt className="ms-eyebrow">Per session</dt><dd>{approvedFeeLabel(t.id) ?? 'Given after examination'}</dd></div>
                 </dl>
-                <Icon name="chevron" className="ms-signature__go" />
               </li>
             ))}
           </ol>
           <p className="ms-signature-more ms-muted">
-            Usual ranges for planning, not a promise of results. Dr. Sujay confirms your plan and its cost after examining you. <Link href="/fees/">All fees and sessions</Link>
+            Usual ranges for planning, not a promise of results. Dr. Sujay confirms your plan and its cost after examining you.
           </p>
         </div>
       </section>
@@ -185,8 +223,8 @@ export default function Home() {
       {/* Meet the doctor: directory facts only. */}
       <section className="ms-section ms-tone-sand" id="doctor" aria-labelledby="doctor-title">
         <div className="ms-container ms-doctor">
-          <figure className="ms-doctor__media">
-            <div className="ms-arch ms-arch--placeholder" role="img" aria-label="Photograph of the consultation room (coming soon)" />
+          <figure className="ms-doctor__media ms-reveal">
+            <div className="ms-arch"><BotanicalArt tone="indigo" /></div>
           </figure>
           <div className="ms-doctor__text">
             <p className="ms-eyebrow">Meet the doctor</p>
@@ -204,7 +242,7 @@ export default function Home() {
               <dt>Languages</dt>
               <dd>{brandClinic.languages.join(', ')}</dd>
             </dl>
-            <Link className="ms-link-icon ms-link-quiet" href="/doctors/dr-sujay-m/">Read Dr. Sujay&rsquo;s full profile</Link>
+            <Link className="ms-btn ms-btn--secondary" href="/doctors/dr-sujay-m/">Read Dr. Sujay&rsquo;s full profile</Link>
           </div>
         </div>
       </section>
@@ -212,18 +250,14 @@ export default function Home() {
       {/* Your treatment plan: sits where the brand standard has before/after photos. */}
       <section className="ms-section" id="plan" aria-labelledby="plan-title">
         <div className="ms-container">
-          <header className="ms-section-head">
+          <header className="ms-section-head ms-reveal">
             <p className="ms-eyebrow">Your treatment plan</p>
             <h2 id="plan-title">From first consultation to follow-up</h2>
           </header>
-          <ol className="ms-steps">
-            {[
-              ['Book a consultation', 'Call, WhatsApp or use the form below. We call you back to confirm a time.'],
-              ['Examination', 'Dr. Sujay examines your skin, hair or nails and explains what she finds. Bring the creams and medicines you use.'],
-              ['Your plan in writing', 'Number of sessions, cost per session, aftercare and your next visit. You decide whether and when to start.'],
-              ['Treatment and review', 'Each session comes with aftercare advice, and your progress is reviewed before the next one.'],
-            ].map(([t, p], i) => (
+          <ol className="ms-steps ms-reveal">
+            {STEPS.map(([glyph, t, p], i) => (
               <li key={t}>
+                <span className="ms-steps__mark"><Glyph name={glyph} /></span>
                 <p className="ms-eyebrow" aria-hidden="true">Step {i + 1}</p>
                 <h3>{t}</h3>
                 <p>{p}</p>
@@ -235,7 +269,7 @@ export default function Home() {
 
       {/* Patient reviews: a link to Google, not quoted testimonials (NMC, 6 Oct 2026). */}
       <section className="ms-section ms-tone-mist" id="reviews" aria-labelledby="reviews-title">
-        <div className="ms-container ms-reviews">
+        <div className="ms-container ms-reviews ms-reveal">
           <p className="ms-eyebrow">Patient reviews</p>
           <h2 id="reviews-title">Read patients&rsquo; reviews on Google</h2>
           <p>Patients review their visits on our Google Business Profile. You can read them there, and leave your own after a visit.</p>
@@ -243,7 +277,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Visiting the clinic + map on tap. */}
+      {/* Visiting the clinic: the walk from the metro, then the map on tap. */}
       <section className="ms-section" id="visit" aria-labelledby="visit-title">
         <div className="ms-container ms-visit">
           <div>
@@ -263,18 +297,25 @@ export default function Home() {
               <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> {brandClinic.phoneDisplay}</a>
             </div>
           </div>
-          <MapOnDemand />
+          <div>
+            <ol className="ms-route" aria-label="From the metro to the clinic">
+              <li><Glyph name="metro" /><strong>Yelachenahalli Metro</strong><span>Green Line</span></li>
+              <li><Glyph name="walk" /><strong>About 2 minutes&rsquo; walk</strong><span>Near the back gate of Jyothi Kendriya Vidyalaya</span></li>
+              <li><Glyph name="door" /><strong>The clinic</strong><span>{brandClinic.address.line1}</span></li>
+            </ol>
+            <MapOnDemand />
+          </div>
         </div>
       </section>
 
       <section className="ms-section ms-tone-sand" id="faq" aria-labelledby="faq-title">
-        <div className="ms-container">
+        <div className="ms-container ms-faq-grid">
           <header className="ms-section-head">
             <p className="ms-eyebrow">Questions</p>
             <h2 id="faq-title">Before your visit</h2>
+            <p><Link href="/faqs/">More questions and answers</Link></p>
           </header>
           <FaqList items={FAQS} />
-          <p className="ms-finder__unsure"><Link href="/faqs/">More questions and answers</Link></p>
         </div>
       </section>
 

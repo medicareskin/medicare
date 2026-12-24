@@ -83,7 +83,7 @@ export default function FeesPage() {
               </tr>
               {signatureTreatments.map((t) => (
                 <tr key={t.id}>
-                  <th scope="row"><Link href={t.href}>{t.name}</Link><span className="ms-fees-table__note">{t.note}</span></th>
+                  <th scope="row" id={t.id}>{t.href.startsWith('/fees/') ? t.name : <Link href={t.href}>{t.name}</Link>}<span className="ms-fees-table__note">{t.note}</span></th>
                   <td data-label="Usual sessions">{t.sessions}</td>
                   <td data-label="Gap">{t.gap}</td>
                   <td data-label="Downtime">{t.downtimeLong}</td>

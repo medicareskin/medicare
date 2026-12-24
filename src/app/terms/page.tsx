@@ -71,7 +71,7 @@ export default function TermsPage() {
               <span style={{ color: '#942876' }}>1.</span> Clinic Identity &amp; Platform Scope
             </h2>
             <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: '0 0 10px' }}>
-              This website (<strong>https://www.medicareskin.com</strong>) is operated by <strong>Medicare Skin &amp; Cosmetic Clinic</strong>, a clinical dermatology and aesthetic medical practice led by <strong>Dr. (Mrs.) Sujay M (MBBS, DDVL)</strong>, located near Yelachenahalli Metro Station, Kanakapura Main Road, South Bengaluru 560078.
+              This website (<strong>https://www.medicareskin.com</strong>) is operated by <strong>Medicare Skin &amp; Cosmetic Clinic</strong>, a clinical dermatology and aesthetic medical practice led by <strong>Dr. Sujay M (MBBS, DDVL)</strong>, located near Yelachenahalli Metro Station, Kanakapura Main Road, South Bengaluru 560078.
             </p>
             <p style={{ fontSize: '0.94rem', color: '#5C5268', lineHeight: 1.7, margin: 0 }}>
               By accessing or using this website, submitting an appointment inquiry, or communicating with our reception desk via telephone or WhatsApp, you agree to abide by these terms. If you do not agree with any part of these terms, please refrain from using the website.
@@ -150,7 +150,7 @@ export default function TermsPage() {
             </p>
             <div style={{ background: '#FAF7FA', padding: '20px 24px', borderRadius: '16px', border: '1px solid #ECE7F2', fontSize: '0.92rem', color: '#2B1B4D', lineHeight: 1.8 }}>
               <div><strong>Practice Name:</strong> Medicare Skin &amp; Cosmetic Clinic</div>
-              <div><strong>Chief Dermatologist:</strong> Dr. (Mrs.) Sujay M, MBBS, DDVL</div>
+              <div><strong>Chief Dermatologist:</strong> Dr. Sujay M, MBBS, DDVL</div>
               <div><strong>Official Clinic Email:</strong> <a href="mailto:medicareskin.cosmeticclinic@gmail.com" style={{ color: '#942876', textDecoration: 'none', fontWeight: 600 }}>medicareskin.cosmeticclinic@gmail.com</a></div>
               <div><strong>Official Telephone:</strong> <a href="tel:+919242855707" style={{ color: '#942876', textDecoration: 'none', fontWeight: 600 }}>+91 92428 55707</a></div>
               <div><strong>Postal Address:</strong> 30/3, 2nd Main, 2nd Cross, Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Main Road, Bengaluru 560078</div>

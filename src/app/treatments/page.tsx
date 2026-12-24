@@ -45,7 +45,7 @@ export default async function Treatments({
       <h1>Explore Treatments & Skin Concerns</h1>
       <p className="hero-lede">
         Choose a concern to understand indications, precautions, limitations and appropriate next
-        steps. Not every listed procedure is confirmed as available.
+        steps.
       </p>
       <div className="filters">
         <Link className={!active ? 'active' : ''} href="/treatments/">
@@ -71,7 +71,6 @@ export default async function Treatments({
                 <Link href={path}>{t.title}</Link>
               </h2>
               <p>{t.summary}</p>
-              {!t.available && <p className="micro">Procedure availability requires verification.</p>}
               <Link className="card-link" href={path}>
                 Read patient guidance →
               </Link>

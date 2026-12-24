@@ -85,7 +85,7 @@ export function BrandFooter() {
             <div>
               <h2>Visit</h2>
               <address>{a.line1}, {a.line2}, {a.city} {a.pin}</address>
-              <p><a href={brandClinic.phoneLink}>{brandClinic.phoneDisplay}</a><br /><a href={`mailto:${brandClinic.email}`}>{brandClinic.email}</a></p>
+              <p><a href={brandClinic.phoneLink}>{brandClinic.phoneDisplay}</a><br /><a className="ms-footer-email" href={`mailto:${brandClinic.email}`}>{brandClinic.email}</a></p>
             </div>
             <div>
               <h2>Treatments</h2>
@@ -94,7 +94,8 @@ export function BrandFooter() {
                 <li><Link href="/treatments/skin/pigmentation-treatment/">Pigmentation and melasma</Link></li>
                 <li><Link href="/treatments/medical-dermatology/skin-allergies/">Skin allergy and itching</Link></li>
                 <li><Link href="/treatments/laser/laser-hair-reduction/">Laser hair reduction</Link></li>
-                <li><Link href="/treatments/hair/hair-loss-treatment/">Hair fall and PRP</Link></li>
+                <li><Link href="/treatments/hair/hair-loss-treatment/">Hair fall</Link></li>
+                <li><Link href="/treatments/hair/prp-gfc/">PRP for hair thinning</Link></li>
                 <li><Link href="/treatments/">All treatments</Link></li>
               </ul>
             </div>
@@ -124,7 +125,9 @@ export function BrandFooter() {
           </p>
           <p>
             <Link href="/privacy-policy/">Privacy policy</Link> &nbsp; <Link href="/terms/">Terms of use</Link> &nbsp;{' '}
-            <Link href="/medical-disclaimer/">Medical disclaimer</Link> &nbsp; <Link href="/editorial-policy/">Editorial policy</Link>
+            <Link href="/medical-disclaimer/">Medical disclaimer</Link> &nbsp; <Link href="/editorial-policy/">Editorial policy</Link> &nbsp;{' '}
+            <Link href="/cancellation-policy/">Cancellation policy</Link> &nbsp;{' '}
+            <button className="ms-footer-choice" type="button" data-analytics-choice>Analytics choice</button>
           </p>
           <p>&copy; {new Date().getFullYear()} {brandClinic.name}</p>
         </div>

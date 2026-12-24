@@ -7,7 +7,7 @@ import { waLink } from '@/lib/site';
 
 export const metadata: Metadata = meta(
   'Preparing for Your Dermatology Consultation | Medicare Skin South Bengaluru',
-  'Know how to prepare for your dermatology consultation with Dr. (Mrs.) Sujay M at Medicare Skin Clinic near Yelachenahalli Metro Station.',
+  'Know how to prepare for your dermatology consultation with Dr. Sujay M at Medicare Skin Clinic near Yelachenahalli Metro Station.',
   '/patient-information/'
 );
 
@@ -21,7 +21,7 @@ export default function Patients() {
             Preparing for Your Consultation
           </h1>
           <p style={{ fontSize: '1.08rem', color: 'var(--ink)', lineHeight: 1.6 }}>
-            What to expect before, during, and after your clinical dermatology assessment with Dr. (Mrs.) Sujay M.
+            What to expect before, during, and after your clinical dermatology assessment with Dr. Sujay M.
           </p>
         </div>
       </section>

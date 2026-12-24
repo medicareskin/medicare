@@ -53,7 +53,7 @@ for (const t of PRIORITY_TREATMENTS) {
 console.log('\n2. Checking Doctor & Clinic Identity Standards...');
 check('Doctor credentials standardized to MBBS, DDVL with authentic experience', () => {
   const siteConfig = file('src/lib/site.ts');
-  if (!siteConfig.includes('Dr. (Mrs.) Sujay M')) throw new Error('Missing Dr. (Mrs.) Sujay M');
+  if (!siteConfig.includes('Dr. Sujay M')) throw new Error('Missing Dr. Sujay M');
   if (!siteConfig.includes('MBBS, DDVL')) throw new Error('Missing MBBS, DDVL');
   if (!siteConfig.includes('+91 92428 55707')) throw new Error('Incorrect telephone number');
   if (!siteConfig.includes('medicareskin.cosmeticclinic@gmail.com')) throw new Error('Incorrect official email');

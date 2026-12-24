@@ -40,8 +40,8 @@ export default function LaserVsHydraFacialPage() {
     url: `${site.url}/laser-vs-hydrafacial/`,
     reviewedBy: {
       '@type': 'Physician',
-      name: 'Dr. (Mrs.) Sujay M',
-      jobTitle: 'Senior Consultant Dermatologist',
+      name: 'Dr. Sujay M',
+      jobTitle: 'Consultant Dermatologist',
       hasCredential: [{ '@type': 'EducationalOccupationalCredential', name: 'MBBS, DDVL' }]
     }
   };
@@ -183,7 +183,7 @@ export default function LaserVsHydraFacialPage() {
           Unsure Which Treatment Fits Your Skin?
         </h3>
         <p style={{ color: 'rgba(255, 255, 255, 0.9)', maxWidth: '600px', margin: '0 auto 20px', fontSize: '0.98rem' }}>
-          Book a comprehensive consultation with <strong>Dr. (Mrs.) Sujay M (MBBS, DDVL)</strong>. Receive a personalized diagnostic evaluation under dermoscopy to determine whether laser, hydrodermabrasion, or medical skincare is indicated.
+          Book a comprehensive consultation with <strong>Dr. Sujay M (MBBS, DDVL)</strong>. Receive a personalized diagnostic evaluation under dermoscopy to determine whether laser, hydrodermabrasion, or medical skincare is indicated.
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
           <Link

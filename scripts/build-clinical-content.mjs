@@ -267,7 +267,7 @@ export const clinicalArticles: Record<string, ClinicalArticle> = {
 ${parsedArticles.map(a => `  '${a.categorySlug}/${a.treatmentSlug}': ${JSON.stringify({
   ...a,
   medicalReviewer: {
-    name: 'Dr. (Mrs.) Sujay M',
+    name: 'Dr. Sujay M',
     qualification: 'MBBS, DDVL',
     clinic: 'Medicare Skin & Cosmetic Clinic',
     location: 'Jyothi Layout, near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru 560078',

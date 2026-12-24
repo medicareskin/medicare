@@ -83,6 +83,15 @@ export function ConsentedAnalytics() {
     return () => mo.disconnect();
   }, []);
 
+  // The footer's "Analytics choice" link reopens the question, so consent can be withdrawn.
+  useEffect(() => {
+    const reopen = (e: MouseEvent) => {
+      if ((e.target as Element)?.closest?.('[data-analytics-choice]')) setAsk(true);
+    };
+    document.addEventListener('click', reopen);
+    return () => document.removeEventListener('click', reopen);
+  }, []);
+
   if (!ask) return null;
   const decide = (v: 'granted' | 'denied') => {
     localStorage.setItem(KEY, v);

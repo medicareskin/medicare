@@ -58,7 +58,7 @@ export function getMedicalSchema() {
   const physicianPractice = {
     "@type": "Physician",
     "@id": `${SITE_URL}/#physician-practice`,
-    name: "Dr. (Mrs.) Sujay M — Dermatology & Aesthetic Consultation",
+    name: "Dr. Sujay M — Dermatology & Aesthetic Consultation",
     url: clinic.doctor.profileUrl,
     medicalSpecialty: "https://schema.org/Dermatologic",
     employee: {

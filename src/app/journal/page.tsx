@@ -95,7 +95,7 @@ export default function JournalPage() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
                       <p style={{ margin: 0, fontSize: '0.8125rem', fontWeight: 600, color: '#1F2937' }}>
-                        {article.author || 'Dr. (Mrs.) Sujay M'}
+                        {article.author || 'Dr. Sujay M'}
                       </p>
                       <time dateTime={articleModified(article)} style={{ fontSize: '0.8125rem', color: '#9CA3AF' }}>
                         Updated: {formatArticleDate(articleModified(article))}

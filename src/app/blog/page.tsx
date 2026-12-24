@@ -6,7 +6,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = meta(
   'Skin Care, Beauty & Dermatology Blog | Medicare Skin Bengaluru',
-  'Evidence-based skin care, glass skin radiance, bridal beauty countdowns, laser toning, chemical peels, and hair restoration guides by Dr. (Mrs.) Sujay M (MBBS, DDVL).',
+  'Evidence-based skin care, glass skin radiance, bridal beauty countdowns, laser toning, chemical peels, and hair restoration guides by Dr. Sujay M (MBBS, DDVL).',
   '/blog/'
 );
 
@@ -20,7 +20,7 @@ export default function BlogDirectoryPage() {
     '@type': 'Blog',
     '@id': `${site.url}/blog/#blog`,
     name: 'Medicare Skin & Cosmetic Clinic Blog',
-    description: 'Evidence-based beauty, glass skin radiance, acne scar remodeling, and dermatological guides by Dr. (Mrs.) Sujay M (MBBS, DDVL).',
+    description: 'Evidence-based beauty, glass skin radiance, acne scar remodeling, and dermatological guides by Dr. Sujay M (MBBS, DDVL).',
     url: `${site.url}/blog/`,
     publisher: {
       '@type': 'MedicalClinic',
@@ -46,8 +46,8 @@ export default function BlogDirectoryPage() {
       ...(post.image ? { image: `${site.url}${post.image}` } : {}),
       author: {
         '@type': 'Person',
-        name: post.author || 'Dr. (Mrs.) Sujay M',
-        jobTitle: 'Consultant Dermatologist & Dermatosurgeon'
+        name: post.author || 'Dr. Sujay M',
+        jobTitle: 'Consultant Dermatologist'
       }
     }))
   };
@@ -82,7 +82,7 @@ export default function BlogDirectoryPage() {
             </h1>
 
             <p style={{ fontSize: '1.08rem', color: '#5C5268', maxWidth: '780px', lineHeight: 1.6, margin: '0 0 24px' }}>
-              Dermatologist-reviewed skin science, glass skin radiance routines, pre-bridal beauty countdowns, and evidence-based laser guides. Authored by <strong>Dr. (Mrs.) Sujay M (MBBS, DDVL)</strong> for South Bengaluru patients.
+              Dermatologist-reviewed skin science, glass skin radiance routines, pre-bridal beauty countdowns, and evidence-based laser guides. Authored by <strong>Dr. Sujay M (MBBS, DDVL)</strong> for South Bengaluru patients.
             </p>
 
             {/* Quick Filter Categories */}
@@ -211,7 +211,7 @@ export default function BlogDirectoryPage() {
               Looking for Personalised Clinical Advice?
             </h3>
             <p style={{ fontSize: '1rem', color: '#E8DCE8', maxWidth: '600px', margin: '0 auto 24px', lineHeight: 1.55 }}>
-              Consult Senior Dermatologist Dr. (Mrs.) Sujay M (MBBS, DDVL) in South Bengaluru for accurate diagnosis and individual care plans.
+              Consult Senior Dermatologist Dr. Sujay M (MBBS, DDVL) in South Bengaluru for accurate diagnosis and individual care plans.
             </p>
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link

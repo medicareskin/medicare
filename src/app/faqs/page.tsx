@@ -15,7 +15,7 @@ const faqCategories = [
     questions: [
       {
         q: 'Who conducts the medical consultation at Medicare Skin?',
-        a: 'Every diagnostic assessment and treatment consultation is performed directly by Dr. (Mrs.) Sujay M (MBBS, DDVL), a Senior Consultant Dermatologist and Dermatosurgeon with over 18 years of experience. We do not delegate clinical evaluations to non-medical technicians or sales coordinators.'
+        a: 'Every diagnostic assessment and treatment consultation is performed directly by Dr. Sujay M (MBBS, DDVL), a Consultant Dermatologist with over 18 years of experience. We do not delegate clinical evaluations to non-medical technicians or sales coordinators.'
       },
       {
         q: 'What should I bring to my first appointment?',
@@ -49,7 +49,7 @@ const faqCategories = [
       },
       {
         q: 'How much downtime is expected after acne scar resurfacing?',
-        a: 'Subcision produces mild swelling or bruising for 2 to 4 days. Microneedling Radiofrequency (MNRF) typically causes mild redness and microscopic grid marks for 24 to 48 hours. Patients can generally resume work within 1 to 2 days.'
+        a: 'Redness for 2 to 5 days is usual. Bruising after subcision can last up to 2 weeks. Dr. Sujay explains what to expect for your plan before you start.'
       }
     ]
   },
@@ -58,7 +58,7 @@ const faqCategories = [
     questions: [
       {
         q: 'How many sessions of PRP or GFC are required for hair thinning?',
-        a: 'Standard clinical protocols recommend an initial course of 4 to 6 sessions spaced 4 weeks apart, followed by maintenance sessions every 4 to 6 months depending on clinical response and trichoscopy findings.'
+        a: 'Usually 3 to 4 sessions about 4 weeks apart, then occasional top-ups. PRP is used once the cause of hair fall has been checked.'
       },
       {
         q: 'Can biological therapies revive completely bald areas?',

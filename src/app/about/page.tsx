@@ -7,7 +7,7 @@ import { waLink } from '@/lib/site';
 
 export const metadata: Metadata = meta(
   'About Medicare Skin & Cosmetic Clinic | Dermatologist-Led Care South Bengaluru',
-  'Learn about Medicare Skin & Cosmetic Clinic, a qualified dermatologist-led practice near Yelachenahalli Metro Station in South Bengaluru. Guided by Dr. (Mrs.) Sujay M (MBBS, DDVL).',
+  'Learn about Medicare Skin & Cosmetic Clinic, a qualified dermatologist-led practice near Yelachenahalli Metro Station in South Bengaluru. Guided by Dr. Sujay M (MBBS, DDVL).',
   '/about/'
 );
 
@@ -26,7 +26,7 @@ export default function About() {
               A dermatologist-led clinical practice serving South Bengaluru with evidence-based treatments for skin, hair, and aesthetic concerns.
             </p>
             <p style={{ fontSize: '1rem', lineHeight: 1.6, color: 'var(--ink)', marginBottom: '16px' }}>
-              Founded with a commitment to clinical honesty and medical integrity, Medicare Skin Clinic prioritizes direct doctor diagnosis over commercial sales packages. Under the leadership of Dr. (Mrs.) Sujay M (MBBS, DDVL), every patient receives an individualised assessment grounded in clinical dermatology.
+              Founded with a commitment to clinical honesty and medical integrity, Medicare Skin Clinic prioritizes direct doctor diagnosis over commercial sales packages. Under the leadership of Dr. Sujay M (MBBS, DDVL), every patient receives an individualised assessment grounded in clinical dermatology.
             </p>
             <div className="buttons space-top">
               <Link href="/doctors/dr-sujay-m/" className="btn primary">
@@ -41,12 +41,12 @@ export default function About() {
           <div className="authentic-photo-slot portrait" style={{ maxWidth: '420px', margin: '0 auto' }}>
             <img
               src="/images/dr_sujaya.jpeg"
-              alt="Dr. (Mrs.) Sujay M MBBS DDVL Consultant Dermatologist at Medicare Skin Clinic"
+              alt="Dr. Sujay M MBBS DDVL Consultant Dermatologist at Medicare Skin Clinic"
               className="authentic-photo-img"
             />
             <div className="authentic-photo-caption">
               <span className="caption-badge">Direct Doctor Care</span>
-              <span className="caption-title">Dr. (Mrs.) Sujay M · 18+ Years Dedicated Clinical Practice</span>
+              <span className="caption-title">Dr. Sujay M · 18+ Years Dedicated Clinical Practice</span>
             </div>
           </div>
         </div>

@@ -25,7 +25,7 @@ export default function EditorialPolicyPage() {
     url: `${site.url}/editorial-policy/`,
     author: {
       '@type': 'Person',
-      name: 'Dr. (Mrs.) Sujay M',
+      name: 'Dr. Sujay M',
       jobTitle: 'Consultant Dermatologist',
       hasCredential: [{ '@type': 'EducationalOccupationalCredential', name: 'MBBS, DDVL' }]
     }
@@ -66,7 +66,7 @@ export default function EditorialPolicyPage() {
       <section style={{ margin: '2rem 0' }}>
         <h2 style={{ fontSize: '1.4rem', color: '#111827' }}>1. Named Physician Authorship &amp; Review</h2>
         <p style={{ lineHeight: '1.75', color: '#374151' }}>
-          Every treatment guide, condition profile, and journal article published on this website is authored, medically reviewed, or clinically approved by <strong>Dr. (Mrs.) Sujay M (MBBS, DDVL)</strong>, Senior Consultant Dermatologist and postgraduate alumnus of Bangalore Medical College and Research Institute (BMCRI, 2005) with over 18 years of clinical practice in South Bengaluru. We do not publish anonymous or unverified healthcare copy.
+          Every treatment guide, condition profile, and journal article published on this website is authored, medically reviewed, or clinically approved by <strong>Dr. Sujay M (MBBS, DDVL)</strong>, Consultant Dermatologist and postgraduate alumnus of Bangalore Medical College and Research Institute (BMCRI, 2005) with over 18 years of clinical practice in South Bengaluru. We do not publish anonymous or unverified healthcare copy.
         </p>
       </section>
 
@@ -93,7 +93,7 @@ export default function EditorialPolicyPage() {
       <section style={{ margin: '2rem 0' }}>
         <h2 style={{ fontSize: '1.4rem', color: '#111827' }}>4. Ethical Advertising &amp; Legal Compliance</h2>
         <p style={{ lineHeight: '1.75', color: '#374151' }}>
-          Medicare Skin Clinic adheres strictly to the professional conduct regulations issued under the Indian Medical Council Act, 1956 (Code of Medical Ethics, 2002). We do not engage in self-laudatory superlatives (*“best doctor in city”*), fabricated patient volumes, or unauthorized before-and-after photo enhancements. Genuine clinical transformation photographs are published only with explicit written patient consent and without digital retouching.
+          Medicare Skin Clinic adheres strictly to the professional conduct regulations in the Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002, which continue in force under the National Medical Commission Act, 2019. We do not engage in self-laudatory superlatives (*“best doctor in city”*), fabricated patient volumes, or unauthorized before-and-after photo enhancements. Genuine clinical transformation photographs are published only with explicit written patient consent and without digital retouching.
         </p>
       </section>
 
@@ -113,7 +113,7 @@ export default function EditorialPolicyPage() {
 
       <footer style={{ marginTop: '3rem', padding: '24px', background: '#F9FAFB', borderRadius: '12px', border: '1px solid #E5E7EB' }}>
         <p className="micro" style={{ margin: 0, color: '#6B7280' }}>
-          <strong>Policy Status:</strong> Active &bull; Published: 16 November 2026 &bull; Supervised by Dr. (Mrs.) Sujay M (MBBS, DDVL) &bull; Medicare Skin &amp; Cosmetic Clinic, Bengaluru.
+          <strong>Policy Status:</strong> Active &bull; Published: 16 November 2026 &bull; Supervised by Dr. Sujay M (MBBS, DDVL) &bull; Medicare Skin &amp; Cosmetic Clinic, Bengaluru.
         </p>
       </footer>
     </article>

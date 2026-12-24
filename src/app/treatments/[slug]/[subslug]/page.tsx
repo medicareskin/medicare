@@ -4,6 +4,7 @@ import {notFound} from 'next/navigation';
 import {
   treatments,
   getTreatment,
+  treatmentsBySlug,
   categoryToSlug,
 } from '@/lib/treatments';
 import {getClinicalArticle} from '@/lib/clinicalContent';
@@ -32,7 +33,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const {slug: category, subslug: slug} = await params;
   const t = getTreatment(category, slug);
-  if (!t) return {};
+  if (!t || (!t.available && indexingEnabled())) return {};
   const article = getClinicalArticle(category, t.slug);
   const title = article?.seoTitle || t.metaTitle;
   const description = article?.metaDescription || t.metaDescription;
@@ -57,6 +58,14 @@ export default async function CategoryTreatmentPage({
     {label: t.title, href: `/treatments/${category}/${slug}/`},
   ];
 
+  // Related links show the page's title, and only pages that are published.
+  const PAGE_LABELS: Record<string, string> = {'/doctors/dr-sujay-m/': 'Dr. Sujay M', '/contact/': 'Contact and directions'};
+  const relatedLinks = (article?.internalLinks ?? []).flatMap((link) => {
+    const target = treatmentsBySlug[link.href.replace(/\/$/, '').split('/').pop() ?? ''];
+    if (PAGE_LABELS[link.href]) return [{href: link.href, label: PAGE_LABELS[link.href]}];
+    return target?.available ? [{href: link.href, label: target.title}] : [];
+  });
+
   const reviewedOn = article?.medicalReviewer?.isoDate || '2026-12-08';
   const structuredItems: Record<string, unknown>[] = [
     {
@@ -68,10 +77,10 @@ export default async function CategoryTreatmentPage({
       about: {'@type': 'MedicalCondition', name: t.title},
       reviewedBy: {
         '@type': 'Physician',
-        name: 'Dr. (Mrs.) Sujay M',
+        name: 'Dr. Sujay M',
         medicalSpecialty: 'Dermatologist',
         honorificPrefix: 'Dr.',
-        description: 'MBBS, DDVL · Senior Consultant Dermatologist at Medicare Skin & Cosmetic Clinic',
+        description: 'MBBS, DDVL · Consultant Dermatologist at Medicare Skin & Cosmetic Clinic',
       },
       lastReviewed: reviewedOn,
     },
@@ -150,13 +159,7 @@ export default async function CategoryTreatmentPage({
 
             {!t.available ? (
               <p className="note">
-                <strong>Procedure availability not verified.</strong> This page is educational.
-                Confirm that Medicare Skin provides the specific procedure, equipment and
-                protocol before booking or publishing it as an active service.
-              </p>
-            ) : article?.publishingStatus ? (
-              <p className="note">
-                <strong>Clinical Note:</strong> {article.publishingStatus}
+                <strong>Preview only.</strong> This page is not published.
               </p>
             ) : null}
           </div>
@@ -301,8 +304,8 @@ export default async function CategoryTreatmentPage({
             <section className="reviewer-box">
               <div className="reviewer-header">
                 <span className="reviewer-tag">Medically Reviewed</span>
-                <h3>Dr. (Mrs.) Sujay M, MBBS, DDVL</h3>
-                <p className="micro muted">Senior Consultant Dermatologist · Medicare Skin & Cosmetic Clinic</p>
+                <h3>Dr. Sujay M, MBBS, DDVL</h3>
+                <p className="micro muted">Consultant Dermatologist · Medicare Skin & Cosmetic Clinic</p>
               </div>
               <p className="reviewer-text">
                 This clinical information has been prepared and reviewed in accordance with American Academy of
@@ -328,15 +331,12 @@ export default async function CategoryTreatmentPage({
               </section>
             )}
 
-            {article?.internalLinks && article.internalLinks.length > 0 && (
+            {relatedLinks.length > 0 && (
               <section className="internal-cluster-box">
                 <h3>Related Clinical Care at Medicare Skin</h3>
                 <div className="cluster-links">
-                  {article.internalLinks.map((link, lIdx) => (
-                    <Link key={lIdx} href={link.href} className="cluster-pill">
-                      {link.href.replace('/treatments/', '').replace(/\/$/, '').replace(/-/g, ' ')}
-                      {link.note && <span className="cluster-note"> {link.note}</span>}
-                    </Link>
+                  {relatedLinks.map((link) => (
+                    <Link key={link.href} href={link.href} className="cluster-pill">{link.label}</Link>
                   ))}
                 </div>
               </section>
@@ -358,15 +358,6 @@ export default async function CategoryTreatmentPage({
               </a>
               <p className="micro space-top-sm">
                 Near Yelachenahalli Metro (Green Line), Kanakapura Road, South Bengaluru
-              </p>
-            </div>
-
-            <div className="sidebar-card">
-              <h3>Clinic Equipment & Safety</h3>
-              <PhotoSlot label="AUTHENTIC CLINICAL DEVICE PHOTOGRAPH" />
-              <p className="micro">
-                Medicare Skin maintains authentic clinical equipment photographs and consented outcomes.
-                We never present AI-generated imagery as real patient results.
               </p>
             </div>
 

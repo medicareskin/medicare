@@ -10,7 +10,7 @@ export const site = {
   streetAddress: STREET,
   address: `${STREET}, Bengaluru 560078`,
   addressShort: "Jyothi Layout, near Yelachenahalli Metro Station, Bengaluru 560078",
-  doctor: "Dr. (Mrs.) Sujay M",
+  doctor: "Dr. Sujay M",
   qualification: "MBBS, DDVL",
   mapSearch: "Medicare Skin Cosmetic Clinic Jyothi Layout Yelachenahalli Bengaluru",
   whatsappDirectUrl: "https://wa.me/919242855707",

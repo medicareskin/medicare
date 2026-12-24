@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BotanicalArt } from '@/components/brand/Art';
 import { mapUrl, site, waLink } from '@/lib/site';
 
 export function SectionHeading({
@@ -21,7 +22,7 @@ export function SectionHeading({
 
 export function CTA({
   title = 'Book a skin, hair or nail consultation',
-  description = 'Consult with Dr. (Mrs.) Sujay M (MBBS, DDVL) for an individual clinical assessment and transparent discussion of treatment options.'
+  description = 'Consult with Dr. Sujay M (MBBS, DDVL) for an individual clinical assessment and transparent discussion of treatment options.'
 }: {
   title?: string;
   description?: string;
@@ -73,42 +74,16 @@ export function Breadcrumbs({ items }: { items: { label: string; href: string }[
   );
 }
 
-export function PhotoSlot({
-  label = 'Approved Clinical Photograph',
-  shape = 'wide'
-}: {
-  label?: string;
-  shape?: 'wide' | 'portrait';
-}) {
-  const lower = (label || '').toLowerCase();
-
-  // Smart selection of genuine photographs instead of empty placeholders
-  let imgSrc = '/images/medicare_hero_skin_radiance.jpg';
-  let imgAlt = 'Radiant healthy skin and clinical dermatology care at Medicare Skin & Cosmetic Clinic';
-  let caption = 'Personalized Skin, Hair & Laser Aesthetics';
-
-  if (lower.includes('doctor') || lower.includes('physician') || lower.includes('sujay')) {
-    imgSrc = '/images/dr_sujaya.jpeg';
-    imgAlt = 'Dr. (Mrs.) Sujay M, Consultant Dermatologist at Medicare Skin';
-    caption = 'Dr. (Mrs.) Sujay M · MBBS, DDVL';
-  } else if (lower.includes('clinic') || lower.includes('reception') || lower.includes('facility') || lower.includes('exterior') || lower.includes('equipment') || lower.includes('technology') || lower.includes('laser')) {
-    imgSrc = '/images/medicare_clinic_reception.jpg';
-    imgAlt = 'Medicare Skin & Cosmetic Clinic Reception and Consultation Chambers';
-    caption = 'Medicare Skin Clinic · South Bengaluru';
-  } else if (lower.includes('hydra') || lower.includes('facial')) {
-    imgSrc = '/images/hydrafacial-equipment-medicareskin.webp';
-    imgAlt = 'HydraFacial Vortex Infusion System';
-    caption = 'Original HydraFacial Medical Grade System';
-  }
-
+/**
+ * Picture frame for treatment pages. It holds a brand illustration until the clinic's own
+ * approved photographs exist (public/README-ASSETS.txt): no AI-generated picture is shown
+ * as the clinic, its staff or its equipment.
+ */
+export function PhotoSlot(_props: { label?: string; shape?: 'wide' | 'portrait' }) {
   return (
-    <div className={`authentic-photo-slot ${shape}`}>
-      <img src={imgSrc} alt={imgAlt} className="authentic-photo-img" loading="lazy" />
-      <div className="authentic-photo-caption">
-        <span className="caption-badge">Verified Clinic Facility</span>
-        <span className="caption-title">{caption}</span>
-      </div>
-    </div>
+    <figure className="ms ms-doctor__media">
+      <div className="ms-arch"><BotanicalArt /></div>
+    </figure>
   );
 }
 

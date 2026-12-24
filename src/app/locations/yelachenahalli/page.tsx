@@ -9,7 +9,7 @@ import { areas } from '@/lib/areas';
 
 export const metadata: Metadata = meta(
   'Dermatologist near Yelachenahalli Metro | Medicare Skin',
-  'Find Medicare Skin & Cosmetic Clinic in Jyothi Layout, Kanakapura Main Road near Yelachenahalli Metro Station. Consultation with Dr. (Mrs.) Sujay M (MBBS, DDVL).',
+  'Find Medicare Skin & Cosmetic Clinic in Jyothi Layout, Kanakapura Main Road near Yelachenahalli Metro Station. Consultation with Dr. Sujay M (MBBS, DDVL).',
   '/locations/yelachenahalli/'
 );
 
@@ -55,7 +55,7 @@ export default function ClinicLocation() {
             {site.address}
           </address>
           <p style={{ fontSize: '0.9rem', color: 'var(--ink)', marginBottom: '12px' }}>
-            <strong>Metro Landmark:</strong> Opposite Yelachenahalli Metro Station (Green Line, 250m walking distance).
+            <strong>Metro Landmark:</strong> About 2 minutes’ walk from Yelachenahalli Metro Station (Green Line), near the back gate of Jyothi Kendriya Vidyalaya.
           </p>
           <p style={{ fontSize: '0.9rem', color: 'var(--ink)', marginBottom: '22px' }}>
             <strong>Direct Phone:</strong> <a href={`tel:${site.phoneE164}`} style={{ color: 'var(--magenta)', fontWeight: 700 }}>{site.phoneDisplay}</a>
@@ -74,7 +74,7 @@ export default function ClinicLocation() {
       <div className="section short">
         <h2>Dermatology &amp; Aesthetic Care</h2>
         <p style={{ color: 'var(--muted)', maxWidth: '780px', margin: '8px 0 24px' }}>
-          Consult with Dr. (Mrs.) Sujay M (MBBS, DDVL) for <Link href="/treatments/skin/acne-treatment/">acne care &amp; scar revision</Link>, <Link href="/treatments/skin/pigmentation-treatment/">melasma &amp; Q-switched laser toning</Link>, <Link href="/treatments/hair/hair-loss-treatment/">trichoscopy &amp; hair thinning</Link>, or <Link href="/treatments/laser/laser-hair-reduction/">laser hair reduction</Link>.
+          Consult with Dr. Sujay M (MBBS, DDVL) for <Link href="/treatments/skin/acne-treatment/">acne care &amp; scar revision</Link>, <Link href="/treatments/skin/pigmentation-treatment/">melasma &amp; Q-switched laser toning</Link>, <Link href="/treatments/hair/hair-loss-treatment/">trichoscopy &amp; hair thinning</Link>, or <Link href="/treatments/laser/laser-hair-reduction/">laser hair reduction</Link>.
         </p>
         <ContactStrip />
         <p style={{ marginTop: '24px', fontSize: '0.92rem' }}>

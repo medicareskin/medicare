@@ -19,7 +19,9 @@ const consultationFee = approvedFeeLabel('consultation');
 export function clipDescription(text: string, max = 158): string {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
-  const sentence = cut.lastIndexOf('. ');
+  // A sentence end, but never the full stop of an abbreviation such as "Dr." or "No.".
+  const ends = [...cut.matchAll(/(?<!\b(?:Dr|Mr|Mrs|Ms|No|Rd|St|vs|approx))\. /g)];
+  const sentence = ends.length ? ends[ends.length - 1].index : -1;
   if (sentence >= 90) return cut.slice(0, sentence + 1);
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:(]+$/, '')}…`;
 }
@@ -68,7 +70,7 @@ export const physicianEntity = {
   '@id': `${site.url}/doctors/dr-sujay-m/#doctor`,
   name: site.doctor,
   honorificPrefix: 'Dr.',
-  description: `Consultant Dermatologist & Dermatosurgeon with ${site.qualification} qualifications and 18+ years of clinical practice in South Bengaluru`,
+  description: `Consultant Dermatologist with ${site.qualification} qualifications and 18+ years of clinical practice in South Bengaluru`,
   medicalSpecialty: 'https://schema.org/Dermatologic',
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', name: 'MBBS', credentialCategory: 'Degree' },

@@ -81,7 +81,7 @@ test('Master clinical content pack is populated with 10 articles and citations',
   for (const pair of targetPairs) {
     assert.match(content, new RegExp(`'${pair}':`), `Missing clinical article for ${pair}`);
   }
-  assert.match(content, /Dr\. \(Mrs\.\) Sujay M/);
+  assert.match(content, /Dr\. Sujay M/);
   assert.match(content, /aad\.org/);
   assert.match(content, /dermnetnz\.org/);
   assert.match(content, /pubmed\.ncbi\.nlm\.nih\.gov/);
@@ -130,7 +130,7 @@ test('Terms and legal policies are clinic-specific with standardized contact', (
   const terms = file('src/app/terms/page.tsx');
   assert.match(terms, /medicareskin\.cosmeticclinic@gmail\.com/);
   assert.match(terms, /\+91 92428 55707/);
-  assert.match(terms, /Dr\. \(Mrs\.\) Sujay M/);
+  assert.match(terms, /Dr\. Sujay M/);
   assert.match(terms, /Yelachenahalli Metro Station/);
 });
 
