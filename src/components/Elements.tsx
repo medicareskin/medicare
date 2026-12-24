@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BotanicalArt } from '@/components/brand/Art';
+import Image from 'next/image';
 import { mapUrl, site, waLink } from '@/lib/site';
 
 export function SectionHeading({
@@ -74,15 +74,21 @@ export function Breadcrumbs({ items }: { items: { label: string; href: string }[
   );
 }
 
-/**
- * Picture frame for treatment pages. It holds a brand illustration until the clinic's own
- * approved photographs exist (public/README-ASSETS.txt): no AI-generated picture is shown
- * as the clinic, its staff or its equipment.
- */
-export function PhotoSlot(_props: { label?: string; shape?: 'wide' | 'portrait' }) {
+const CATEGORY_PHOTO: Record<string, string> = {
+  Skin: '/images/cat_skin_care.jpg',
+  Hair: '/images/cat_hair_care.jpg',
+  Laser: '/images/hero_banner_laser.webp',
+  Aesthetics: '/images/glass_skin_radiance.jpg',
+  'Medical Dermatology': '/images/melasma_consultation_new.jpg',
+};
+
+/** Photograph for a treatment page, by category, in the brand's arch frame. Illustrative only. */
+export function PhotoSlot({ category, alt }: { category: string; alt: string }) {
   return (
     <figure className="ms ms-doctor__media">
-      <div className="ms-arch"><BotanicalArt /></div>
+      <div className="ms-arch">
+        <Image src={CATEGORY_PHOTO[category] ?? CATEGORY_PHOTO.Skin} alt={alt} fill sizes="(min-width: 900px) 420px, 100vw" />
+      </div>
     </figure>
   );
 }

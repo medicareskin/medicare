@@ -164,14 +164,7 @@ export default async function CategoryTreatmentPage({
             ) : null}
           </div>
 
-          <PhotoSlot
-            label={
-              t.category === 'Laser'
-                ? 'VERIFIED LASER EQUIPMENT + AUTHENTIC CLINICAL PHOTO'
-                : 'AUTHENTIC CLINICAL PHOTOGRAPH · DR. SUJAY M CLINIC'
-            }
-            shape="portrait"
-          />
+          <PhotoSlot category={t.category} alt={t.title} />
         </div>
 
         <div className="two-cols treatment-body">

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
@@ -5,7 +6,7 @@ import { clinicEntity, physicianEntity, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, finderGroups, hoursSummary, signatureTreatments, waHref } from '@/lib/brand-clinic';
 import { approvedFeeLabel } from '@/lib/pricing';
 import { Icon } from '@/components/brand/Icon';
-import { BotanicalArt, Glyph, type GlyphName } from '@/components/brand/Art';
+import { Glyph, type GlyphName } from '@/components/brand/Art';
 import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
 import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 
@@ -17,8 +18,7 @@ import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/co
  * "Your treatment plan" replaces before/after photos, and the reviews section links to
  * Google instead of quoting testimonials. No ratings, patient counts or "best" claims.
  *
- * Pictures are brand illustrations (components/brand/Art.tsx), not photographs: the
- * clinic has no approved photographs yet. Never a doctor's photograph in the hero.
+ * Photographs are illustrative (not patients, not results). Never a doctor's photograph in the hero.
  */
 export const metadata: Metadata = meta(
   'Dermatologist in Yelachenahalli, Kanakapura Rd | Medicare',
@@ -72,6 +72,16 @@ const FAQS: Faq[] = [
 const GROUP_GLYPH: Record<string, GlyphName> = { Face: 'face', Skin: 'skin', Body: 'body', Hair: 'hair' };
 const TREATMENT_GLYPH: Record<string, GlyphName> = {
   'acne-scar': 'needles', 'laser-hair': 'laser', 'chemical-peel': 'peel', 'prp-hair': 'tube', 'hifu-rf': 'waves',
+};
+
+/* Photographs: illustrative, not of patients. */
+const GROUP_PHOTO: Record<string, string> = {
+  Face: '/images/slide_acne_clear.jpg', Skin: '/images/melasma_consultation_new.jpg',
+  Body: '/images/hero_banner_laser.webp', Hair: '/images/card_hair_fall.jpg',
+};
+const TREATMENT_PHOTO: Record<string, string> = {
+  'acne-scar': '/images/acne_scar_treatment_new.jpg', 'laser-hair': '/images/imageye___-_imgi_12_Laser-Hair-Removal.webp',
+  'chemical-peel': '/images/medical_peel_glow.jpg', 'prp-hair': '/images/cat_hair_care.jpg', 'hifu-rf': '/images/poreless_glass_skin_glow.jpg',
 };
 
 /* Hero shortcuts: the first concern of each group, then the next from Face. */
@@ -129,7 +139,7 @@ export default function Home() {
             </nav>
           </div>
           <figure className="ms-hero__media">
-            <div className="ms-arch"><BotanicalArt /></div>
+            <div className="ms-arch"><Image src="/images/hero_flagship_radiant_woman.jpg" alt="" fill priority sizes="(min-width: 960px) 520px, 100vw" /></div>
             <div className="ms-hero__chip ms-hero__chip--metro">
               <Glyph name="metro" />
               <span><strong>Yelachenahalli Metro</strong>2&nbsp;minutes&rsquo; walk</span>
@@ -162,6 +172,7 @@ export default function Home() {
           <div className="ms-finder ms-reveal">
             {finderGroups.map((g) => (
               <div className="ms-finder__group" key={g.name}>
+                <div className="ms-card-photo"><Image src={GROUP_PHOTO[g.name]} alt="" fill sizes="(min-width: 1180px) 300px, (min-width: 700px) 50vw, 100vw" /></div>
                 <div className="ms-finder__head">
                   <span className="ms-tile"><Glyph name={GROUP_GLYPH[g.name] ?? 'skin'} /></span>
                   <h3>{g.name}</h3>
@@ -202,6 +213,7 @@ export default function Home() {
           <ol className="ms-signature ms-reveal">
             {signatureTreatments.map((t) => (
               <li className="ms-signature__item" key={t.id}>
+                <div className="ms-card-photo"><Image src={TREATMENT_PHOTO[t.id]} alt="" fill sizes="(min-width: 1100px) 440px, (min-width: 700px) 50vw, 100vw" /></div>
                 <div className="ms-signature__top"><span className="ms-tile"><Glyph name={TREATMENT_GLYPH[t.id] ?? 'skin'} /></span></div>
                 <h3 className="ms-signature__name"><Link href={t.href}>{t.name}</Link></h3>
                 <p className="ms-signature__desc">{t.desc}</p>
@@ -224,7 +236,7 @@ export default function Home() {
       <section className="ms-section ms-tone-sand" id="doctor" aria-labelledby="doctor-title">
         <div className="ms-container ms-doctor">
           <figure className="ms-doctor__media ms-reveal">
-            <div className="ms-arch"><BotanicalArt tone="indigo" /></div>
+            <div className="ms-arch"><Image src="/images/dr_sujay_m_official.jpg" alt={d.name} fill sizes="(min-width: 900px) 420px, 100vw" /></div>
           </figure>
           <div className="ms-doctor__text">
             <p className="ms-eyebrow">Meet the doctor</p>

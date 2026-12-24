@@ -17,7 +17,7 @@ import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/
  * portrait appears on this page only. To show it, set SHOW_PORTRAIT to true; it then
  * also goes back into the Physician schema as "image".
  */
-const SHOW_PORTRAIT = false;
+const SHOW_PORTRAIT = true;
 const PORTRAIT = '/images/dr_sujay_m_official.jpg';
 
 export const metadata: Metadata = meta(
