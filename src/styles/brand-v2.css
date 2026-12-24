@@ -865,14 +865,6 @@ html { scroll-padding-top: 92px; }
   .ms-faq-grid .ms-faq { max-width: none; }
 }
 
-/* Sections rise into view as you scroll (CSS only; skipped where unsupported,
-   for reduced motion and in print). */
-@keyframes ms-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .ms-reveal { animation: ms-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-  }
-}
 
 /* Footer: the email never breaks mid-word; "Analytics choice" looks like its sibling links. */
 .ms-footer-email { overflow-wrap: anywhere; }
@@ -905,3 +897,40 @@ html { scroll-padding-top: 92px; }
 .ms-hero__chip--status { bottom: 84px; }
 @media (min-width: 960px) { .ms-hero__chip--status { bottom: 104px; } }
 .ms-hero__media::before { bottom: 60px; }
+
+/* 22. ALIGNMENT + SCROLL EFFECTS ---------------------------------------
+   Card photographs share one height so rows line up; each keeps its focal
+   point (set inline). Hero: nothing sits on top of the photograph.        */
+.ms-card-photo { aspect-ratio: auto; height: 220px; }
+@media (min-width: 1100px) { .ms-signature__item:first-child .ms-card-photo { aspect-ratio: auto; } .ms-card-photo { height: 240px; } }
+.ms-card-photo img { transition: transform 0.6s ease; }
+.ms-finder__group:hover .ms-card-photo img, .ms-signature__item:hover .ms-card-photo img { transform: scale(1.05); }
+.ms-hero__text .ms-status { margin-top: var(--space-2); }
+.ms-credentials dt { display: flex; flex-direction: column; justify-content: flex-end; min-height: 56px; }
+.ms-credentials dt .ms-glyph { margin-bottom: auto; }
+
+/* Slideshow: the photograph on show drifts in slowly */
+@keyframes ms-drift { from { transform: scale(1.07); } to { transform: scale(1); } }
+.ms-slides__img[data-active="true"] { animation: ms-drift 6s ease-out both; }
+
+/* Reveal on scroll (components/brand/RevealOnScroll.tsx sets data-reveal="pending") */
+.ms-reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ms-reveal[data-reveal="pending"] { opacity: 0; transform: translateY(32px); }
+.ms-stagger, .ms-stagger[data-reveal="pending"] { opacity: 1; transform: none; }
+.ms-stagger > * { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s ease; }
+.ms-stagger[data-reveal="pending"] > * { opacity: 0; transform: translateY(32px); }
+.ms-stagger > :nth-child(2) { transition-delay: 0.08s; }
+.ms-stagger > :nth-child(3) { transition-delay: 0.16s; }
+.ms-stagger > :nth-child(4) { transition-delay: 0.24s; }
+.ms-stagger > :nth-child(5) { transition-delay: 0.32s; }
+.ms-signature__item:hover, .ms-finder__group:hover { transition-delay: 0s; }
+
+/* Reading progress along the top edge (browsers with scroll-driven animation) */
+.ms-progress { display: none; }
+@keyframes ms-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@supports (animation-timeline: scroll()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .ms-progress { display: block; position: fixed; z-index: 55; left: 0; right: 0; top: 0; height: 2px; background: var(--orchid-plum); transform-origin: 0 50%; animation: ms-grow linear both; animation-timeline: scroll(root); }
+  }
+}
+@media print { .ms-reveal[data-reveal], .ms-stagger[data-reveal] > * { opacity: 1 !important; transform: none !important; } }

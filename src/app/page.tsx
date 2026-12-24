@@ -6,6 +6,7 @@ import { clinicEntity, physicianEntity, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, finderGroups, hoursSummary, signatureTreatments, waHref } from '@/lib/brand-clinic';
 import { approvedFeeLabel } from '@/lib/pricing';
 import { Icon } from '@/components/brand/Icon';
+import { RevealOnScroll } from '@/components/brand/RevealOnScroll';
 import { HeroSlides } from '@/components/brand/HeroSlides';
 import { Glyph, type GlyphName } from '@/components/brand/Art';
 import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
@@ -76,13 +77,19 @@ const TREATMENT_GLYPH: Record<string, GlyphName> = {
 };
 
 /* Photographs: illustrative, not of patients. */
-const GROUP_PHOTO: Record<string, string> = {
-  Face: '/images/slide_acne_clear.jpg', Skin: '/images/melasma_consultation_new.jpg',
-  Body: '/images/hero_banner_laser.webp', Hair: '/images/card_hair_fall.jpg',
+type Photo = { src: string; at: string };   // `at` = focal point kept in view when the photo is cropped
+const GROUP_PHOTO: Record<string, Photo> = {
+  Face: { src: '/images/slide_acne_clear.jpg', at: '50% 22%' },
+  Skin: { src: '/images/melasma_consultation_new.jpg', at: '50% 30%' },
+  Body: { src: '/images/hero_banner_laser.webp', at: '70% 40%' },
+  Hair: { src: '/images/card_hair_fall.jpg', at: '50% 28%' },
 };
-const TREATMENT_PHOTO: Record<string, string> = {
-  'acne-scar': '/images/acne_scar_treatment_new.jpg', 'laser-hair': '/images/imageye___-_imgi_12_Laser-Hair-Removal.webp',
-  'chemical-peel': '/images/medical_peel_glow.jpg', 'prp-hair': '/images/cat_hair_care.jpg', 'hifu-rf': '/images/poreless_glass_skin_glow.jpg',
+const TREATMENT_PHOTO: Record<string, Photo> = {
+  'acne-scar': { src: '/images/acne_scar_treatment_new.jpg', at: '50% 35%' },
+  'laser-hair': { src: '/images/imageye___-_imgi_12_Laser-Hair-Removal.webp', at: '50% 38%' },
+  'chemical-peel': { src: '/images/medical_peel_glow.jpg', at: '50% 40%' },
+  'prp-hair': { src: '/images/cat_hair_care.jpg', at: '50% 30%' },
+  'hifu-rf': { src: '/images/poreless_glass_skin_glow.jpg', at: '50% 45%' },
 };
 
 const HERO_SLIDES = [
@@ -118,6 +125,7 @@ export default function Home() {
   return (
     <div className="ms">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
+      <RevealOnScroll />
 
       {/* Hero. The arch holds an illustration until the clinic's photo shoot (kit G3);
           then a photograph of the clinic. Never a doctor's photograph here (NMC, 6 Oct 2026). */}
@@ -137,6 +145,7 @@ export default function Home() {
               <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
               <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp</a>
             </div>
+            <ClinicStatus />
             <nav className="ms-quick" aria-labelledby="quick-title">
               <p className="ms-eyebrow" id="quick-title">Often asked about</p>
               <ul className="ms-quick__list">
@@ -149,11 +158,6 @@ export default function Home() {
           </div>
           <figure className="ms-hero__media">
             <HeroSlides slides={HERO_SLIDES} />
-            <div className="ms-hero__chip ms-hero__chip--metro">
-              <Glyph name="metro" />
-              <span><strong>Yelachenahalli Metro</strong>2&nbsp;minutes&rsquo; walk</span>
-            </div>
-            <div className="ms-hero__chip ms-hero__chip--status"><ClinicStatus /></div>
           </figure>
         </div>
       </section>
@@ -161,7 +165,7 @@ export default function Home() {
       {/* Credentials strip: facts only, in place of a press strip. */}
       <section className="ms-credentials" aria-label="About the clinic">
         <div className="ms-container">
-          <dl className="ms-credentials__list">
+          <dl className="ms-credentials__list ms-reveal ms-stagger">
             <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="degree" />Qualifications</dt><dd>{d.qualifications}</dd></div>
             <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="college" />Trained at</dt><dd>{d.school}</dd></div>
             <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="calendar" />Qualified in</dt><dd>{d.practisingSince}</dd></div>
@@ -178,10 +182,10 @@ export default function Home() {
             <h2 id="treatments-title">What would you like help with?</h2>
             <p>Choose a concern to see how it is treated, how many sessions it usually takes and what to expect.</p>
           </header>
-          <div className="ms-finder ms-reveal">
+          <div className="ms-finder ms-reveal ms-stagger">
             {finderGroups.map((g) => (
               <div className="ms-finder__group" key={g.name}>
-                <div className="ms-card-photo"><Image src={GROUP_PHOTO[g.name]} alt="" fill sizes="(min-width: 1180px) 300px, (min-width: 700px) 50vw, 100vw" /></div>
+                <div className="ms-card-photo"><Image src={GROUP_PHOTO[g.name].src} style={{ objectPosition: GROUP_PHOTO[g.name].at }} alt="" fill sizes="(min-width: 1180px) 300px, (min-width: 700px) 50vw, 100vw" /></div>
                 <div className="ms-finder__head">
                   <span className="ms-tile"><Glyph name={GROUP_GLYPH[g.name] ?? 'skin'} /></span>
                   <h3>{g.name}</h3>
@@ -219,10 +223,10 @@ export default function Home() {
             </div>
             <Link className="ms-btn ms-btn--secondary" href="/fees/">All fees and sessions</Link>
           </header>
-          <ol className="ms-signature ms-reveal">
+          <ol className="ms-signature ms-reveal ms-stagger">
             {signatureTreatments.map((t) => (
               <li className="ms-signature__item" key={t.id}>
-                <div className="ms-card-photo"><Image src={TREATMENT_PHOTO[t.id]} alt="" fill sizes="(min-width: 1100px) 440px, (min-width: 700px) 50vw, 100vw" /></div>
+                <div className="ms-card-photo"><Image src={TREATMENT_PHOTO[t.id].src} style={{ objectPosition: TREATMENT_PHOTO[t.id].at }} alt="" fill sizes="(min-width: 1100px) 440px, (min-width: 700px) 50vw, 100vw" /></div>
                 <div className="ms-signature__top"><span className="ms-tile"><Glyph name={TREATMENT_GLYPH[t.id] ?? 'skin'} /></span></div>
                 <h3 className="ms-signature__name"><Link href={t.href}>{t.name}</Link></h3>
                 <p className="ms-signature__desc">{t.desc}</p>
@@ -247,7 +251,7 @@ export default function Home() {
           <figure className="ms-doctor__media ms-reveal">
             <div className="ms-arch"><Image src="/images/dr_sujay_m_official.jpg" alt={d.name} fill sizes="(min-width: 900px) 420px, 100vw" /></div>
           </figure>
-          <div className="ms-doctor__text">
+          <div className="ms-doctor__text ms-reveal">
             <p className="ms-eyebrow">Meet the doctor</p>
             <h2 id="doctor-title">{d.name}</h2>
             <p className="ms-doctor__role">Consultant dermatologist</p>
@@ -275,7 +279,7 @@ export default function Home() {
             <p className="ms-eyebrow">Your treatment plan</p>
             <h2 id="plan-title">From first consultation to follow-up</h2>
           </header>
-          <ol className="ms-steps ms-reveal">
+          <ol className="ms-steps ms-reveal ms-stagger">
             {STEPS.map(([glyph, t, p], i) => (
               <li key={t}>
                 <span className="ms-steps__mark"><Glyph name={glyph} /></span>
@@ -300,7 +304,7 @@ export default function Home() {
 
       {/* Visiting the clinic: the walk from the metro, then the map on tap. */}
       <section className="ms-section" id="visit" aria-labelledby="visit-title">
-        <div className="ms-container ms-visit">
+        <div className="ms-container ms-visit ms-reveal ms-stagger">
           <div>
             <p className="ms-eyebrow">Visiting the clinic</p>
             <h2 id="visit-title">On Kanakapura Road, near Yelachenahalli Metro</h2>
@@ -330,7 +334,7 @@ export default function Home() {
       </section>
 
       <section className="ms-section ms-tone-sand" id="faq" aria-labelledby="faq-title">
-        <div className="ms-container ms-faq-grid">
+        <div className="ms-container ms-faq-grid ms-reveal">
           <header className="ms-section-head">
             <p className="ms-eyebrow">Questions</p>
             <h2 id="faq-title">Before your visit</h2>
