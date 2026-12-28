@@ -2,7 +2,9 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { brandClinic, hoursSummary } from '@/lib/brand-clinic';
 import { approvedFeeLabel } from '@/lib/pricing';
+import { treatmentPath, type Treatment } from '@/lib/treatments';
 import { BrandBookingForm } from './BrandBookingForm';
+import { Icon } from './Icon';
 
 /** Consultation fee sentence: the approved fee, or a plain promise until one is approved. */
 export function ConsultationFee() {
@@ -58,14 +60,32 @@ export const faqSchema = (items: Faq[], url: string) => ({
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.text } })),
 });
 
-export function Crumbs({ current }: { current: string }) {
+export function Crumbs({ current, trail = [] }: { current: string; trail?: { label: string; href: string }[] }) {
   return (
     <nav className="ms-crumbs" aria-label="Breadcrumb">
       <ol>
         <li><Link href="/">Home</Link></li>
+        {trail.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}
         <li><span aria-current="page">{current}</span></li>
       </ol>
     </nav>
+  );
+}
+
+/** Treatments as rows: name, one-line summary, chevron. The whole row is the link. */
+export function TreatmentList({ items }: { items: Treatment[] }) {
+  return (
+    <ul className="ms-finder__list ms-treatment-list">
+      {items.map((t) => (
+        <li key={t.slug}>
+          <Link className="ms-finder__item" href={treatmentPath(t)}>
+            <span className="ms-finder__name">{t.title}</span>
+            <span className="ms-finder__desc">{t.summary}</span>
+            <Icon name="chevron" className="ms-finder__go" />
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

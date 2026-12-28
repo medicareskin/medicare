@@ -7,9 +7,9 @@ import { brandClinic, finderGroups, hoursSummary, signatureTreatments, waHref } 
 import { approvedFeeLabel } from '@/lib/pricing';
 import { Icon } from '@/components/brand/Icon';
 import { RevealOnScroll } from '@/components/brand/RevealOnScroll';
-import { HeroSlides } from '@/components/brand/HeroSlides';
+import { HeroSlides, type HeroSlide } from '@/components/brand/HeroSlides';
 import { Glyph, type GlyphName } from '@/components/brand/Art';
-import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
+import { ClinicStatus, HoursTable, ClinicMap } from '@/components/brand/ClinicWidgets';
 import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 
 /*
@@ -72,9 +72,6 @@ const FAQS: Faq[] = [
 
 /* Pictograms for the sections below, keyed by the data in lib/brand-clinic.ts. */
 const GROUP_GLYPH: Record<string, GlyphName> = { Face: 'face', Skin: 'skin', Body: 'body', Hair: 'hair' };
-const TREATMENT_GLYPH: Record<string, GlyphName> = {
-  'acne-scar': 'needles', 'laser-hair': 'laser', 'chemical-peel': 'peel', 'prp-hair': 'tube', 'hifu-rf': 'waves',
-};
 
 /* Photographs: illustrative, not of patients. */
 type Photo = { src: string; at: string };   // `at` = focal point kept in view when the photo is cropped
@@ -92,16 +89,23 @@ const TREATMENT_PHOTO: Record<string, Photo> = {
   'hifu-rf': { src: '/images/poreless_glass_skin_glow.jpg', at: '50% 45%' },
 };
 
-const HERO_SLIDES = [
-  { src: '/images/hero_flagship_radiant_woman.jpg', label: 'Skin care', href: '/treatments/' },
-  { src: '/images/slide_acne_new.jpg', label: 'Acne and acne scars', href: '/treatments/skin/acne-treatment/' },
-  { src: '/images/slide_hair_new.jpg', label: 'Hair fall and thinning', href: '/treatments/hair/hair-loss-treatment/' },
-  { src: '/images/slide_hydra_glow_new.jpg', label: 'Pigmentation and peels', href: '/treatments/skin/pigmentation-treatment/' },
-  { src: '/images/hero_banner_laser.webp', label: 'Laser hair reduction', href: '/treatments/laser/laser-hair-reduction/' },
+const HERO_SLIDES: HeroSlide[] = [
+  { src: '/images/hero_slide_welcome_portrait.jpg', at: '50% 30%', shift: '25%', label: 'All treatments', more: 'See all treatments', href: '/treatments/',
+    title: <>Doctor-led dermatology. Naturally <em>refined</em> results.</>,
+    text: `Skin, hair and nail care, and cosmetic procedures, by ${brandClinic.doctor.name}, ${brandClinic.doctor.qualifications}. Every treatment begins with a consultation and a plan in writing.` },
+  { src: '/images/hero_slide_2_acne.jpg', at: '80% 20%', label: 'Acne scars', more: 'About acne scar treatment', href: '/treatments/skin/acne-scar-treatment/',
+    title: <>Acne scars, treated by <em>type</em>.</>,
+    text: 'Subcision, microneedling radiofrequency and fractional laser, combined to suit your scars. Usually 3 to 6 sessions.' },
+  { src: '/images/hero_banner_hair_fall.jpg', at: '92% 60%', label: 'Hair fall', more: 'About hair fall care', href: '/treatments/hair/hair-loss-treatment/',
+    title: <>Hair fall? Find the <em>cause</em> first.</>,
+    text: 'An examination of your hair and scalp comes first, then the treatment that suits you, including PRP.' },
+  { src: '/images/hero_clear_skin_radiance.jpg', at: '82% 20%', label: 'Pigmentation', more: 'About pigmentation care', href: '/treatments/skin/pigmentation-treatment/',
+    title: <>Dark patches and uneven <em>tone</em>.</>,
+    text: 'Care for pigmentation, melasma and tanning, chosen after examining your skin.' },
+  { src: '/images/hero_banner_laser.webp', at: '82% 30%', label: 'Laser hair reduction', more: 'About laser hair reduction', href: '/treatments/laser/laser-hair-reduction/',
+    title: <>Laser hair reduction for <em>face and body</em>.</>,
+    text: 'Including unwanted hair linked to PCOS. Usually 6 to 8 sessions, 4 to 6 weeks apart.' },
 ];
-
-/* Hero shortcuts: the first concern of each group, then the next from Face. */
-const QUICK_CONCERNS = [...finderGroups.map((g) => g.items[0]), finderGroups[0].items[2]];
 
 const STEPS: [GlyphName, string, string][] = [
   ['calendar', 'Book a consultation', 'Call, WhatsApp or use the form below. We call you back to confirm a time.'],
@@ -127,39 +131,19 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <RevealOnScroll />
 
-      {/* Hero. The arch holds an illustration until the clinic's photo shoot (kit G3);
-          then a photograph of the clinic. Never a doctor's photograph here (NMC, 6 Oct 2026). */}
+      {/* Hero. Never a doctor's photograph here (NMC, 6 Oct 2026). */}
       <section className="ms-hero" aria-labelledby="hero-title">
-        <div className="ms-container ms-hero__grid">
-          <div className="ms-hero__text">
-            <p className="ms-eyebrow">Skin, hair &amp; aesthetic clinic</p>
-            <h1 className="ms-hero__title" id="hero-title">
-              Doctor-led dermatology. Naturally <em>refined</em> results.
-              <span className="ms-hero__place">Dermatologist in Yelachenahalli, Kanakapura Road, Bengaluru</span>
-            </h1>
-            <p className="ms-lead ms-hero__lead">
-              Skin, hair and nail care, and cosmetic procedures, by {d.name}, {d.qualifications}. Every treatment begins with a consultation and a plan in writing.
-            </p>
+        <HeroSlides
+          slides={HERO_SLIDES}
+          heading={<h1 className="ms-eyebrow ms-hero__place" id="hero-title">Dermatologist in Yelachenahalli, Kanakapura Road, Bengaluru</h1>}
+        >
             <div className="ms-hero__actions" data-hide-fab>
               <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
               <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
               <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp</a>
             </div>
             <ClinicStatus />
-            <nav className="ms-quick" aria-labelledby="quick-title">
-              <p className="ms-eyebrow" id="quick-title">Often asked about</p>
-              <ul className="ms-quick__list">
-                {QUICK_CONCERNS.map((t) => (
-                  <li key={t.href}><Link className="ms-chip" href={t.href}>{t.name}</Link></li>
-                ))}
-                <li><a className="ms-chip" href="#treatments">All concerns</a></li>
-              </ul>
-            </nav>
-          </div>
-          <figure className="ms-hero__media">
-            <HeroSlides slides={HERO_SLIDES} />
-          </figure>
-        </div>
+        </HeroSlides>
       </section>
 
       {/* Credentials strip: facts only, in place of a press strip. */}
@@ -219,23 +203,25 @@ export default function Home() {
             <div>
               <p className="ms-eyebrow">Signature treatments</p>
               <h2 id="signature-title">Five procedures, explained before you begin</h2>
-              <p>Usual sessions, recovery time and fee per session for each procedure, so you can plan.</p>
+              <p>Usual sessions and recovery time, so you can plan. You get the fee in writing after an examination.</p>
             </div>
             <Link className="ms-btn ms-btn--secondary" href="/fees/">All fees and sessions</Link>
           </header>
           <ol className="ms-signature ms-reveal ms-stagger">
             {signatureTreatments.map((t) => (
               <li className="ms-signature__item" key={t.id}>
-                <div className="ms-card-photo"><Image src={TREATMENT_PHOTO[t.id].src} style={{ objectPosition: TREATMENT_PHOTO[t.id].at }} alt="" fill sizes="(min-width: 1100px) 440px, (min-width: 700px) 50vw, 100vw" /></div>
-                <div className="ms-signature__top"><span className="ms-tile"><Glyph name={TREATMENT_GLYPH[t.id] ?? 'skin'} /></span></div>
+                <div className="ms-card-photo">
+                  <Image src={TREATMENT_PHOTO[t.id].src} style={{ objectPosition: TREATMENT_PHOTO[t.id].at }} alt="" fill sizes="(min-width: 1100px) 660px, (min-width: 700px) 50vw, 84vw" />
+                </div>
                 <h3 className="ms-signature__name"><Link href={t.href}>{t.name}</Link></h3>
                 <p className="ms-signature__desc">{t.desc}</p>
                 <dl className="ms-signature__facts">
-                  <div><dt className="ms-eyebrow">Sessions</dt><dd>{t.sessions}</dd></div>
-                  <div><dt className="ms-eyebrow">Gap</dt><dd>{t.gap}</dd></div>
-                  <div><dt className="ms-eyebrow">Downtime</dt><dd>{t.downtime}</dd></div>
-                  <div><dt className="ms-eyebrow">Per session</dt><dd>{approvedFeeLabel(t.id) ?? 'Given after examination'}</dd></div>
+                  <div><dt>Sessions</dt><dd>{t.sessions}</dd></div>
+                  <div><dt>Gap</dt><dd>{t.gap}</dd></div>
+                  <div><dt>Downtime</dt><dd>{t.downtime}</dd></div>
+                  {approvedFeeLabel(t.id) && <div><dt>Per session</dt><dd>{approvedFeeLabel(t.id)}</dd></div>}
                 </dl>
+                <span className="ms-signature__cue" aria-hidden="true">See details <Icon name="chevron" /></span>
               </li>
             ))}
           </ol>
@@ -328,7 +314,7 @@ export default function Home() {
               <li><Glyph name="walk" /><strong>About 2 minutes&rsquo; walk</strong><span>Near the back gate of Jyothi Kendriya Vidyalaya</span></li>
               <li><Glyph name="door" /><strong>The clinic</strong><span>{brandClinic.address.line1}</span></li>
             </ol>
-            <MapOnDemand />
+            <ClinicMap />
           </div>
         </div>
       </section>

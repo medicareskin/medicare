@@ -22,33 +22,10 @@ const NAV = [
 
 export function BrandHeader() {
   const pathname = usePathname() || '/';
-  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [condensed, setCondensed] = useState(false);
   const [open, setOpen] = useState(false);
   const bookHref = pathname === '/' ? '#book' : '/book-appointment/';
-
-  useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
-    let ticking = false;
-    const bar = () => {
-      const v = parseFloat(getComputedStyle(header).getPropertyValue('--bar'));
-      return Number.isNaN(v) ? 64 : v;
-    };
-    const update = () => {
-      ticking = false;
-      const collapsible = header.offsetHeight - bar();
-      const moved = -header.getBoundingClientRect().top;
-      setCondensed(moved > collapsible / 2);
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', update); };
-  }, []);
 
   // Menu: hides the WhatsApp button underneath, Escape closes, focus moves into the panel.
   useEffect(() => {
@@ -66,11 +43,10 @@ export function BrandHeader() {
   const isCurrent = (href: string) => (pathname.startsWith(href) ? 'page' : undefined);
 
   return (
-    <header ref={headerRef} className="ms ms-site-header" data-header data-condensed={condensed ? 'true' : 'false'}>
-      <div className="ms-container ms-site-header__inner">
+    <header className="ms ms-site-header">
+      <div className="ms-site-header__inner">
         <Link className="ms-brand" href="/" aria-label={`${brandClinic.name}, home`}>
           <img className="ms-brand__logo" src="/brand/logo-medicare-skin-colour.png" width={560} height={389} alt="" />
-          <img className="ms-brand__mark" src="/brand/lotus-mark-colour.png" width={335} height={240} alt="" />
         </Link>
         <nav className="ms-site-nav" aria-label="Main">
           <ul className="ms-site-nav__list">

@@ -3,7 +3,7 @@ import { site } from '@/lib/site';
 import { breadcrumbs, clinicEntity, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, hoursSummary, waHref } from '@/lib/brand-clinic';
 import { Icon } from '@/components/brand/Icon';
-import { ClinicStatus, HoursTable, MapOnDemand } from '@/components/brand/ClinicWidgets';
+import { ClinicStatus, HoursTable, ClinicMap } from '@/components/brand/ClinicWidgets';
 import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 import { ContactQrPanel } from '@/components/ContactQrPanel';
 
@@ -100,7 +100,7 @@ export default function ContactPage() {
               <dt>Parking</dt><dd>{brandClinic.parking}</dd>
             </dl>
           </div>
-          <MapOnDemand />
+          <ClinicMap />
         </div>
       </section>
 

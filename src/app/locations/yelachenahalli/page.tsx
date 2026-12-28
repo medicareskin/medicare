@@ -1,9 +1,11 @@
-import { MapOnTap } from '@/components/MapOnTap';
+import { Icon } from '@/components/brand/Icon';
+import { ClinicStatus, HoursTable, ClinicMap } from '@/components/brand/ClinicWidgets';
+import { BookingBand, Crumbs } from '@/components/brand/Sections';
+import { brandClinic, waHref } from '@/lib/brand-clinic';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site, mapUrl } from '@/lib/site';
+import { site } from '@/lib/site';
 import { meta, jsonLd, clinicEntity } from '@/lib/metadata';
-import { ContactStrip } from '@/components/Elements';
 import { ContactQrPanel } from '@/components/ContactQrPanel';
 import { areas } from '@/lib/areas';
 
@@ -13,83 +15,64 @@ export const metadata: Metadata = meta(
   '/locations/yelachenahalli/'
 );
 
+const CARE = [
+  { href: '/treatments/skin/acne-treatment/', label: 'Acne care and scar revision' },
+  { href: '/treatments/skin/pigmentation-treatment/', label: 'Melasma and Q-switched laser toning' },
+  { href: '/treatments/hair/hair-loss-treatment/', label: 'Trichoscopy and hair thinning' },
+  { href: '/treatments/laser/laser-hair-reduction/', label: 'Laser hair reduction' },
+];
+
 export default function ClinicLocation() {
   return (
-    <section className="container section">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(clinicEntity) }}
-      />
-      <span className="eyebrow-pill">VISIT OUR CLINIC</span>
-      <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', color: 'var(--purple)', margin: '12px 0 8px' }}>
-        Medicare Skin Near Yelachenahalli Metro
-      </h1>
-      <p className="hero-lede" style={{ maxWidth: '720px', color: 'var(--muted)', marginBottom: '32px' }}>
-        Convenient dermatologist-led clinic serving Yelachenahalli, Kanakapura Road, JP Nagar, Banashankari, Konanakunte, and neighboring South Bengaluru areas.
-      </p>
-
-      <div className="two-cols align-center" style={{ gap: '48px', marginBottom: '48px' }}>
-        <div className="embedded-map-card">
-          <MapOnTap className="embedded-map-iframe" />
-          <div className="map-floating-overlay">
-            <div className="map-overlay-info">
-              <span className="map-overlay-title">Medicare Skin &amp; Cosmetic Clinic</span>
-              <span className="map-overlay-sub">Jyothi Layout, Yelachenahalli, Bengaluru</span>
-            </div>
-            <a
-              href={mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-overlay-btn"
-            >
-              Open in Google Maps ↗
-            </a>
+    <div className="ms">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(clinicEntity) }} />
+      <div className="ms-container">
+        <Crumbs current="Clinic location" />
+        <header className="ms-page-hero">
+          <p className="ms-eyebrow">Clinic location</p>
+          <h1>Medicare Skin near Yelachenahalli Metro</h1>
+          <p className="ms-lead">
+            Convenient dermatologist-led clinic serving Yelachenahalli, Kanakapura Road, JP Nagar, Banashankari, Konanakunte, and neighboring South Bengaluru areas.
+          </p>
+        </header>
+      </div>
+      <section className="ms-section ms-section--flush-top" aria-labelledby="visit-title">
+        <div className="ms-container ms-visit">
+          <div>
+            <h2 id="visit-title">Address and hours</h2>
+            <address className="ms-address"><strong>{brandClinic.name}</strong><br />{site.address}</address>
+            <p>About 2 minutes&rsquo; walk from Yelachenahalli Metro Station (Green Line), near the back gate of Jyothi Kendriya Vidyalaya. {brandClinic.parking}.</p>
+            <ClinicStatus />
+            <HoursTable />
+            <ul className="ms-contact-ways" data-hide-fab>
+              <li><a className="ms-link-icon ms-link-quiet" href={brandClinic.map.directionsUrl} target="_blank" rel="noopener noreferrer"><Icon name="directions" /> Get directions in Google Maps</a></li>
+              <li><a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a></li>
+              <li><a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp the clinic</a></li>
+            </ul>
+          </div>
+          <ClinicMap />
+        </div>
+      </section>
+      <section className="ms-section ms-tone-sand" aria-label="Care and nearby areas">
+        <div className="ms-container ms-areas">
+          <div>
+            <h2>Dermatology and aesthetic care</h2>
+            <ul className="ms-related">
+              {CARE.map((c) => <li key={c.href}><Link href={c.href}>{c.label}<Icon name="chevron" /></Link></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2>Directions from nearby areas</h2>
+            <ul className="ms-related">
+              {areas.map((a) => <li key={a.slug}><Link href={`/locations/${a.slug}/`}>{a.name}<Icon name="chevron" /></Link></li>)}
+            </ul>
           </div>
         </div>
-
-        <div className="card" style={{ padding: '32px' }}>
-          <span className="eyebrow-pill">CLINIC ADDRESS &amp; ACCESS</span>
-          <h2 style={{ fontSize: '1.6rem', marginTop: '10px', marginBottom: '14px' }}>Visit Details</h2>
-          <address className="not-italic" style={{ fontSize: '0.95rem', lineHeight: 1.6, color: 'var(--ink)', marginBottom: '18px' }}>
-            <strong>Medicare Skin &amp; Cosmetic Clinic</strong><br />
-            {site.address}
-          </address>
-          <p style={{ fontSize: '0.9rem', color: 'var(--ink)', marginBottom: '12px' }}>
-            <strong>Metro Landmark:</strong> About 2 minutes’ walk from Yelachenahalli Metro Station (Green Line), near the back gate of Jyothi Kendriya Vidyalaya.
-          </p>
-          <p style={{ fontSize: '0.9rem', color: 'var(--ink)', marginBottom: '22px' }}>
-            <strong>Direct Phone:</strong> <a href={`tel:${site.phoneE164}`} style={{ color: 'var(--magenta)', fontWeight: 700 }}>{site.phoneDisplay}</a>
-          </p>
-          <div className="buttons">
-            <a className="btn primary" href={mapUrl} target="_blank" rel="noopener noreferrer">
-              Open Google Maps Directions ↗
-            </a>
-            <Link className="btn outline" href="/book-appointment/">
-              Book Consultation →
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="section short">
-        <h2>Dermatology &amp; Aesthetic Care</h2>
-        <p style={{ color: 'var(--muted)', maxWidth: '780px', margin: '8px 0 24px' }}>
-          Consult with Dr. Sujay M (MBBS, DDVL) for <Link href="/treatments/skin/acne-treatment/">acne care &amp; scar revision</Link>, <Link href="/treatments/skin/pigmentation-treatment/">melasma &amp; Q-switched laser toning</Link>, <Link href="/treatments/hair/hair-loss-treatment/">trichoscopy &amp; hair thinning</Link>, or <Link href="/treatments/laser/laser-hair-reduction/">laser hair reduction</Link>.
-        </p>
-        <ContactStrip />
-        <p style={{ marginTop: '24px', fontSize: '0.92rem' }}>
-          <strong>Directions from nearby areas:</strong>{' '}
-          {areas.map((a, i) => (
-            <span key={a.slug}>
-              {i > 0 && ' · '}
-              <Link href={`/locations/${a.slug}/`}>{a.name}</Link>
-            </span>
-          ))}
-        </p>
-        <div style={{ marginTop: '28px' }}>
-          <ContactQrPanel />
-        </div>
-      </div>
-    </section>
+      </section>
+      <section className="ms-section" aria-label="Scan to WhatsApp or get directions">
+        <div className="ms-container"><ContactQrPanel /></div>
+      </section>
+      <BookingBand />
+    </div>
   );
 }

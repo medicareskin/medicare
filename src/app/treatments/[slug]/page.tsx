@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { redirect, notFound } from 'next/navigation';
-import { treatments, treatmentsBySlug, categoryToSlug, treatmentPath } from '@/lib/treatments';
+import { treatments, treatmentsBySlug, categoryToSlug } from '@/lib/treatments';
 import { meta, jsonLd, breadcrumbs } from '@/lib/metadata';
 import { site } from '@/lib/site';
-import { Breadcrumbs, CTA } from '@/components/Elements';
+import { BookingBand, Crumbs, TreatmentList } from '@/components/brand/Sections';
 
 type PillarConfig = {
   slug: string;
@@ -23,7 +22,7 @@ const PILLARS: Record<string, PillarConfig> = {
     seoTitle: 'Aesthetic Dermatology in Bengaluru | Medicare Skin',
     description:
       'Explore dermatologist-led aesthetic dermatology consultations including laser hair reduction, chemical peels, microneedling, and skin tone care in South Bengaluru.',
-    eyebrow: 'AESTHETIC DERMATOLOGY · SOUTH BENGALURU',
+    eyebrow: 'Aesthetic dermatology',
     categories: ['Laser', 'Aesthetics'],
     featuredSlugs: ['laser-hair-reduction', 'chemical-peels', 'microneedling', 'hydrafacial'],
   },
@@ -33,7 +32,7 @@ const PILLARS: Record<string, PillarConfig> = {
     seoTitle: 'Clinical Dermatology in Bengaluru | Medicare Skin',
     description:
       'Evidence-based diagnosis and medical management of acne, melasma, eczema, psoriasis, vitiligo, and skin infections by Dr. Sujay M (MBBS, DDVL).',
-    eyebrow: 'CLINICAL DERMATOLOGY · SOUTH BENGALURU',
+    eyebrow: 'Clinical dermatology',
     categories: ['Skin', 'Medical Dermatology'],
     featuredSlugs: ['acne-treatment', 'pigmentation-treatment', 'eczema', 'psoriasis', 'vitiligo'],
   },
@@ -43,7 +42,7 @@ const PILLARS: Record<string, PillarConfig> = {
     seoTitle: 'Cosmetic Procedures in Bengaluru | Medicare Skin',
     description:
       'Dermatologist-evaluated procedural options for acne scars, skin remodeling, and pigment concerns with individualized risk assessment and aftercare.',
-    eyebrow: 'COSMETIC PROCEDURES · SOUTH BENGALURU',
+    eyebrow: 'Cosmetic procedures',
     categories: ['Skin', 'Aesthetics', 'Laser'],
     featuredSlugs: ['acne-scar-treatment', 'microneedling', 'q-switched-laser', 'chemical-peels'],
   },
@@ -53,7 +52,7 @@ const PILLARS: Record<string, PillarConfig> = {
     seoTitle: 'Hair and Scalp Care in Bengaluru | Medicare Skin',
     description:
       'Diagnosis-first assessment of hair thinning, pattern hair loss, telogen effluvium, dandruff, and PRP/GFC therapy options in South Bengaluru.',
-    eyebrow: 'HAIR & SCALP CARE · SOUTH BENGALURU',
+    eyebrow: 'Hair & scalp care',
     categories: ['Hair'],
     featuredSlugs: ['hair-loss-treatment', 'prp-gfc', 'dandruff-scalp'],
   },
@@ -119,41 +118,29 @@ export default async function FlatTreatmentRoute({
     ];
 
     return (
-      <div className="container section">
+      <div className="ms">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
         />
-        <Breadcrumbs items={parts} />
-        <header style={{ maxWidth: '780px', marginBottom: '2rem' }}>
-          <span className="eyebrow-pill">{pillar.eyebrow}</span>
-          <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', margin: '0.75rem 0' }}>
-            {pillar.title}
-          </h1>
-          <p className="hero-lede" style={{ color: 'var(--muted)' }}>
-            {pillar.description}
-          </p>
-          <p className="micro muted" style={{ marginTop: '0.75rem' }}>
-            Clinically reviewed by Dr. Sujay M (MBBS, DDVL) · Treatment suitability, recovery and costs require individual clinical assessment.
-          </p>
-        </header>
-
-        <div className="cards three" style={{ marginBottom: '2.5rem' }}>
-          {matched.map((t) => (
-            <article key={t.slug} className="card" style={{ padding: '1.5rem' }}>
-              <span className="eyebrow-pill">{t.category}</span>
-              <h2 style={{ fontSize: '1.25rem', margin: '0.6rem 0' }}>{t.title}</h2>
-              <p style={{ fontSize: '0.92rem', color: 'var(--muted)', marginBottom: '1rem' }}>
-                {t.summary}
+        <div className="ms-container">
+          <Crumbs trail={parts.slice(1, -1)} current={pillar.title} />
+          <header className="ms-page-hero">
+            <p className="ms-eyebrow">{pillar.eyebrow}</p>
+            <h1>{pillar.title}</h1>
+            <p className="ms-lead">{pillar.description}</p>
+          </header>
+          <section className="ms-treatment-group" aria-labelledby="pillar-list">
+            <header>
+              <h2 id="pillar-list">Treatments</h2>
+              <p>
+                Clinically reviewed by Dr. Sujay M (MBBS, DDVL). Treatment suitability, recovery and costs require individual clinical assessment.
               </p>
-              <Link className="btn outline" href={treatmentPath(t)}>
-                Read clinical guide →
-              </Link>
-            </article>
-          ))}
+            </header>
+            <TreatmentList items={matched} />
+          </section>
         </div>
-
-        <CTA />
+        <BookingBand />
       </div>
     );
   }

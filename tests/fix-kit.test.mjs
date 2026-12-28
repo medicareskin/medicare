@@ -43,6 +43,8 @@ test('Served URLs match the trailing-slash canonicals, and every legacy page red
   }
 });
 
-test('Google Maps loads only on tap', () => {
+test('Google Maps is embedded from one component and loads lazily', () => {
+  const map = fs.readFileSync('src/components/MapOnTap.tsx', 'utf8').split('export function BrandMap(')[1];
+  assert.match(map, /<iframe[^>]*loading="lazy"/);
   for (const f of live.filter((x) => !x.endsWith('MapOnTap.tsx'))) assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /<iframe/, f);
 });

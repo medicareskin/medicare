@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { meta, jsonLd, breadcrumbs } from '@/lib/metadata';
-import { site, waLink } from '@/lib/site';
+import { BookingBand, Crumbs, FaqList } from '@/components/brand/Sections';
+import { Icon } from '@/components/brand/Icon';
+import { brandClinic, waHref } from '@/lib/brand-clinic';
 
 export const metadata: Metadata = meta(
   'Patient FAQs & Clinical Care Guide | Medicare Skin Bengaluru',
@@ -103,118 +104,30 @@ export default function FaqsPage() {
   };
 
   return (
-    <article className="container section" style={{ maxWidth: '920px', margin: '0 auto', paddingBottom: '4rem' }}>
+    <div className="ms">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs(breadcrumbList)) }} />
-
-      <nav aria-label="Breadcrumb" className="micro" style={{ marginBottom: '1.5rem', opacity: 0.8 }}>
-        <Link href="/">Home</Link> &gt; <span>Patient FAQs</span>
-      </nav>
-
-      <header style={{ marginBottom: '2.5rem' }}>
-        <span
-          style={{
-            fontSize: '0.8125rem',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            color: 'var(--brand-primary, #153F39)',
-            background: 'rgba(21, 63, 57, 0.08)',
-            padding: '4px 10px',
-            borderRadius: '999px'
-          }}
-        >
-          PATIENT CARE KNOWLEDGE BASE
-        </span>
-        <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.85rem)', lineHeight: '1.2', margin: '1rem 0' }}>
-          Frequently Asked Questions
-        </h1>
-        <p style={{ fontSize: '1.15rem', color: '#4B5563', lineHeight: '1.6' }}>
-          Explore clinically verified answers to common questions regarding skin consultations, melasma management, acne scars, laser hair reduction, biological hair therapies, and clinic logistics at Medicare Skin Bengaluru.
-        </p>
-      </header>
-
-      {/* Categorized FAQs */}
-      <div style={{ display: 'grid', gap: '2.5rem' }}>
-        {faqCategories.map((group, gIdx) => (
-          <section key={gIdx} style={{ background: '#FFFFFF', padding: '28px', borderRadius: '16px', border: '1px solid #E5E7EB' }}>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--brand-primary, #153F39)', marginTop: 0, marginBottom: '1.25rem', borderBottom: '1px solid #F3F4F6', paddingBottom: '10px' }}>
-              {group.category}
-            </h2>
-            <div style={{ display: 'grid', gap: '16px' }}>
-              {group.questions.map((faq, qIdx) => (
-                <details
-                  key={qIdx}
-                  style={{
-                    padding: '14px 18px',
-                    borderRadius: '10px',
-                    background: '#F9FAFB',
-                    border: '1px solid #E5E7EB',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <summary style={{ fontWeight: 600, color: '#111827', fontSize: '1.02rem', outline: 'none' }}>
-                    {faq.q}
-                  </summary>
-                  <p style={{ marginTop: '10px', marginBottom: 0, color: '#4B5563', lineHeight: '1.65', fontSize: '0.95rem' }}>
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
+      <div className="ms-container">
+        <Crumbs current="Questions" />
+        <header className="ms-page-hero">
+          <p className="ms-eyebrow">Questions</p>
+          <h1>Frequently asked questions</h1>
+          <p className="ms-lead">
+            Answers about consultations, melasma, acne scars, laser hair reduction, hair treatments and visiting the clinic.
+          </p>
+          <div className="ms-hero__actions" data-hide-fab>
+            <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
+            <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> Ask on WhatsApp</a>
+          </div>
+        </header>
+        {faqCategories.map((group) => (
+          <section className="ms-treatment-group" key={group.category} aria-label={group.category}>
+            <header><h2>{group.category}</h2></header>
+            <FaqList items={group.questions.map((f) => ({ q: f.q, a: f.a, text: f.a }))} />
           </section>
         ))}
       </div>
-
-      {/* CTA Box */}
-      <div
-        style={{
-          marginTop: '3.5rem',
-          padding: '32px',
-          background: 'var(--brand-primary, #153F39)',
-          color: '#FFFFFF',
-          borderRadius: '16px',
-          textAlign: 'center'
-        }}
-      >
-        <h3 style={{ color: '#FFFFFF', fontSize: '1.4rem', marginTop: 0, marginBottom: '8px' }}>
-          Have a Specific Question Not Listed Here?
-        </h3>
-        <p style={{ color: 'rgba(255, 255, 255, 0.9)', maxWidth: '600px', margin: '0 auto 20px', fontSize: '0.98rem' }}>
-          Connect with Dr. Sujay M’s reception desk for tailored advice, slot availability, and consultation assistance.
-        </p>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
-          <Link
-            href="/book-appointment/"
-            style={{
-              background: '#FFFFFF',
-              color: 'var(--brand-primary, #153F39)',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontWeight: 700,
-              textDecoration: 'none'
-            }}
-          >
-            Request Appointment
-          </Link>
-          <a
-            href={waLink('Hello Medicare Skin Clinic, I have a question regarding consultation and treatments.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              background: '#25D366',
-              color: '#FFFFFF',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontWeight: 600,
-              textDecoration: 'none'
-            }}
-          >
-            WhatsApp the Clinic
-          </a>
-        </div>
-      </div>
-    </article>
+      <BookingBand />
+    </div>
   );
 }
-
