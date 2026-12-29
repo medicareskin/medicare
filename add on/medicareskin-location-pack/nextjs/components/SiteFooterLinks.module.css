@@ -1,0 +1,45 @@
+/* Inherits the site's type and colour. Adjust spacing to the footer grid. */
+
+.wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+  padding-block: 2rem;
+}
+
+.group {
+  min-width: 0;
+}
+
+.heading {
+  font: inherit;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 48px tall rows: fixes the "touch targets" warning for footer links. */
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}

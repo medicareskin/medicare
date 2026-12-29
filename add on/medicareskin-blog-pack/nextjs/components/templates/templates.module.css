@@ -1,0 +1,123 @@
+/* Neutral layout for the fallback templates. Inherits site fonts and colours. */
+
+.page {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  opacity: 0.5;
+}
+
+/* The direct answer: slightly larger, the first thing read. */
+.answer {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.cta {
+  margin-top: 2rem;
+  font-weight: 600;
+}
+
+.cta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+/* ── Patient guides ─────────────────────────────────────────────────────── */
+
+.byline {
+  font-size: 0.875rem;
+  opacity: 0.85;
+  margin: 0 0 1.25rem;
+}
+
+/* Small label above the answer, the doctor's note and the contents list. */
+.kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin: 0 0 0.25rem;
+}
+
+.doctorNote {
+  margin: 0 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.toc {
+  margin: 1.5rem 0;
+}
+
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Each contents link is a full-height tap target on a phone. */
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Four-column tables keep readable column widths and scroll sideways. */
+.wide {
+  min-width: 38rem;
+}
+
+.guideList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.guideList li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.guideList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* Shown only where a wide table has to scroll. */
+.swipeHint {
+  display: none;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+  margin: 0 0 0.25rem;
+}
+
+@media (max-width: 40rem) {
+  .swipeHint {
+    display: block;
+  }
+}

@@ -1,0 +1,37 @@
+/*
+ * Lighthouse's one accessibility warning on the homepage:
+ * "Touch targets do not have sufficient size or spacing."
+ *
+ * Open the PageSpeed report, expand that audit and note which elements it
+ * names. The two usual suspects on this layout are the carousel dots under
+ * the hero image ("Show Skin care", "Show Acne and acne scars" ...) and the
+ * small text links in the footer.
+ *
+ * Add the class below to each named element, or copy its rules into the
+ * element's own class. A target passes at 24 x 24 CSS pixels with spacing;
+ * 48 x 48 is the comfortable size on a phone.
+ */
+
+.tap-target {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* Carousel dots: keep the dot small, make the button around it large. */
+.tap-target--dot {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+/* Footer text links stacked in a list: give each row some height. */
+.tap-target--row {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}

@@ -1,0 +1,66 @@
+# Two jobs, both free on GitHub Actions:
+#
+#   audit     Every Monday 09:00 IST and on demand: reads the live site and
+#             fails if a sitemap URL breaks, loses its canonical, gains a
+#             noindex, or a crawler gets blocked. The report is attached to
+#             the run.
+#
+#   indexnow  After each successful production deploy: tells Bing which
+#             URLs changed in the last two days.
+#
+# Setup:
+#   1. Copy this file to .github/workflows/seo-checks.yml in the repository.
+#   2. Run `node scripts/indexnow-setup.mjs` once, commit public/<key>.txt.
+#   3. Add a repository secret INDEXNOW_KEY with that key.
+#
+# The indexnow job relies on the deployment_status event that Vercel's GitHub
+# integration sends. If the site deploys another way, trigger that job from
+# your own deploy step instead.
+
+name: SEO checks
+
+on:
+  schedule:
+    - cron: '30 3 * * 1' # Mondays 03:30 UTC = 09:00 IST
+  workflow_dispatch:
+  deployment_status:
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://www.medicareskin.com
+
+jobs:
+  audit:
+    if: github.event_name != 'deployment_status'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit the live site
+        run: node scripts/seo-audit.mjs
+      - name: Attach the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-report
+          path: seo-audit-report.md
+
+  indexnow:
+    if: >-
+      github.event_name == 'deployment_status' &&
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment_status.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit recently changed URLs to IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/indexnow-submit.mjs --since="$(date -u -d '2 days ago' +%F)"
