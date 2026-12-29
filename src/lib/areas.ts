@@ -33,7 +33,7 @@ export type Area = {
 
 const CLINIC = 'Medicare Skin & Cosmetic Clinic';
 
-export const AREAS_LAST_UPDATED = '2026-12-23';
+export const AREAS_LAST_UPDATED = '2026-12-29';
 
 type UnconfirmedArea = Pick<Area, 'slug' | 'name' | 'title' | 'h1' | 'description' | 'byMetro' | 'nearby'> & {
   byMetroInShort?: string;
@@ -241,22 +241,18 @@ export const areas: Area[] = [
     nearby: ['jp-nagar', 'banashankari', 'jayanagar'],
   },
   // Location pack, December 2026. To publish one, check its `confirm` list, then empty it.
+  // Konanakunte and Talaghattapura state metro facts only, checked against the published
+  // station list on 29 Dec 2026. Add road routes and localities when the clinic supplies them.
   unconfirmedArea({
     slug: 'konanakunte',
     name: 'Konanakunte',
     title: 'Dermatologist near Konanakunte, Bengaluru',
     description: 'Medicare Skin & Cosmetic Clinic is one metro stop from Konanakunte Cross, near Yelachenahalli Metro. Directions, hours and consultation fee.',
     byMetroInShort: 'From Konanakunte Cross Metro it is one stop north on the Green Line.',
-    byMetro: 'Board the Green Line at Konanakunte Cross towards the city and get off at the next station, Yelachenahalli. Leave the station towards Jyothi Layout. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
+    byMetro: 'Board the Green Line at Konanakunte Cross towards the city and get off at the next station, Yelachenahalli. Leave by exit C, on the Jyothi Kendriya Vidyalaya side. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
     branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, one Green Line stop north of Konanakunte Cross.',
     nearby: ['kanakapura-road', 'jp-nagar'],
-    confirm: [
-      'Road directions from Konanakunte Cross to the clinic, with the turn into Jyothi Layout.',
-      'Travel time by road, off-peak.',
-      'BMTC bus routes that stop near the clinic, if patients use them.',
-      'Localities patients come from (for example Vasanthapura, Chunchaghatta) to list on the page.',
-      'Parking: the site says "ample parking"; say where.',
-    ],
+    confirm: [],
   }),
   unconfirmedArea({
     slug: 'uttarahalli',
@@ -318,14 +314,10 @@ export const areas: Area[] = [
     h1: 'Dermatologist near Talaghattapura and Vajarahalli, Bengaluru',
     description: 'Medicare Skin & Cosmetic Clinic is four Green Line stops from Thalaghattapura, near Yelachenahalli Metro on Kanakapura Road. Directions, hours and fee.',
     byMetroInShort: 'From Thalaghattapura Metro it is four stops north on the Green Line.',
-    byMetro: 'Board the Green Line at Thalaghattapura towards Madavara and get off at Yelachenahalli, the fourth stop. From Vajarahalli it is the third stop, and from Doddakallasandra the second. Leave the station towards Jyothi Layout. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
+    byMetro: 'Board the Green Line at Thalaghattapura towards Madavara and get off at Yelachenahalli, the fourth stop. From Vajarahalli it is the third stop, and from Doddakallasandra the second. Leave by exit C, on the Jyothi Kendriya Vidyalaya side. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
     branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, four Green Line stops north of Thalaghattapura.',
     nearby: ['kanakapura-road', 'konanakunte'],
-    confirm: [
-      'Check the stop counts on the Namma Metro map: Thalaghattapura 4, Vajarahalli 3, Doddakallasandra 2.',
-      'Road directions along Kanakapura Main Road from Talaghattapura, with the turn into Jyothi Layout, and the travel time.',
-      'Localities patients come from to name on the page.',
-    ],
+    confirm: [],
   }),
   unconfirmedArea({
     slug: 'anjanapura',

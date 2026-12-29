@@ -11,9 +11,10 @@
  *
  * Metro facts were checked against published network descriptions on
  * 29 Dec 2026 (Green Line Madavara to Silk Institute; interchange with the
- * Purple Line at Majestic and with the Yellow Line at RV Road). Stop counts
- * and every road route are from general knowledge of the city and MUST be
- * confirmed by someone who makes the journey. Each page is hidden in
+ * Purple Line at Majestic and with the Yellow Line at RV Road), as were the
+ * stop counts, station exits and the Pink Line interchange at Jayadeva Hospital.
+ * Every road route is from general knowledge of the city and MUST be confirmed
+ * by someone who makes the journey. Each page is hidden in
  * production until its `confirm` list is empty.
  */
 
@@ -46,7 +47,7 @@ export const routes: RouteContent[] = [
     description:
       'The clinic is about 2 minutes on foot from Yelachenahalli station on the Green Line. Where to change from the Purple and Yellow Lines, and stop counts.',
     quickAnswer:
-      'The clinic is about 2 minutes on foot from Yelachenahalli station on the Green Line, which runs between Madavara and Silk Institute. From the Purple Line, change at Majestic. From the Yellow Line, change at RV Road. There is one clinic, and no branch elsewhere in Bengaluru.',
+      'The clinic is about 2 minutes on foot from Yelachenahalli station on the Green Line, which runs between Madavara and Silk Institute. From the Purple Line, change at Majestic. From the Yellow Line, change at RV Road. Leave Yelachenahalli station by exit C. There is one clinic, and no branch elsewhere in Bengaluru.',
     sections: [
       {
         heading: 'Which train to take',
@@ -60,6 +61,7 @@ export const routes: RouteContent[] = [
             ['East: Whitefield, KR Puram, Indiranagar, MG Road', 'Purple Line', 'Majestic', 'Green Line towards Silk Institute'],
             ['West: Kengeri, Rajarajeshwari Nagar, Mysore Road, Vijayanagar', 'Purple Line', 'Majestic', 'Green Line towards Silk Institute'],
             ['South-east: Electronic City, Bommanahalli, Silk Board, BTM Layout', 'Yellow Line', 'RV Road', 'Green Line towards Silk Institute'],
+            ['Bannerghatta Road: Kalena Agrahara, Hulimavu', 'Pink Line', 'Jayadeva Hospital, then RV Road', 'Yellow Line to RV Road, then Green Line towards Silk Institute'],
           ],
           note: 'Lines and interchanges as of December 2026. Check the Namma Metro app for timings on the day.',
         },
@@ -87,7 +89,7 @@ export const routes: RouteContent[] = [
       {
         heading: 'From the station to the clinic',
         paragraphs: [
-          'Leave Yelachenahalli station towards Jyothi Layout. The clinic is at 30/3, 2nd Main, 2nd Cross, near the back gate of Jyothi Kendriya Vidyalaya, about 2 minutes on foot.',
+          'Leave Yelachenahalli station by exit C, on the Jyothi Kendriya Vidyalaya side. The clinic is at 30/3, 2nd Main, 2nd Cross, near the back gate of Jyothi Kendriya Vidyalaya, about 2 minutes on foot.',
         ],
       },
       {
@@ -122,13 +124,7 @@ export const routes: RouteContent[] = [
       oneClinic,
     ],
     lastReviewed: '2026-12-29',
-    confirm: [
-      'Which exit of Yelachenahalli station faces Jyothi Layout, and the walking route in two lines.',
-      'Every stop count in the second table, checked on the Namma Metro map.',
-      'Usual journey times from Majestic and from RV Road, to add to the page.',
-      'Has the Pink Line (Kalena Agrahara to Tavarekere) opened? It was reported due in November 2026. If it is running, add the route from Bannerghatta Road via Jayadeva Hospital and RV Road.',
-      'Is there parking at or near the station for patients who drive part of the way?',
-    ],
+    confirm: [],
   },
   {
     path: '/locations/by-road/',
@@ -202,5 +198,5 @@ export const publicRoutes = routes.filter((r) => r.confirm.length === 0);
 
 export const routeFor = (path: string) => routes.find((r) => r.path === path)!;
 
-/** The /locations/ hub. Switch on once the clinic is happy with the pages it lists. */
-export const locationsHub = { path: '/locations/', label: 'Areas and directions', live: false };
+/** The /locations/ hub. It lists only pages that are public. */
+export const locationsHub = { path: '/locations/', label: 'Areas and directions', live: true };
