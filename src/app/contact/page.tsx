@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 import { breadcrumbs, clinicEntity, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, hoursSummary, waHref } from '@/lib/brand-clinic';
-import { Icon } from '@/components/brand/Icon';
-import { ClinicStatus, HoursTable, ClinicMap } from '@/components/brand/ClinicWidgets';
+import { Icon, WhatsAppIcon } from '@/components/brand/Icon';
+import { ClinicStatus, HoursTable, MapPanel } from '@/components/brand/ClinicWidgets';
 import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 import { ContactQrPanel } from '@/components/ContactQrPanel';
 
-/* Directions, hours and contact (Website Kit v2 page-contact.html). Map loads on tap. */
+/* Directions, hours and contact (Website Kit v2 page-contact.html). */
 export const metadata: Metadata = meta(
-  'Skin Clinic near Yelachenahalli Metro | Directions & Hours',
+  'Skin Clinic near Yelachenahalli Metro | Medicare Skin Clinic',
   "Medicare Skin & Cosmetic Clinic is 2 minutes' walk from Yelachenahalli Metro (Green Line), Kanakapura Main Road. Map, opening hours and how to book.",
   '/contact/'
 );
@@ -86,7 +86,7 @@ export default function ContactPage() {
             <HoursTable />
             <ul className="ms-contact-ways" data-hide-fab>
               <li><a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a></li>
-              <li><a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp the clinic</a></li>
+              <li><a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><WhatsAppIcon /> WhatsApp the clinic</a></li>
               <li><a className="ms-link-icon ms-link-quiet" href={brandClinic.map.directionsUrl} target="_blank" rel="noopener noreferrer"><Icon name="directions" /> Get directions in Google Maps</a></li>
               <li><a className="ms-link-icon ms-link-quiet" href={`mailto:${brandClinic.email}`}><Icon name="arrow" /> {brandClinic.email}</a></li>
             </ul>
@@ -100,7 +100,7 @@ export default function ContactPage() {
               <dt>Parking</dt><dd>{brandClinic.parking}</dd>
             </dl>
           </div>
-          <ClinicMap />
+          <MapPanel />
         </div>
       </section>
 

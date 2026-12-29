@@ -1,41 +1,16 @@
+import { guidesForTreatment } from '@/lib/content/guides/related';
 import type {Metadata} from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {
   treatments,
   getTreatment,
   treatmentsBySlug,
-  categoryToSlug,
-} from '@/lib/treatments';
+  categoryToSlug, treatmentPath } from '@/lib/treatments';
 import {getClinicalArticle} from '@/lib/clinicalContent';
 import {meta, jsonLd, breadcrumbs, longDate} from '@/lib/metadata';
-import {CATEGORY_PHOTO} from '@/components/Elements';
-import {Icon} from '@/components/brand/Icon';
-import {BookingBand, Crumbs, FaqList} from '@/components/brand/Sections';
-import {brandClinic, waHref} from '@/lib/brand-clinic';
-import {site, indexingEnabled} from '@/lib/site';
-
-/** Concern pre-selected in the booking form: text from concernGroups in lib/brand-clinic.ts. */
-const BOOKING_CONCERN: Record<string, string> = {
-  'acne-treatment': 'Acne or pimples',
-  'acne-scar-treatment': 'Acne scars',
-  'laser-acne-scars': 'Acne scars',
-  'melasma-treatment': 'Pigmentation, melasma or tan',
-  'pigmentation-treatment': 'Pigmentation, melasma or tan',
-  'q-switched-laser': 'Pigmentation, melasma or tan',
-  'chemical-peels': 'Chemical peel',
-  'laser-hair-reduction': 'Unwanted hair (laser)',
-  'hair-loss-treatment': 'Hair fall or thinning',
-  'prp-gfc': 'Hair fall or thinning',
-  'hair-transplant': 'Hair fall or thinning',
-  'dandruff-scalp': 'Dandruff or scalp problem',
-  eczema: 'Eczema or dermatitis',
-  vitiligo: 'Vitiligo (white patches)',
-  'skin-allergies': 'Skin allergy or itching',
-  'fungal-infections': 'Fungal infection',
-  'mole-evaluation': 'Warts, skin tags or moles',
-};
+import {CTA, Breadcrumbs, PhotoSlot} from '@/components/Elements';
+import {site, waLink, indexingEnabled} from '@/lib/site';
 
 export function generateStaticParams() {
   const params: {slug: string; subslug: string}[] = [];
@@ -128,6 +103,7 @@ export default async function CategoryTreatmentPage({
     });
   }
 
+  const guideLinks = guidesForTreatment(treatmentPath(t));
   return (
     <>
       <script
@@ -136,61 +112,75 @@ export default async function CategoryTreatmentPage({
           __html: jsonLd(structuredItems),
         }}
       />
-      <div className="ms">
-        <div className="ms-container">
-          <Crumbs trail={parts.slice(1, -1)} current={t.title} />
-          <header className="ms-page-hero ms-page-hero--split">
-            <div>
-              <p className="ms-eyebrow">{t.category}</p>
-              <h1>{article?.h1 || `${t.title} in Bengaluru`}</h1>
-              <p className="ms-lead">{t.summary}</p>
-              <div className="ms-hero__actions" data-hide-fab>
-                <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
-                <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
-                <a className="ms-link-icon ms-link-quiet" href={waHref(t.title)} rel="noopener"><Icon name="chat" /> WhatsApp</a>
-              </div>
-              {!t.available ? (
-                <p className="ms-muted"><strong>Preview only.</strong> This page is not published.</p>
-              ) : null}
-            </div>
-            <figure className="ms-page-hero__media ms-treatment-photo">
-              <div className="ms-arch">
-                <Image src={CATEGORY_PHOTO[t.category]} alt="" fill sizes="(min-width: 900px) 320px, 100vw" />
-              </div>
-            </figure>
-          </header>
+      <div className="container section treatment-page">
+        <Breadcrumbs items={parts} />
 
-          <div className="ms-two-col">
-            <article className="ms-prose">
-              {article?.quickAnswer && (
-                <section className="ms-answer">
-                  <p className="ms-eyebrow">In short</p>
-                  <h2>{article.quickAnswer.question}</h2>
-                  <p>{article.quickAnswer.answer}</p>
-                </section>
-              )}
-              {article && article.sections.length > 3 && (
-                <details className="ms-toc">
-                  <summary>On this page</summary>
-                  <ul>
-                    {article.sections.map((sec, idx) => (
-                      <li key={idx}><a href={`#section-${idx + 1}`}>{sec.heading}</a></li>
-                    ))}
-                    <li><a href="#questions">Questions patients ask</a></li>
-                  </ul>
-                </details>
-              )}
+        <div className="two-cols align-center treatment-hero">
+          <div>
+            <p className="eyebrow">
+              {t.category.toUpperCase()} · DERMATOLOGY CLINIC IN SOUTH BENGALURU
+            </p>
+            <h1>{article?.h1 || `${t.title} in Bengaluru`}</h1>
+            <p className="hero-lede">{t.summary}</p>
+
+            {article?.quickAnswer && (
+              <div className="quick-answer-box">
+                <div className="quick-answer-badge">
+                  <span className="badge-tag">Quick Clinical Summary</span>
+                  <span className="badge-geo">Yelachenahalli · South Bengaluru</span>
+                </div>
+                <h3 className="quick-answer-question">{article.quickAnswer.question}</h3>
+                <p className="quick-answer-content">{article.quickAnswer.answer}</p>
+                {article.quickAnswer.consultationPrompt && (
+                  <p className="quick-answer-prompt">
+                    <strong>Next step:</strong> {article.quickAnswer.consultationPrompt}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {!article && <p>{t.description}</p>}
+
+            <div className="buttons">
+              <Link className="btn primary" href="/book-appointment/">
+                Request a dermatologist consultation →
+              </Link>
+              <a href={`tel:${site.phoneE164}`} className="btn outline">
+                Call {site.phoneDisplay}
+              </a>
+              <a
+                href={waLink(`Hello Medicare Skin, I would like to inquire about consultation for ${t.title}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn outline"
+              >
+                WhatsApp Us
+              </a>
+            </div>
+
+            {!t.available ? (
+              <p className="note">
+                <strong>Preview only.</strong> This page is not published.
+              </p>
+            ) : null}
+          </div>
+
+          <PhotoSlot category={t.category} alt={t.title} />
+        </div>
+
+        <div className="two-cols treatment-body">
+          <article>
             {article ? (
               <>
                 {article.sections.map((sec, idx) => (
-                  <section key={idx}>
-                    <h2 id={`section-${idx + 1}`}>{sec.heading}</h2>
+                  <section key={idx} className="clinical-section">
+                    <h2>{sec.heading}</h2>
                     {sec.paragraphs.map((p, pIdx) => (
                       <p key={pIdx}>{p}</p>
                     ))}
                     {sec.listItems && sec.listItems.length > 0 && (
-                      <ul>
-                        {sec.listItems.map((li) => (
+                      <ul className="details-list">
+                        {sec.listItems.map((li, lIdx) => (
                           <li key={li}>{li}</li>
                         ))}
                       </ul>
@@ -198,23 +188,30 @@ export default async function CategoryTreatmentPage({
                   </section>
                 ))}
                 {article.comparisonTable && (
-                  <section>
+                  <section className="clinical-section">
                     <h2>Options compared</h2>
-                    <table className="ms-fees-table">
-                      <thead>
-                        <tr><th scope="col">Option</th><th scope="col">Selected use</th><th scope="col">Mechanism</th><th scope="col">Key risks</th></tr>
-                      </thead>
-                      <tbody>
-                        {article.comparisonTable.rows.map((row) => (
-                          <tr key={row.option}>
-                            <th scope="row">{row.option}</th>
-                            <td data-label="Selected use">{row.useCase}</td>
-                            <td data-label="Mechanism">{row.mechanism}</td>
-                            <td data-label="Key risks">{row.risks}</td>
+                    <div className="clinical-table-scroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Option</th>
+                            <th>Selected use</th>
+                            <th>Mechanism</th>
+                            <th>Key risks</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {article.comparisonTable.rows.map((row) => (
+                            <tr key={row.option}>
+                              <td><strong>{row.option}</strong></td>
+                              <td>{row.useCase}</td>
+                              <td>{row.mechanism}</td>
+                              <td>{row.risks}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </section>
                 )}
               </>
@@ -226,7 +223,7 @@ export default async function CategoryTreatmentPage({
                 </section>
                 <section>
                   <h2>Why might this concern occur?</h2>
-                  <ul>
+                  <ul className="details-list">
                     {t.causes.map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -234,7 +231,7 @@ export default async function CategoryTreatmentPage({
                 </section>
                 <section>
                   <h2>Who may benefit from a consultation?</h2>
-                  <ul>
+                  <ul className="details-list">
                     {t.suitability.map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -242,7 +239,7 @@ export default async function CategoryTreatmentPage({
                 </section>
                 <section>
                   <h2>How is treatment planned?</h2>
-                  <ol>
+                  <ol className="details-list">
                     {t.process.map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -250,7 +247,7 @@ export default async function CategoryTreatmentPage({
                 </section>
                 <section>
                   <h2>Potential benefits</h2>
-                  <ul>
+                  <ul className="details-list">
                     {t.benefits.map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -258,7 +255,7 @@ export default async function CategoryTreatmentPage({
                 </section>
                 <section>
                   <h2>Risks, limitations and realistic results</h2>
-                  <ul>
+                  <ul className="details-list">
                     {t.risks.map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -270,7 +267,7 @@ export default async function CategoryTreatmentPage({
                 </section>
                 <section>
                   <h2>Aftercare</h2>
-                  <ul>
+                  <ul className="details-list">
                     {t.aftercare.map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -283,62 +280,110 @@ export default async function CategoryTreatmentPage({
               </>
             )}
 
-              {faqsToUse.length > 0 && (
-                <section>
-                  <h2 id="questions">Questions patients ask</h2>
-                  <FaqList items={faqsToUse.map((f) => ({q: f.q, a: f.a, text: f.a}))} />
-                </section>
-              )}
-
-              <section className="ms-reviewed">
-                <p className="ms-eyebrow">Medically reviewed</p>
-                <p><strong>Dr. Sujay M, MBBS, DDVL</strong>, Consultant Dermatologist. KMC Reg. No. 63284.</p>
-                <p>
-                  This clinical information has been prepared and reviewed in accordance with American Academy of
-                  Dermatology (AAD) guidance and Indian skin epidemiology. Treatment is customized after in-person
-                  examination at our clinic near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru.
-                </p>
-                <p>Last clinical review: <time dateTime={reviewedOn}>{longDate(reviewedOn)}</time></p>
-              </section>
-
-              {article?.references && article.references.length > 0 && (
-                <details className="ms-toc">
-                  <summary>Clinical references ({article.references.length})</summary>
-                  <ul>
-                    {article.references.map((r, rIdx) => (
-                      <li key={rIdx}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a></li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-            </article>
-
-            <aside>
-              <h2 className="ms-side-title">See a dermatologist</h2>
-              <p>Discuss your symptoms, clinical options and risks with {site.doctor}, {site.qualification}.</p>
-              <div className="ms-side-cta">
-                <a className="ms-btn ms-btn--primary ms-btn--block" href="#book">Book a consultation</a>
-                <Link className="ms-btn ms-btn--secondary ms-btn--block" href="/fees/">Fees and sessions</Link>
-              </div>
-              {relatedLinks.length > 0 && (
-                <>
-                  <p className="ms-eyebrow">Related care</p>
-                  <ul className="ms-related">
-                    {relatedLinks.map((link) => (
-                      <li key={link.href}><Link href={link.href}>{link.label}<Icon name="chevron" /></Link></li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              <p className="ms-side-note">
-                Near Yelachenahalli Metro (Green Line), for patients from Kanakapura Road, JP Nagar, Jayanagar, Banashankari,
-                Padmanabhanagar, Konanakunte Cross, Kumaraswamy Layout, Uttarahalli and Anjanapura.{' '}
-                <Link href="/locations/yelachenahalli/">Directions and parking</Link>
+            <section className="treatment-faq-section">
+              <h2>Frequently Asked Patient Questions</h2>
+              <p className="muted">
+                Dermatology answers based on clinical guidelines for patients in South Bengaluru.
               </p>
-            </aside>
-          </div>
+              <div className="faq">
+                {faqsToUse.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+
+            <section className="reviewer-box">
+              <div className="reviewer-header">
+                <span className="reviewer-tag">Medically Reviewed</span>
+                <h3>Dr. Sujay M, MBBS, DDVL</h3>
+                <p className="micro muted">Consultant Dermatologist · Medicare Skin & Cosmetic Clinic</p>
+              </div>
+              <p className="reviewer-text">
+                This clinical information has been prepared and reviewed in accordance with American Academy of
+                Dermatology (AAD) guidance and Indian skin epidemiology. Treatment is customized after in-person
+                examination at our clinic near Yelachenahalli Metro Station, Kanakapura Road, Bengaluru.
+              </p>
+              <p className="micro muted">Last clinical review: <time dateTime={reviewedOn}>{longDate(reviewedOn)}</time> · KMC Reg. No. 63284</p>
+            </section>
+
+            {article?.references && article.references.length > 0 && (
+              <section className="clinical-references-box">
+                <h3>Clinical References & Scientific Guidelines</h3>
+                <p className="micro muted">Peer-reviewed sources and dermatology associations:</p>
+                <ul className="references-list">
+                  {article.references.map((r, rIdx) => (
+                    <li key={rIdx}>
+                      <a href={r.url} target="_blank" rel="noopener noreferrer">
+                        {r.title} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {guideLinks.length > 0 && (
+              <section className="internal-cluster-box">
+                <h3>Patient guides on this topic</h3>
+                <div className="cluster-links">
+                  {guideLinks.map((g) => <Link key={g.path} href={g.path} className="cluster-pill">{g.label}</Link>)}
+                </div>
+              </section>
+            )}
+
+            {relatedLinks.length > 0 && (
+              <section className="internal-cluster-box">
+                <h3>Related Clinical Care at Medicare Skin</h3>
+                <div className="cluster-links">
+                  {relatedLinks.map((link) => (
+                    <Link key={link.href} href={link.href} className="cluster-pill">{link.label}</Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </article>
+
+          <aside>
+            <div className="sidebar-card">
+              <h3>Talk to a Dermatologist</h3>
+              <p>
+                Discuss your symptoms, clinical options and risks with {site.doctor},{' '}
+                {site.qualification}.
+              </p>
+              <Link href="/book-appointment/" className="btn primary full-width">
+                Request Consultation
+              </Link>
+              <a href={`tel:${site.phoneE164}`} className="btn outline full-width space-top-sm">
+                Call {site.phoneDisplay}
+              </a>
+              <p className="micro space-top-sm">
+                Near Yelachenahalli Metro (Green Line), Kanakapura Road, South Bengaluru
+              </p>
+            </div>
+
+            <div className="sidebar-card">
+              <h3>Neighborhood Accessibility</h3>
+              <p className="micro">
+                Conveniently located for patients in:
+              </p>
+              <ul className="micro muted neighborhood-list">
+                <li>Yelachenahalli & Kanakapura Road</li>
+                <li>JP Nagar (Phases 1-8) & Jayanagar</li>
+                <li>Banashankari & Padmanabhanagar</li>
+                <li>Konanakunte Cross & Kumaraswamy Layout</li>
+                <li>Uttarahalli & Anjanapura</li>
+              </ul>
+              <Link href="/locations/yelachenahalli/" className="micro link-accent">
+                View clinic directions & parking →
+              </Link>
+            </div>
+          </aside>
         </div>
-        <BookingBand defaultConcern={BOOKING_CONCERN[t.slug]} />
+
+        <CTA title={`Have questions about ${t.title.toLowerCase()}?`} />
       </div>
     </>
   );

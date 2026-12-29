@@ -323,30 +323,13 @@ export default async function ArticlePage({
           Schedule an in-person clinical assessment with <strong>Dr. Sujay M (MBBS, DDVL)</strong> at Medicare Skin &amp; Cosmetic Clinic near Yelachenahalli Metro Station, South Bengaluru.
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
-          <Link
+          <Link className="ms-btn ms-btn--light"
             href="/book-appointment/"
-            style={{
-              background: '#FFFFFF',
-              color: 'var(--brand-primary, #153F39)',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontWeight: 700,
-              textDecoration: 'none'
-            }}
           >
             Request In-Person Consultation
           </Link>
-          <a
+          <a className="ms-btn ms-btn--ghost"
             href="tel:+919242855707"
-            style={{
-              background: 'rgba(255, 255, 255, 0.15)',
-              color: '#FFFFFF',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontWeight: 600,
-              textDecoration: 'none',
-              border: '1px solid rgba(255, 255, 255, 0.3)'
-            }}
           >
             Call +91 92428 55707
           </a>

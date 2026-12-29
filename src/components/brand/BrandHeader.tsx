@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { brandClinic, waHref } from '@/lib/brand-clinic';
-import { Icon } from './Icon';
+import { Icon, WhatsAppIcon } from './Icon';
 
 /**
  * Website Kit v2 header. Sticky on ivory: logo left, menu centre, Book right.
@@ -16,16 +16,40 @@ const NAV = [
   { href: '/treatments/', label: 'Treatments', menu: 'Treatments' },
   { href: '/doctors/dr-sujay-m/', label: 'Dr. Sujay M', menu: 'Dr. Sujay M' },
   { href: '/fees/', label: 'Fees', menu: 'Fees and sessions' },
+  { href: '/blog/', label: 'Guides', menu: 'Patient guides' },
   { href: '/contact/', label: 'Visit', menu: 'Directions and hours' },
   { href: '/faqs/', label: 'Questions', menu: 'Questions' },
 ];
 
 export function BrandHeader() {
   const pathname = usePathname() || '/';
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const [condensed, setCondensed] = useState(false);
   const [open, setOpen] = useState(false);
   const bookHref = pathname === '/' ? '#book' : '/book-appointment/';
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let ticking = false;
+    const bar = () => {
+      const v = parseFloat(getComputedStyle(header).getPropertyValue('--bar'));
+      return Number.isNaN(v) ? 64 : v;
+    };
+    const update = () => {
+      ticking = false;
+      const collapsible = header.offsetHeight - bar();
+      const moved = -header.getBoundingClientRect().top;
+      setCondensed(moved > collapsible / 2);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', update); };
+  }, []);
 
   // Menu: hides the WhatsApp button underneath, Escape closes, focus moves into the panel.
   useEffect(() => {
@@ -43,10 +67,11 @@ export function BrandHeader() {
   const isCurrent = (href: string) => (pathname.startsWith(href) ? 'page' : undefined);
 
   return (
-    <header className="ms ms-site-header">
-      <div className="ms-site-header__inner">
+    <header ref={headerRef} className="ms ms-site-header" data-header data-condensed={condensed ? 'true' : 'false'}>
+      <div className="ms-container ms-site-header__inner">
         <Link className="ms-brand" href="/" aria-label={`${brandClinic.name}, home`}>
           <img className="ms-brand__logo" src="/brand/logo-medicare-skin-colour.png" width={560} height={389} alt="" />
+          <img className="ms-brand__mark" src="/brand/lotus-mark-colour.png" width={335} height={240} alt="" />
         </Link>
         <nav className="ms-site-nav" aria-label="Main">
           <ul className="ms-site-nav__list">
@@ -93,7 +118,7 @@ export function BrandHeader() {
           <a className="ms-btn ms-btn--primary ms-btn--block" href={bookHref}>Book a consultation</a>
           <div className="ms-menu-contact">
             <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
-            <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp the clinic</a>
+            <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><WhatsAppIcon /> WhatsApp the clinic</a>
           </div>
         </div>
       </div>

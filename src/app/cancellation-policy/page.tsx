@@ -92,33 +92,15 @@ export default function CancellationPolicyPage() {
           You can adjust your booking in seconds by speaking directly with our front desk team:
         </p>
         <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-          <a
+          <a className="ms-btn ms-btn--primary"
             href={`tel:${site.phoneE164}`}
-            style={{
-              background: 'var(--brand-primary, #153F39)',
-              color: '#FFFFFF',
-              padding: '10px 20px',
-              borderRadius: '8px',
-              textDecoration: 'none',
-              fontWeight: 600,
-              fontSize: '0.9rem'
-            }}
           >
             Call {site.phoneDisplay}
           </a>
-          <a
+          <a className="ms-btn ms-btn--whatsapp"
             href={waLink('Hello Medicare Skin, I would like to reschedule my consultation appointment.')}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              background: '#25D366',
-              color: '#FFFFFF',
-              padding: '10px 20px',
-              borderRadius: '8px',
-              textDecoration: 'none',
-              fontWeight: 600,
-              fontSize: '0.9rem'
-            }}
           >
             WhatsApp Desk
           </a>

@@ -74,7 +74,7 @@ export function Breadcrumbs({ items }: { items: { label: string; href: string }[
   );
 }
 
-export const CATEGORY_PHOTO: Record<string, string> = {
+const CATEGORY_PHOTO: Record<string, string> = {
   Skin: '/images/cat_skin_care.jpg',
   Hair: '/images/cat_hair_care.jpg',
   Laser: '/images/hero_banner_laser.webp',
@@ -95,19 +95,19 @@ export function PhotoSlot({ category, alt }: { category: string; alt: string }) 
 
 export function ContactStrip() {
   return (
-    <div className="ms ms-hero__actions">
-      <a href={`tel:${site.phoneE164}`} className="ms-link-icon ms-link-quiet">
+    <div className="contact-strip-box">
+      <a href={`tel:${site.phoneE164}`} className="contact-strip-item">
         Call {site.phoneDisplay}
       </a>
       <a
         target="_blank"
         rel="noopener noreferrer"
         href={waLink('Hello Medicare Skin, I would like to enquire about a consultation.')}
-        className="ms-link-icon ms-link-quiet"
+        className="contact-strip-item whatsapp"
       >
         WhatsApp Enquiry ↗
       </a>
-      <a target="_blank" rel="noopener noreferrer" href={mapUrl} className="ms-link-icon ms-link-quiet">
+      <a target="_blank" rel="noopener noreferrer" href={mapUrl} className="contact-strip-item map">
         Clinic Directions ↗
       </a>
     </div>

@@ -6,7 +6,7 @@ import type { FormEvent } from 'react';
 import {
   bookingDays, brandClinic, clinicNow, concernGroups, GENERAL_CONCERN, windowsFor,
 } from '@/lib/brand-clinic';
-import { Icon } from './Icon';
+import { WhatsAppIcon } from './Icon';
 
 /**
  * Website Kit v2 booking form, wired to this site's appointment API
@@ -147,9 +147,9 @@ export function BrandBookingForm({ id = 'booking-form', defaultConcern = '' }: {
         <p>{text}</p>
         <div className="ms-btn-row">
           {done.mode === 'failed' && (
-            <a className="ms-btn ms-btn--primary" href={done.wa} target="_blank" rel="noopener noreferrer"
+            <a className="ms-btn ms-btn--whatsapp" href={done.wa} target="_blank" rel="noopener noreferrer"
               onClick={() => document.dispatchEvent(new CustomEvent('clinic:lead', { detail: { form: id, method: 'whatsapp' } }))}>
-              <Icon name="chat" /> Send on WhatsApp
+              <WhatsAppIcon /> Send on WhatsApp
             </a>
           )}
           <button className="ms-btn ms-btn--secondary" type="button" onClick={() => setDone(null)}>Change details</button>

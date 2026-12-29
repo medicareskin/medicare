@@ -4,7 +4,7 @@ import { site } from '@/lib/site';
 import { breadcrumbs, jsonLd, meta, physicianEntity } from '@/lib/metadata';
 import { brandClinic, finderGroups, hoursSummary, waHref } from '@/lib/brand-clinic';
 import { BotanicalArt } from '@/components/brand/Art';
-import { Icon } from '@/components/brand/Icon';
+import { Icon, WhatsAppIcon } from '@/components/brand/Icon';
 import { ClinicStatus, HoursTable } from '@/components/brand/ClinicWidgets';
 import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 
@@ -21,7 +21,7 @@ const SHOW_PORTRAIT = true;
 const PORTRAIT = '/images/dr_sujay_m_official.jpg';
 
 export const metadata: Metadata = meta(
-  'Dr. Sujay M, Dermatologist in Yelachenahalli | Medicare',
+  'Dr. Sujay M, Dermatologist in Yelachenahalli | Medicare Skin Clinic',
   'Dr. Sujay M (MBBS, DDVL, Bangalore Medical College), dermatologist in Yelachenahalli, Kanakapura Road. Qualifications, registration, hours and booking.',
   '/doctors/dr-sujay-m/'
 );
@@ -72,7 +72,7 @@ export default function DoctorPage() {
             <div className="ms-hero__actions" data-hide-fab>
               <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
               <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
-              <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp</a>
+              <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><WhatsAppIcon /> WhatsApp</a>
             </div>
             <ClinicStatus />
           </div>
@@ -131,7 +131,7 @@ export default function DoctorPage() {
           </div>
           <div className="ms-side-cta">
             <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
-            <a className="ms-btn ms-btn--secondary" href={waHref()} rel="noopener"><Icon name="chat" /> Ask on WhatsApp</a>
+            <a className="ms-btn ms-btn--whatsapp" href={waHref()} rel="noopener"><WhatsAppIcon /> Ask on WhatsApp</a>
           </div>
           <p className="ms-eyebrow">Related</p>
           <ul className="ms-related">

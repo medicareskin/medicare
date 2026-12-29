@@ -4,12 +4,14 @@ import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 import { clinicEntity, physicianEntity, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, finderGroups, hoursSummary, signatureTreatments, waHref } from '@/lib/brand-clinic';
+import { guideFor, guideIsLive, guidePath } from '@/lib/content/guides';
+import { guidePhoto } from '@/lib/content/guides/photos';
 import { approvedFeeLabel } from '@/lib/pricing';
-import { Icon } from '@/components/brand/Icon';
+import { Icon, WhatsAppIcon } from '@/components/brand/Icon';
 import { RevealOnScroll } from '@/components/brand/RevealOnScroll';
-import { HeroSlides, type HeroSlide } from '@/components/brand/HeroSlides';
+import { HeroSlides } from '@/components/brand/HeroSlides';
 import { Glyph, type GlyphName } from '@/components/brand/Art';
-import { ClinicStatus, HoursTable, ClinicMap } from '@/components/brand/ClinicWidgets';
+import { ClinicStatus, HoursTable, MapPanel } from '@/components/brand/ClinicWidgets';
 import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 
 /*
@@ -23,7 +25,7 @@ import { BookingBand, ConsultationFee, FaqList, faqSchema, type Faq } from '@/co
  * Photographs are illustrative (not patients, not results). Never a doctor's photograph in the hero.
  */
 export const metadata: Metadata = meta(
-  'Dermatologist in Yelachenahalli, Kanakapura Rd | Medicare',
+  'Dermatologist in Yelachenahalli, Kanakapura Rd | Medicare Skin Clinic',
   'Skin, hair and nail treatment by Dr. Sujay M (MBBS, DDVL), near Yelachenahalli Metro, Kanakapura Road, Bengaluru. Call or WhatsApp +91 92428 55707.',
   '/'
 );
@@ -72,46 +74,49 @@ const FAQS: Faq[] = [
 
 /* Pictograms for the sections below, keyed by the data in lib/brand-clinic.ts. */
 const GROUP_GLYPH: Record<string, GlyphName> = { Face: 'face', Skin: 'skin', Body: 'body', Hair: 'hair' };
+const TREATMENT_GLYPH: Record<string, GlyphName> = {
+  'acne-scar': 'needles', 'laser-hair': 'laser', 'chemical-peel': 'peel', 'prp-hair': 'tube', 'hifu-rf': 'waves',
+};
 
 /* Photographs: illustrative, not of patients. */
 type Photo = { src: string; at: string };   // `at` = focal point kept in view when the photo is cropped
 const GROUP_PHOTO: Record<string, Photo> = {
   Face: { src: '/images/slide_acne_clear.jpg', at: '50% 22%' },
   Skin: { src: '/images/melasma_consultation_new.jpg', at: '50% 30%' },
-  Body: { src: '/images/hero_banner_laser.webp', at: '70% 40%' },
+  Body: { src: '/images/imageye___-_imgi_12_Laser-Hair-Removal.webp', at: '50% 38%' },
   Hair: { src: '/images/card_hair_fall.jpg', at: '50% 28%' },
 };
 const TREATMENT_PHOTO: Record<string, Photo> = {
   'acne-scar': { src: '/images/acne_scar_treatment_new.jpg', at: '50% 35%' },
-  'laser-hair': { src: '/images/imageye___-_imgi_12_Laser-Hair-Removal.webp', at: '50% 38%' },
+  'laser-hair': { src: '/images/laser_arm_treatment.jpg', at: '50% 30%' },
   'chemical-peel': { src: '/images/medical_peel_glow.jpg', at: '50% 40%' },
   'prp-hair': { src: '/images/cat_hair_care.jpg', at: '50% 30%' },
-  'hifu-rf': { src: '/images/poreless_glass_skin_glow.jpg', at: '50% 45%' },
+  'hifu-rf': { src: '/images/glass_skin_radiance.jpg', at: '62% 30%' },
 };
 
-const HERO_SLIDES: HeroSlide[] = [
-  { src: '/images/hero_slide_welcome_portrait.jpg', at: '50% 30%', shift: '25%', label: 'All treatments', more: 'See all treatments', href: '/treatments/',
-    title: <>Doctor-led dermatology. Naturally <em>refined</em> results.</>,
-    text: `Skin, hair and nail care, and cosmetic procedures, by ${brandClinic.doctor.name}, ${brandClinic.doctor.qualifications}. Every treatment begins with a consultation and a plan in writing.` },
-  { src: '/images/hero_slide_2_acne.jpg', at: '80% 20%', label: 'Acne scars', more: 'About acne scar treatment', href: '/treatments/skin/acne-scar-treatment/',
-    title: <>Acne scars, treated by <em>type</em>.</>,
-    text: 'Subcision, microneedling radiofrequency and fractional laser, combined to suit your scars. Usually 3 to 6 sessions.' },
-  { src: '/images/hero_banner_hair_fall.jpg', at: '92% 60%', label: 'Hair fall', more: 'About hair fall care', href: '/treatments/hair/hair-loss-treatment/',
-    title: <>Hair fall? Find the <em>cause</em> first.</>,
-    text: 'An examination of your hair and scalp comes first, then the treatment that suits you, including PRP.' },
-  { src: '/images/hero_clear_skin_radiance.jpg', at: '82% 20%', label: 'Pigmentation', more: 'About pigmentation care', href: '/treatments/skin/pigmentation-treatment/',
-    title: <>Dark patches and uneven <em>tone</em>.</>,
-    text: 'Care for pigmentation, melasma and tanning, chosen after examining your skin.' },
-  { src: '/images/hero_banner_laser.webp', at: '82% 30%', label: 'Laser hair reduction', more: 'About laser hair reduction', href: '/treatments/laser/laser-hair-reduction/',
-    title: <>Laser hair reduction for <em>face and body</em>.</>,
-    text: 'Including unwanted hair linked to PCOS. Usually 6 to 8 sessions, 4 to 6 weeks apart.' },
+const HERO_SLIDES = [
+  { src: '/images/hero_flagship_radiant_woman.jpg', label: 'Skin care', href: '/treatments/' },
+  { src: '/images/slide_acne_new.jpg', label: 'Acne and acne scars', href: '/treatments/skin/acne-treatment/' },
+  { src: '/images/slide_hair_new.jpg', label: 'Hair fall and thinning', href: '/treatments/hair/hair-loss-treatment/' },
+  { src: '/images/slide_hydra_glow_new.jpg', label: 'Pigmentation and peels', href: '/treatments/skin/pigmentation-treatment/' },
+  { src: '/images/slide_laser_new.jpg', label: 'Laser hair reduction', href: '/treatments/laser/laser-hair-reduction/' },
+  { src: '/images/slide_peel_new.jpg', label: 'Chemical peels', href: '/treatments/skin/chemical-peels/' },
+  { src: '/images/slide_hydrafacial_care.jpg', label: 'HydraFacial', href: '/treatments/aesthetics/hydrafacial/' },
 ];
 
-const STEPS: [GlyphName, string, string][] = [
-  ['calendar', 'Book a consultation', 'Call, WhatsApp or use the form below. We call you back to confirm a time.'],
-  ['exam', 'Examination', 'Dr. Sujay examines your skin, hair or nails and explains what she finds. Bring the creams and medicines you use.'],
-  ['plan', 'Your plan in writing', 'Number of sessions, cost per session, aftercare and your next visit. You decide whether and when to start.'],
-  ['review', 'Treatment and review', 'Each session comes with aftercare advice, and your progress is reviewed before the next one.'],
+const HOME_GUIDES = [
+  'which-laser-is-safe-for-indian-skin', 'laser-toning-for-melasma', 'hair-fall-minoxidil-finasteride-prp',
+  'eczema-psoriasis-or-fungal-infection', 'which-chemical-peel-for-which-problem', 'what-to-ask-before-laser-treatment',
+];
+
+/* Hero shortcuts: the first concern of each group, then the next from Face. */
+const QUICK_CONCERNS = [...finderGroups.map((g) => g.items[0]), finderGroups[0].items[2]];
+
+const STEPS: [GlyphName, string, string, string][] = [
+  ['calendar', 'Book a consultation', 'Call, WhatsApp or use the form below. We call you back to confirm a time.', '/images/hero_skin_clinic_woman.jpg'],
+  ['exam', 'Examination', 'Dr. Sujay examines your skin, hair or nails and explains what she finds. Bring the creams and medicines you use.', '/images/melasma_consultation_new.jpg'],
+  ['plan', 'Your plan in writing', 'Number of sessions, cost per session, aftercare and your next visit. You decide whether and when to start.', '/images/glass_skin_radiance.jpg'],
+  ['review', 'Treatment and review', 'Each session comes with aftercare advice, and your progress is reviewed before the next one.', '/images/hydrafacial_procedure.jpg'],
 ];
 
 export default function Home() {
@@ -131,19 +136,39 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <RevealOnScroll />
 
-      {/* Hero. Never a doctor's photograph here (NMC, 6 Oct 2026). */}
+      {/* Hero. The arch holds an illustration until the clinic's photo shoot (kit G3);
+          then a photograph of the clinic. Never a doctor's photograph here (NMC, 6 Oct 2026). */}
       <section className="ms-hero" aria-labelledby="hero-title">
-        <HeroSlides
-          slides={HERO_SLIDES}
-          heading={<h1 className="ms-eyebrow ms-hero__place" id="hero-title">Dermatologist in Yelachenahalli, Kanakapura Road, Bengaluru</h1>}
-        >
+        <div className="ms-container ms-hero__grid">
+          <div className="ms-hero__text">
+            <p className="ms-eyebrow">Skin, hair &amp; aesthetic clinic</p>
+            <h1 className="ms-hero__title" id="hero-title">
+              Doctor-led dermatology. Naturally <em>refined</em> results.
+              <span className="ms-hero__place">Dermatologist in Yelachenahalli, Kanakapura Road, Bengaluru</span>
+            </h1>
+            <p className="ms-lead ms-hero__lead">
+              Skin, hair and nail care, and cosmetic procedures, by {d.name}, {d.qualifications}. Every treatment begins with a consultation and a plan in writing.
+            </p>
             <div className="ms-hero__actions" data-hide-fab>
               <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
               <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
-              <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> WhatsApp</a>
+              <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><WhatsAppIcon /> WhatsApp</a>
             </div>
             <ClinicStatus />
-        </HeroSlides>
+            <nav className="ms-quick" aria-labelledby="quick-title">
+              <p className="ms-eyebrow" id="quick-title">Often asked about</p>
+              <ul className="ms-quick__list">
+                {QUICK_CONCERNS.map((t) => (
+                  <li key={t.href}><Link className="ms-chip" href={t.href}>{t.name}</Link></li>
+                ))}
+                <li><a className="ms-chip" href="#treatments">All concerns</a></li>
+              </ul>
+            </nav>
+          </div>
+          <figure className="ms-hero__media">
+            <HeroSlides slides={HERO_SLIDES} />
+          </figure>
+        </div>
       </section>
 
       {/* Credentials strip: facts only, in place of a press strip. */}
@@ -203,25 +228,24 @@ export default function Home() {
             <div>
               <p className="ms-eyebrow">Signature treatments</p>
               <h2 id="signature-title">Five procedures, explained before you begin</h2>
-              <p>Usual sessions and recovery time, so you can plan. You get the fee in writing after an examination.</p>
+              <p>Usual sessions, recovery time and fee per session for each procedure, so you can plan.</p>
             </div>
             <Link className="ms-btn ms-btn--secondary" href="/fees/">All fees and sessions</Link>
           </header>
           <ol className="ms-signature ms-reveal ms-stagger">
             {signatureTreatments.map((t) => (
               <li className="ms-signature__item" key={t.id}>
-                <div className="ms-card-photo">
-                  <Image src={TREATMENT_PHOTO[t.id].src} style={{ objectPosition: TREATMENT_PHOTO[t.id].at }} alt="" fill sizes="(min-width: 1100px) 660px, (min-width: 700px) 50vw, 84vw" />
-                </div>
+                <div className="ms-card-photo"><Image src={TREATMENT_PHOTO[t.id].src} style={{ objectPosition: TREATMENT_PHOTO[t.id].at }} alt="" fill sizes="(min-width: 700px) 50vw, 100vw" /></div>
+                <div className="ms-signature__top"><span className="ms-tile"><Glyph name={TREATMENT_GLYPH[t.id] ?? 'skin'} /></span></div>
                 <h3 className="ms-signature__name"><Link href={t.href}>{t.name}</Link></h3>
                 <p className="ms-signature__desc">{t.desc}</p>
                 <dl className="ms-signature__facts">
-                  <div><dt>Sessions</dt><dd>{t.sessions}</dd></div>
-                  <div><dt>Gap</dt><dd>{t.gap}</dd></div>
-                  <div><dt>Downtime</dt><dd>{t.downtime}</dd></div>
-                  {approvedFeeLabel(t.id) && <div><dt>Per session</dt><dd>{approvedFeeLabel(t.id)}</dd></div>}
+                  <div><dt className="ms-eyebrow">Sessions</dt><dd>{t.sessions}</dd></div>
+                  <div><dt className="ms-eyebrow">Gap</dt><dd>{t.gap}</dd></div>
+                  <div><dt className="ms-eyebrow">Downtime</dt><dd>{t.downtime}</dd></div>
+                  <div><dt className="ms-eyebrow">Per session</dt><dd>{approvedFeeLabel(t.id) ?? 'Given after examination'}</dd></div>
                 </dl>
-                <span className="ms-signature__cue" aria-hidden="true">See details <Icon name="chevron" /></span>
+                <p className="ms-signature__go" aria-hidden="true">View treatment <Icon name="arrow" /></p>
               </li>
             ))}
           </ol>
@@ -266,15 +290,41 @@ export default function Home() {
             <h2 id="plan-title">From first consultation to follow-up</h2>
           </header>
           <ol className="ms-steps ms-reveal ms-stagger">
-            {STEPS.map(([glyph, t, p], i) => (
+            {STEPS.map(([glyph, t, p, photo], i) => (
               <li key={t}>
                 <span className="ms-steps__mark"><Glyph name={glyph} /></span>
                 <p className="ms-eyebrow" aria-hidden="true">Step {i + 1}</p>
                 <h3>{t}</h3>
                 <p>{p}</p>
+                <div className="ms-steps__photo"><Image src={photo} alt="" fill sizes="(min-width: 1100px) 300px, 100vw" /></div>
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Patient guides, so every guide is one step from the homepage. */}
+      <section className="ms-section ms-tone-sand" id="guides" aria-labelledby="guides-title">
+        <div className="ms-container">
+          <header className="ms-section-head ms-section-head--split ms-reveal">
+            <div>
+              <p className="ms-eyebrow">Patient guides</p>
+              <h2 id="guides-title">Read before you decide</h2>
+              <p>Plain answers on lasers, peels, hair fall and skin conditions.</p>
+            </div>
+            <Link className="ms-btn ms-btn--secondary" href="/blog/">All patient guides</Link>
+          </header>
+          <ul className="ms-guides ms-reveal ms-stagger">
+            {HOME_GUIDES.map((slug) => guideFor(slug)).filter((g) => g !== undefined).filter(guideIsLive).map((g) => (
+              <li key={g.slug}>
+                <Link href={guidePath(g)}>
+                  <span className="ms-guides__photo"><Image src={guidePhoto(g.slug)} alt="" fill sizes="(min-width: 1100px) 420px, (min-width: 700px) 50vw, 100vw" /></span>
+                  <strong>{g.label}</strong>
+                  <span className="ms-guides__text">{g.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -288,7 +338,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Visiting the clinic: the walk from the metro, then the map on tap. */}
+      {/* Visiting the clinic: the walk from the metro, then the map. */}
       <section className="ms-section" id="visit" aria-labelledby="visit-title">
         <div className="ms-container ms-visit ms-reveal ms-stagger">
           <div>
@@ -314,7 +364,7 @@ export default function Home() {
               <li><Glyph name="walk" /><strong>About 2 minutes&rsquo; walk</strong><span>Near the back gate of Jyothi Kendriya Vidyalaya</span></li>
               <li><Glyph name="door" /><strong>The clinic</strong><span>{brandClinic.address.line1}</span></li>
             </ol>
-            <ClinicMap />
+            <MapPanel />
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { breadcrumbs, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, waHref } from '@/lib/brand-clinic';
-import { Icon } from '@/components/brand/Icon';
+import { Icon, WhatsAppIcon } from '@/components/brand/Icon';
 import { ClinicStatus, HoursTable } from '@/components/brand/ClinicWidgets';
 import { BrandBookingForm } from '@/components/brand/BrandBookingForm';
 import { ConsultationFee, Crumbs } from '@/components/brand/Sections';
@@ -28,7 +28,7 @@ export default function BookingPage() {
           </p>
           <div className="ms-hero__actions" data-hide-fab>
             <a className="ms-link-icon ms-link-quiet" href={brandClinic.phoneLink}><Icon name="phone" /> Call&nbsp;{brandClinic.phoneDisplay}</a>
-            <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><Icon name="chat" /> Book on WhatsApp</a>
+            <a className="ms-link-icon ms-link-quiet" href={waHref()} rel="noopener"><WhatsAppIcon /> Book on WhatsApp</a>
           </div>
         </header>
       </div>

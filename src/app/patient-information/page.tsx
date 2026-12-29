@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { meta } from '@/lib/metadata';
+import { breadcrumbs, jsonLd, meta } from '@/lib/metadata';
 import { ClinicalTrustMetrics } from '@/components/ClinicalTrustMetrics';
 import { CTA } from '@/components/Elements';
 import { waLink } from '@/lib/site';
@@ -13,7 +13,7 @@ export const metadata: Metadata = meta(
 
 export default function Patients() {
   return (
-    <article className="patient-information-page">
+    <article className="patient-information-page"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Patient information', path: '/patient-information/' }])) }} />
       <section className="section soft">
         <div className="container" style={{ maxWidth: '840px', textAlign: 'center' }}>
           <span className="eyebrow-pill">PATIENT ADVISORY &amp; PREPARATION</span>

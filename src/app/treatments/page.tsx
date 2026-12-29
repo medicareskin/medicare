@@ -1,8 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {breadcrumbs, jsonLd, meta} from '@/lib/metadata';
-import {Crumbs, TreatmentList} from '@/components/brand/Sections';
-import {categories, treatments, treatmentPath} from '@/lib/treatments';
+import {categories, treatments, categoryToSlug, treatmentPath} from '@/lib/treatments';
 import {indexingEnabled, site} from '@/lib/site';
 
 export const metadata: Metadata = meta(
@@ -39,44 +38,46 @@ export default async function Treatments({
   };
 
   return (
-    <div className="ms">
+    <section className="container section">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Treatments', path: '/treatments/' }])) }} />
-      <div className="ms-container">
-        <Crumbs current="Treatments" />
-        <header className="ms-page-hero">
-          <p className="ms-eyebrow">Treatments</p>
-          <h1>Explore treatments and skin concerns</h1>
-          <p className="ms-lead">Choose a concern to see how it is treated, the risks and limits, and what to do next.</p>
-          <nav className="ms-quick" aria-label="Filter by category">
-            <ul className="ms-quick__list">
-              <li><Link className="ms-chip" href="/treatments/" scroll={false} aria-current={active ? undefined : 'page'}>All</Link></li>
-              {categories.map((c) => (
-                <li key={c.name}>
-                  <Link className="ms-chip" href={`/treatments/?category=${encodeURIComponent(c.name)}`} scroll={false} aria-current={active === c.name ? 'page' : undefined}>
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </header>
-        {categories.map((c) => {
-          const items = selected.filter((t) => t.category === c.name);
-          return items.length > 0 && (
-            <section className="ms-treatment-group" key={c.name} aria-label={c.name}>
-              <header>
-                <h2>{c.name}</h2>
-                <p>{c.caption}</p>
-              </header>
-              <TreatmentList items={items} />
-            </section>
+      <p className="eyebrow">CLINICAL SERVICES</p>
+      <h1>Explore Treatments & Skin Concerns</h1>
+      <p className="hero-lede">
+        Choose a concern to understand indications, precautions, limitations and appropriate next
+        steps.
+      </p>
+      <div className="filters">
+        <Link className={!active ? 'active' : ''} href="/treatments/">
+          All categories
+        </Link>
+        {categories.map((c) => (
+          <Link
+            key={c.name}
+            className={active === c.name ? 'active' : ''}
+            href={`/treatments/?category=${encodeURIComponent(c.name)}`}
+          >
+            {c.name}
+          </Link>
+        ))}
+      </div>
+      <div className="cards three">
+        {selected.map((t) => {
+          const path = treatmentPath(t);
+          return (
+            <article className="card" key={t.slug}>
+              <span className="eyebrow">{t.category}</span>
+              <h2 className="card-title">
+                <Link href={path}>{t.title}</Link>
+              </h2>
+              <p>{t.summary}</p>
+              <Link className="card-link" href={path}>
+                Read patient guidance →
+              </Link>
+            </article>
           );
         })}
-        <p className="ms-finder__unsure ms-treatment-unsure">
-          Not sure which applies? <Link href="/book-appointment/?concern=Not%20sure%2C%20general%20consultation">Book a general consultation</Link>.
-        </p>
       </div>
-    </div>
+    </section>
   );
 }

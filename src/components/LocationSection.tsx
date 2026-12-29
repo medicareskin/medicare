@@ -1,6 +1,6 @@
 'use client';
 
-import { MapOnTap } from '@/components/MapOnTap';
+import { ClinicMap } from '@/components/ClinicMap';
 import { useState } from 'react';
 import { site, mapUrl, waLink } from '@/lib/site';
 
@@ -113,7 +113,7 @@ export function LocationSection() {
           {/* Right: Map Embed & Quick Inquiry Form */}
           <div className="loc-map-col">
             <div className="map-frame-box">
-              <MapOnTap height={220} />
+              <ClinicMap height={220} />
               <a
                 href={mapUrl}
                 target="_blank"

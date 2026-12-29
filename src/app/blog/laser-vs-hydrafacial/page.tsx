@@ -6,7 +6,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = meta(
   'Laser vs. HydraFacial Comparison | Medicare Skin Bengaluru',
   'Understand the medical differences between Q-Switched / Fractional Lasers and HydraFacial. Learn indications, downtime, and cost considerations from Dr. Sujay M.',
-  '/laser-vs-hydrafacial/'
+  '/blog/laser-vs-hydrafacial/'
 );
 
 const comparisonFaqs = [
@@ -28,7 +28,7 @@ export default function LaserVsHydraFacialPage() {
   const breadcrumbList = [
     { name: 'Home', path: '/' },
     { name: 'Compare', path: '/treatments/' },
-    { name: 'Laser vs HydraFacial', path: '/laser-vs-hydrafacial/' }
+    { name: 'Laser vs HydraFacial', path: '/blog/laser-vs-hydrafacial/' }
   ];
 
   const structuredData = {
@@ -37,7 +37,7 @@ export default function LaserVsHydraFacialPage() {
     headline: 'Laser Treatments vs. HydraFacial: Clinical Comparison for Indian Skin',
     description:
       'Detailed clinical comparison between dermatological laser procedures and device-assisted hydrodermabrasion.',
-    url: `${site.url}/laser-vs-hydrafacial/`,
+    url: `${site.url}/blog/laser-vs-hydrafacial/`,
     reviewedBy: {
       '@type': 'Physician',
       name: 'Dr. Sujay M',
@@ -186,30 +186,13 @@ export default function LaserVsHydraFacialPage() {
           Book a comprehensive consultation with <strong>Dr. Sujay M (MBBS, DDVL)</strong>. Receive a personalized diagnostic evaluation under dermoscopy to determine whether laser, hydrodermabrasion, or medical skincare is indicated.
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
-          <Link
+          <Link className="ms-btn ms-btn--light"
             href="/book-appointment/"
-            style={{
-              background: '#FFFFFF',
-              color: 'var(--brand-primary, #153F39)',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontWeight: 700,
-              textDecoration: 'none'
-            }}
           >
             Book Dermatologist Consultation
           </Link>
-          <a
+          <a className="ms-btn ms-btn--ghost"
             href="tel:+919242855707"
-            style={{
-              background: 'rgba(255, 255, 255, 0.15)',
-              color: '#FFFFFF',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontWeight: 600,
-              textDecoration: 'none',
-              border: '1px solid rgba(255, 255, 255, 0.3)'
-            }}
           >
             Call {site.phoneDisplay}
           </a>

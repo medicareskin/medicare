@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { meta } from '@/lib/metadata';
+import { breadcrumbs, jsonLd, meta } from '@/lib/metadata';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = meta(
@@ -12,7 +12,7 @@ export const metadata: Metadata = meta(
 
 export default function TermsPage() {
   return (
-    <div className="terms-page-view" style={{ background: '#FAF7FA', minHeight: '100vh', padding: '50px 0 80px' }}>
+    <div className="terms-page-view" style={{ background: '#FAF7FA', minHeight: '100vh', padding: '50px 0 80px' }}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Terms of use', path: '/terms/' }])) }} />
       <div className="container" style={{ maxWidth: '860px', margin: '0 auto', padding: '0 20px' }}>
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" style={{ marginBottom: '20px', fontSize: '0.84rem', color: '#6F647E' }}>

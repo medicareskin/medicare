@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { brandClinic, clinicNow, DAY_LONG, formatSlots, hoursSentence, statusText, waHref } from '@/lib/brand-clinic';
-import { Icon } from './Icon';
-import { BrandMap } from '@/components/MapOnTap';
+import { WhatsAppIcon } from './Icon';
+import { ClinicMap } from '@/components/ClinicMap';
 
 /** "Open now, closes at 6 pm" / "Closed now. Opens tomorrow at 10 am" (clinic time). */
 export function ClinicStatus() {
@@ -54,9 +54,9 @@ export function HoursTable() {
   );
 }
 
-/** Map on tap lives in MapOnTap.tsx (the only file allowed to hold the Google iframe). */
-export function ClinicMap() {
-  return <BrandMap name={brandClinic.name} embedUrl={brandClinic.map.embedUrl} />;
+/** Framed map panel for the brand pages. */
+export function MapPanel() {
+  return <div className="ms-map"><ClinicMap /></div>;
 }
 
 /**
@@ -103,7 +103,7 @@ export function WhatsAppFab() {
   return (
     <aside className="ms" aria-label="Quick contact">
       <a className="ms-wa-fab" href={waHref()} rel="noopener" data-hidden={hidden ? 'true' : 'false'} tabIndex={hidden ? -1 : undefined}>
-        <Icon name="chat" />
+        <WhatsAppIcon />
         <span>WhatsApp<span className="ms-sr-only"> the clinic</span></span>
       </a>
     </aside>

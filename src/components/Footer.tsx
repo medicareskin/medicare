@@ -55,7 +55,7 @@ export function Footer() {
             <Link href="/">Home</Link>
             <Link href="/doctors/dr-sujay-m/">Meet Dr. Sujay M</Link>
             <Link href="/treatments/">All Treatments Directory</Link>
-            <Link href="/laser-vs-hydrafacial/">Laser vs. HydraFacial Compare</Link>
+            <Link href="/blog/laser-vs-hydrafacial/">Laser vs. HydraFacial Compare</Link>
             <a href={site.googleReviewsUrl} target="_blank" rel="noopener noreferrer">Google Reviews</a>
             <Link href="/journal/">Clinical Dermatology Blog</Link>
             <Link href="/locations/yelachenahalli/">Areas We Serve (South BLR)</Link>

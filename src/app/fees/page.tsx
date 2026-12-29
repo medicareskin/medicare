@@ -4,7 +4,7 @@ import { site } from '@/lib/site';
 import { breadcrumbs, jsonLd, meta } from '@/lib/metadata';
 import { brandClinic, signatureTreatments, waHref } from '@/lib/brand-clinic';
 import { approvedFeeLabel } from '@/lib/pricing';
-import { Icon } from '@/components/brand/Icon';
+import { WhatsAppIcon } from '@/components/brand/Icon';
 import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/brand/Sections';
 
 /*
@@ -14,7 +14,7 @@ import { BookingBand, Crumbs, FaqList, faqSchema, type Faq } from '@/components/
  * page says the fee is given after examination: nothing is invented.
  */
 export const metadata: Metadata = meta(
-  'Dermatology Fees and Sessions, Kanakapura Road | Medicare',
+  'Dermatology Fees and Sessions, Kanakapura Road | Medicare Skin Clinic',
   'Consultation fee and typical number of sessions, gaps and downtime for laser hair reduction, peels, acne scar treatment, PRP and HIFU.',
   '/fees/'
 );
@@ -61,7 +61,7 @@ export default function FeesPage() {
           </p>
           <div className="ms-hero__actions" data-hide-fab>
             <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
-            <a className="ms-link-icon ms-link-quiet" href={waHref('fees')} rel="noopener"><Icon name="chat" /> Ask about a fee on WhatsApp</a>
+            <a className="ms-link-icon ms-link-quiet" href={waHref('fees')} rel="noopener"><WhatsAppIcon /> Ask about a fee on WhatsApp</a>
           </div>
         </header>
       </div>

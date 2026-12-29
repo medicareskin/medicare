@@ -23,6 +23,7 @@ const FIX_KIT_REDIRECTS: [string, string][] = [
 // Files in src/pages belong to the old Vite app, but Next.js also publishes them as routes.
 // Send those URLs to the real pages so outdated copy is never served or indexed.
 const LEGACY_PAGE_REDIRECTS: [string, string][] = [
+  ['/laser-vs-hydrafacial', '/blog/laser-vs-hydrafacial/'],
   // The cost calculator had no approved prices to show; fees and sessions are on /fees/.
   ['/treatment-cost-guide', '/fees/'],
   ['/AboutDoctorPage', '/doctors/dr-sujay-m/'],
@@ -47,6 +48,21 @@ const LEGACY_PAGE_REDIRECTS: [string, string][] = [
   ['/TreatmentDetailPage', '/treatments/'],
 ];
 
+// Origins the site uses: Google Analytics and Ads after consent, and the Google map.
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.google.com https://*.google.co.in https://*.gstatic.com https://*.googleusercontent.com https://googleads.g.doubleclick.net",
+  "font-src 'self' data:",
+  "connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net",
+  "frame-src https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ');
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
@@ -61,7 +77,10 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'DENY' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+          // Report-only: logs what it would block, blocks nothing.
+          { key: 'Content-Security-Policy-Report-Only', value: CSP_REPORT_ONLY },
         ],
       },
     ];

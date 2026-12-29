@@ -17,14 +17,16 @@ export type Area = {
   description: string;
   /** Answer-first paragraph shown at the top of the page. */
   quickAnswer: string;
-  byMetro: string;
-  byRoad: string;
+  byMetro?: string;
+  byRoad?: string;
   /** Neighbourhoods or landmarks within this area, for the visible text. */
   localities: string[];
   treatments: { label: string; path: string }[];
   guides: { label: string; path: string }[];
   faqs: AreaFaq[];
   nearby: string[];
+  /** true hides the page in production until the clinic confirms the route. */
+  draft?: boolean;
 };
 
 const CLINIC = 'Medicare Skin & Cosmetic Clinic';
@@ -203,6 +205,92 @@ export const areas: Area[] = [
     ],
     nearby: ['jp-nagar', 'banashankari', 'jayanagar'],
   },
+  {
+    // To confirm before removing `draft`: road route, travel time, bus routes, localities.
+    slug: 'konanakunte',
+    name: 'Konanakunte',
+    title: 'Dermatologist near Konanakunte | Medicare Skin Clinic',
+    description: 'Medicare Skin & Cosmetic Clinic is one metro stop from Konanakunte Cross, near Yelachenahalli Metro. Directions, hours and consultation fee.',
+    quickAnswer: `${CLINIC} has one clinic, in Jyothi Layout, Yelachenahalli, about 2 minutes’ walk from Yelachenahalli Metro. There is no branch in Konanakunte. From Konanakunte Cross Metro it is one stop north on the Green Line.`,
+    byMetro:
+      'Board the Green Line at Konanakunte Cross towards the city and get off at the next station, Yelachenahalli. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
+    localities: [],
+    treatments: [
+      { label: 'Acne treatment', path: '/treatments/skin/acne-treatment/' },
+      { label: 'Skin allergy and itching', path: '/treatments/medical-dermatology/skin-allergies/' },
+      { label: 'Pigmentation and melasma', path: '/treatments/skin/pigmentation-treatment/' },
+      { label: 'Hair loss assessment', path: '/treatments/hair/hair-loss-treatment/' },
+      { label: 'Laser hair reduction', path: '/treatments/laser/laser-hair-reduction/' },
+    ],
+    guides: [
+      { label: 'What to ask before laser treatment', path: '/blog/what-to-ask-before-laser-treatment/' },
+      { label: 'Eczema, psoriasis or fungal infection', path: '/blog/eczema-psoriasis-or-fungal-infection/' },
+    ],
+    faqs: [
+      { question: 'Is there a Medicare Skin clinic in Konanakunte?', answer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, one Green Line stop north of Konanakunte Cross.' },
+      { question: "What are the clinic's hours for patients from Konanakunte?", answer: 'Monday to Saturday, 10 am to 6 pm. The clinic is closed on Sunday.' },
+      { question: 'How much is a consultation?', answer: '₹700. Procedures and medicines are charged separately, and you are given the cost in writing first.' },
+    ],
+    nearby: ['kanakapura-road', 'jp-nagar'],
+    draft: true,
+  },
+  {
+    // To confirm before removing `draft`: road route, travel time, metro or bus connection, localities.
+    slug: 'uttarahalli',
+    name: 'Uttarahalli',
+    title: 'Dermatologist near Uttarahalli | Medicare Skin Clinic',
+    description: 'Medicare Skin & Cosmetic Clinic sees patients from Uttarahalli at its clinic near Yelachenahalli Metro, Kanakapura Road. Directions, hours and fee.',
+    quickAnswer: `${CLINIC} has one clinic, in Jyothi Layout, Yelachenahalli, about 2 minutes’ walk from Yelachenahalli Metro. There is no branch in Uttarahalli.`,
+    localities: [],
+    treatments: [
+      { label: 'Acne treatment', path: '/treatments/skin/acne-treatment/' },
+      { label: 'Skin allergy and itching', path: '/treatments/medical-dermatology/skin-allergies/' },
+      { label: 'Pigmentation and melasma', path: '/treatments/skin/pigmentation-treatment/' },
+      { label: 'Hair loss assessment', path: '/treatments/hair/hair-loss-treatment/' },
+      { label: 'Laser hair reduction', path: '/treatments/laser/laser-hair-reduction/' },
+    ],
+    guides: [
+      { label: 'What to ask before laser treatment', path: '/blog/what-to-ask-before-laser-treatment/' },
+      { label: 'Eczema, psoriasis or fungal infection', path: '/blog/eczema-psoriasis-or-fungal-infection/' },
+    ],
+    faqs: [
+      { question: 'Is there a Medicare Skin clinic in Uttarahalli?', answer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.' },
+      { question: "What are the clinic's hours for patients from Uttarahalli?", answer: 'Monday to Saturday, 10 am to 6 pm. The clinic is closed on Sunday.' },
+      { question: 'How much is a consultation?', answer: '₹700. Procedures and medicines are charged separately, and you are given the cost in writing first.' },
+    ],
+    nearby: ['banashankari', 'kanakapura-road'],
+    draft: true,
+  },
+  {
+    // To confirm before removing `draft`: road route, travel time, metro or bus connection, localities.
+    slug: 'kumaraswamy-layout',
+    name: 'Kumaraswamy Layout',
+    title: 'Dermatologist near Kumaraswamy Layout | Medicare Skin Clinic',
+    description: 'Medicare Skin & Cosmetic Clinic sees patients from Kumaraswamy Layout at its clinic near Yelachenahalli Metro, Kanakapura Road. Directions, hours and fee.',
+    quickAnswer: `${CLINIC} has one clinic, in Jyothi Layout, Yelachenahalli, about 2 minutes’ walk from Yelachenahalli Metro. There is no branch in Kumaraswamy Layout.`,
+    localities: [],
+    treatments: [
+      { label: 'Acne treatment', path: '/treatments/skin/acne-treatment/' },
+      { label: 'Skin allergy and itching', path: '/treatments/medical-dermatology/skin-allergies/' },
+      { label: 'Pigmentation and melasma', path: '/treatments/skin/pigmentation-treatment/' },
+      { label: 'Hair loss assessment', path: '/treatments/hair/hair-loss-treatment/' },
+      { label: 'Laser hair reduction', path: '/treatments/laser/laser-hair-reduction/' },
+    ],
+    guides: [
+      { label: 'What to ask before laser treatment', path: '/blog/what-to-ask-before-laser-treatment/' },
+      { label: 'Eczema, psoriasis or fungal infection', path: '/blog/eczema-psoriasis-or-fungal-infection/' },
+    ],
+    faqs: [
+      { question: 'Is there a Medicare Skin clinic in Kumaraswamy Layout?', answer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.' },
+      { question: "What are the clinic's hours for patients from Kumaraswamy Layout?", answer: 'Monday to Saturday, 10 am to 6 pm. The clinic is closed on Sunday.' },
+      { question: 'How much is a consultation?', answer: '₹700. Procedures and medicines are charged separately, and you are given the cost in writing first.' },
+    ],
+    nearby: ['banashankari', 'kanakapura-road'],
+    draft: true,
+  },
 ];
+
+/** Areas whose page is public. Drafts are visible only outside production. */
+export const publicAreas = areas.filter((a) => !a.draft);
 
 export const findArea = (slug: string) => areas.find((a) => a.slug === slug);

@@ -23,7 +23,6 @@ export const site = {
 export const waLink = (message: string) =>
   `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 export const mapUrl = site.mapsDirectUrl;
-export const mapEmbedUrl = `https://maps.google.com/maps?f=q&source=s_q&hl=en&geocode=&q=${encodeURIComponent(site.mapSearch)}&output=embed`;
 /**
  * Search engines may index the Vercel production deployment only. Previews and local
  * builds stay noindex. Set NEXT_PUBLIC_ALLOW_INDEXING=false to switch production off.

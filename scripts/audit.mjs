@@ -17,7 +17,7 @@ const paths = [
   "/treatments/medical-dermatology/eczema/",
   "/treatments/medical-dermatology/psoriasis/",
   "/treatments/medical-dermatology/vitiligo/",
-  "/laser-vs-hydrafacial/",
+  "/blog/laser-vs-hydrafacial/",
   "/editorial-policy/",
   "/cancellation-policy/",
   "/faqs/",

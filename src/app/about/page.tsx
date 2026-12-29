@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { meta } from '@/lib/metadata';
-import { brandClinic } from '@/lib/brand-clinic';
-import { Glyph } from '@/components/brand/Art';
-import { ClinicStatus, HoursTable } from '@/components/brand/ClinicWidgets';
-import { BookingBand, Crumbs } from '@/components/brand/Sections';
+import { breadcrumbs, jsonLd, meta } from '@/lib/metadata';
+import { CTA } from '@/components/Elements';
+import { ClinicalTrustMetrics } from '@/components/ClinicalTrustMetrics';
+import { waLink } from '@/lib/site';
 
 export const metadata: Metadata = meta(
   'About Medicare Skin & Cosmetic Clinic | Dermatologist-Led Care South Bengaluru',
@@ -13,92 +11,146 @@ export const metadata: Metadata = meta(
   '/about/'
 );
 
-const PRINCIPLES = [
-  { glyph: 'exam', title: 'Diagnosis-first consultation', text: 'We explain root causes, diagnostic differentials, and realistic timelines so you can make informed decisions about your skin and hair health.' },
-  { glyph: 'plan', title: 'Informed medical consent', text: 'Transparent discussions about procedure benefits, potential risks, and aftercare expectations before any treatment commences.' },
-  { glyph: 'review', title: 'Continuity of care', text: 'Personalized follow-ups, ongoing barrier support, and structured reviews conducted directly by the consulting dermatologist.' },
-] as const;
-
 export default function About() {
-  const d = brandClinic.doctor;
   return (
-    <div className="ms">
-      <div className="ms-container">
-        <Crumbs current="About the clinic" />
-        <header className="ms-page-hero ms-page-hero--split">
+    <article className="about-page"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About the clinic', path: '/about/' }])) }} />
+      {/* Hero Introduction */}
+      <section className="section soft">
+        <div className="container two-cols align-center" style={{ gap: '48px' }}>
           <div>
-            <p className="ms-eyebrow">About the clinic</p>
-            <h1>About Medicare Skin &amp; Cosmetic Clinic</h1>
-            <p className="ms-lead">
+            <span className="eyebrow-pill">CLINICAL CARE WITH ETHICAL GUIDANCE</span>
+            <h1 style={{ fontSize: 'clamp(2.2rem, 3.5vw, 3rem)', color: 'var(--purple)', margin: '14px 0 10px' }}>
+              About Medicare Skin &amp; Cosmetic Clinic
+            </h1>
+            <p className="hero-lede" style={{ fontSize: '1.15rem', color: 'var(--magenta)', fontWeight: 600, marginBottom: '16px' }}>
               A dermatologist-led clinical practice serving South Bengaluru with evidence-based treatments for skin, hair, and aesthetic concerns.
             </p>
-            <p>
+            <p style={{ fontSize: '1rem', lineHeight: 1.6, color: 'var(--ink)', marginBottom: '16px' }}>
               Founded with a commitment to clinical honesty and medical integrity, Medicare Skin Clinic prioritizes direct doctor diagnosis over commercial sales packages. Under the leadership of Dr. Sujay M (MBBS, DDVL), every patient receives an individualised assessment grounded in clinical dermatology.
             </p>
-            <div className="ms-hero__actions">
-              <a className="ms-btn ms-btn--primary" href="#book">Book a consultation</a>
-              <Link className="ms-link-quiet" href="/doctors/dr-sujay-m/">Meet Dr. Sujay M</Link>
+            <div className="buttons space-top">
+              <Link href="/doctors/dr-sujay-m/" className="btn primary">
+                Meet Dr. Sujay M (MBBS, DDVL) →
+              </Link>
+              <Link href="/book-appointment/" className="btn outline">
+                Book Consultation →
+              </Link>
             </div>
           </div>
-          <figure className="ms-page-hero__media">
-            <div className="ms-arch">
-              <Image src="/images/dr_sujay_m_official.jpg" alt="Dr. Sujay M, consultant dermatologist" fill sizes="(min-width: 900px) 320px, 100vw" />
+
+          <div className="authentic-photo-slot portrait" style={{ maxWidth: '420px', margin: '0 auto' }}>
+            <img
+              src="/images/dr_sujaya.jpeg"
+              alt="Dr. Sujay M MBBS DDVL Consultant Dermatologist at Medicare Skin Clinic"
+              className="authentic-photo-img"
+            />
+            <div className="authentic-photo-caption">
+              <span className="caption-badge">Direct Doctor Care</span>
+              <span className="caption-title">Dr. Sujay M · 18+ Years Dedicated Clinical Practice</span>
             </div>
-          </figure>
-        </header>
-      </div>
-
-      <section className="ms-credentials ms-credentials--flush" aria-label="Credentials">
-        <div className="ms-container">
-          <dl className="ms-credentials__list">
-            <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="degree" />Qualifications</dt><dd>{d.qualifications}</dd></div>
-            <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="college" />Trained at</dt><dd>{d.school}</dd></div>
-            <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="calendar" />Qualified in</dt><dd>{d.practisingSince}</dd></div>
-            <div className="ms-credentials__item"><dt className="ms-eyebrow"><Glyph name="plan" />Karnataka Medical Council</dt><dd>Reg. No. {d.kmc}</dd></div>
-          </dl>
+          </div>
         </div>
       </section>
 
-      <section className="ms-section" aria-labelledby="principles-title">
-        <div className="ms-container">
-          <header className="ms-section-head">
-            <p className="ms-eyebrow">How we work</p>
-            <h2 id="principles-title">What guides our practice</h2>
-          </header>
-          <ul className="ms-principles">
-            {PRINCIPLES.map((p) => (
-              <li key={p.title}>
-                <span className="ms-tile"><Glyph name={p.glyph} /></span>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Relocated Clinical Trust & Performance Metrics Band */}
+      <ClinicalTrustMetrics />
 
-      <section className="ms-section ms-tone-sand" aria-labelledby="visit-title">
-        <div className="ms-container ms-visit">
-          <div>
-            <p className="ms-eyebrow">Visiting the clinic</p>
-            <h2 id="visit-title">Serving patients across South Bengaluru</h2>
-            <p>
-              Located just off Kanakapura Main Road, about 2 minutes&rsquo; walk from Yelachenahalli Metro Station (Green Line), Medicare Skin Clinic is easily accessible from JP Nagar, Banashankari, Jayanagar, and Konanakunte.
+      {/* Guiding Principles */}
+      <section className="container section">
+        <div style={{ maxWidth: '780px', margin: '0 auto 40px', textAlign: 'center' }}>
+          <span className="eyebrow-pill">OUR CLINICAL PILLARS</span>
+          <h2 style={{ fontSize: '2.2rem', marginTop: '12px' }}>What Guides Our Practice</h2>
+          <p style={{ color: 'var(--muted)', fontSize: '1rem' }}>
+            We adhere to strict dermatological guidelines to ensure safe, predictable, and medically sound results.
+          </p>
+        </div>
+
+        <div className="cards three">
+          <div className="card">
+            <span className="eyebrow-pill">PATIENT EDUCATION</span>
+            <h3 style={{ marginTop: '12px', fontSize: '1.2rem', color: 'var(--purple)' }}>Diagnosis-First Consultation</h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--muted)', lineHeight: 1.6 }}>
+              We explain root causes, diagnostic differentials, and realistic timelines so you can make informed decisions about your skin and hair health.
             </p>
-            <ul>
-              <li>Private consultation suites for patient privacy</li>
-              <li>Single-use needles and consumables for procedures</li>
-            </ul>
-            <Link className="ms-btn ms-btn--secondary" href="/contact/">Map and directions</Link>
           </div>
-          <div>
-            <h3>Consultation hours</h3>
-            <ClinicStatus />
-            <HoursTable />
+
+          <div className="card">
+            <span className="eyebrow-pill">SAFETY PROTOCOLS</span>
+            <h3 style={{ marginTop: '12px', fontSize: '1.2rem', color: 'var(--purple)' }}>Informed Medical Consent</h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--muted)', lineHeight: 1.6 }}>
+              Transparent discussions about procedure benefits, potential risks, and aftercare expectations before any treatment commences.
+            </p>
+          </div>
+
+          <div className="card">
+            <span className="eyebrow-pill">ETHICAL CARE</span>
+            <h3 style={{ marginTop: '12px', fontSize: '1.2rem', color: 'var(--purple)' }}>Continuity of Care</h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--muted)', lineHeight: 1.6 }}>
+              Personalized follow-ups, ongoing barrier support, and structured reviews conducted directly by the consulting dermatologist.
+            </p>
           </div>
         </div>
       </section>
-      <BookingBand />
-    </div>
+
+      {/* Facility & Location Callout */}
+      <section className="section soft">
+        <div className="container two-cols align-center" style={{ gap: '48px' }}>
+          <div>
+            <span className="eyebrow-pill">CONVENIENT ACCESSIBILITY</span>
+            <h2 style={{ fontSize: '2rem', margin: '14px 0 12px' }}>
+              Serving Patients Across South Bengaluru
+            </h2>
+            <p style={{ fontSize: '0.98rem', lineHeight: 1.6, color: 'var(--ink)', marginBottom: '14px' }}>
+              Located just off Kanakapura Main Road, about 2 minutes&rsquo; walk from Yelachenahalli Metro Station, Medicare Skin Clinic is easily accessible from JP Nagar, Banashankari, Jayanagar, and Konanakunte.
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '22px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.92rem' }}>
+                <span style={{ color: 'var(--magenta)', fontWeight: 'bold' }}>✓</span>
+                <span>Direct Green Line Metro Connectivity (Yelachenahalli Metro)</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.92rem' }}>
+                <span style={{ color: 'var(--magenta)', fontWeight: 'bold' }}>✓</span>
+                <span>Private Consultation Suites for Patient Privacy</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.92rem' }}>
+                <span style={{ color: 'var(--magenta)', fontWeight: 'bold' }}>✓</span>
+                <span>Single-use needles and consumables for procedures</span>
+              </div>
+            </div>
+            <Link href="/contact/" className="btn outline">
+              View Clinic Map &amp; Directions →
+            </Link>
+          </div>
+
+          <div className="card" style={{ background: '#FFFFFF', padding: '32px', borderRadius: '24px', border: '1px solid var(--line)' }}>
+            <h3 style={{ fontSize: '1.25rem', color: 'var(--purple)', marginBottom: '12px' }}>Clinic Timings &amp; Consultations</h3>
+            <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginBottom: '16px' }}>
+              Consultations are by prior appointment to ensure dedicated time with Dr. Sujay M.
+            </p>
+            <div style={{ borderTop: '1px solid var(--line)', paddingTop: '14px', marginBottom: '14px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.92rem', marginBottom: '8px' }}>
+                <strong>Monday – Saturday:</strong>
+                <span>10:00 AM – 6:00 PM</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.92rem' }}>
+                <strong>Sunday:</strong>
+                <span style={{ color: 'var(--magenta)' }}>Closed</span>
+              </div>
+            </div>
+            <a
+              href={waLink('Hello Medicare Skin Clinic, I would like to schedule a consultation with Dr. Sujay M.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn primary"
+              style={{ width: '100%', textAlign: 'center', marginTop: '8px' }}
+            >
+              WhatsApp Appointment Desk →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <CTA />
+    </article>
   );
 }

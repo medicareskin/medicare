@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { brandClinic, hoursSummary } from '@/lib/brand-clinic';
+import { publicAreas } from '@/lib/areas';
 import { approvedFeeLabel } from '@/lib/pricing';
-import { treatmentPath, type Treatment } from '@/lib/treatments';
 import { BrandBookingForm } from './BrandBookingForm';
-import { Icon } from './Icon';
 
 /** Consultation fee sentence: the approved fee, or a plain promise until one is approved. */
 export function ConsultationFee() {
@@ -60,36 +59,18 @@ export const faqSchema = (items: Faq[], url: string) => ({
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.text } })),
 });
 
-export function Crumbs({ current, trail = [] }: { current: string; trail?: { label: string; href: string }[] }) {
+export function Crumbs({ current }: { current: string }) {
   return (
     <nav className="ms-crumbs" aria-label="Breadcrumb">
       <ol>
         <li><Link href="/">Home</Link></li>
-        {trail.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}
         <li><span aria-current="page">{current}</span></li>
       </ol>
     </nav>
   );
 }
 
-/** Treatments as rows: name, one-line summary, chevron. The whole row is the link. */
-export function TreatmentList({ items }: { items: Treatment[] }) {
-  return (
-    <ul className="ms-finder__list ms-treatment-list">
-      {items.map((t) => (
-        <li key={t.slug}>
-          <Link className="ms-finder__item" href={treatmentPath(t)}>
-            <span className="ms-finder__name">{t.title}</span>
-            <span className="ms-finder__desc">{t.summary}</span>
-            <Icon name="chevron" className="ms-finder__go" />
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Footer on midnight-indigo. Real links only; nearby areas as plain text. */
+/** Footer on midnight-indigo. Real links only. */
 export function BrandFooter() {
   const a = brandClinic.address;
   return (
@@ -116,6 +97,11 @@ export function BrandFooter() {
                 <li><Link href="/treatments/laser/laser-hair-reduction/">Laser hair reduction</Link></li>
                 <li><Link href="/treatments/hair/hair-loss-treatment/">Hair fall</Link></li>
                 <li><Link href="/treatments/hair/prp-gfc/">PRP for hair thinning</Link></li>
+                <li><Link href="/treatments/clinical-dermatology/">Clinical dermatology</Link></li>
+                <li><Link href="/treatments/aesthetic-dermatology/">Aesthetic dermatology</Link></li>
+                <li><Link href="/treatments/cosmetic-procedures/">Cosmetic procedures</Link></li>
+                <li><Link href="/treatments/hair/">Hair treatments</Link></li>
+                <li><Link href="/concerns/">Skin and hair concerns</Link></li>
                 <li><Link href="/treatments/">All treatments</Link></li>
               </ul>
             </div>
@@ -123,8 +109,12 @@ export function BrandFooter() {
               <h2>Clinic</h2>
               <ul>
                 <li><Link href="/doctors/dr-sujay-m/">Dr. Sujay M</Link></li>
+                <li><Link href="/about/">About the clinic</Link></li>
                 <li><Link href="/fees/">Fees and sessions</Link></li>
+                <li><Link href="/blog/">Patient guides</Link></li>
                 <li><Link href="/contact/">Directions and hours</Link></li>
+                <li><Link href="/blog/laser-vs-hydrafacial/">Laser or HydraFacial</Link></li>
+                <li><Link href="/patient-information/">Patient information</Link></li>
                 <li><Link href="/faqs/">Questions</Link></li>
                 <li><a href={brandClinic.links.googleReviews} target="_blank" rel="noopener noreferrer">Google reviews</a></li>
                 <li><a href={brandClinic.links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
@@ -134,7 +124,10 @@ export function BrandFooter() {
               <h2>Hours</h2>
               <p>{hoursSummary.map((h) => <span key={h.days}>{h.days}<br />{h.time}<br /></span>)}</p>
               <h2>Nearby areas</h2>
-              <p>{brandClinic.nearbyAreas.join(', ')}</p>
+              <ul>
+                <li><Link href="/locations/yelachenahalli/">Yelachenahalli (clinic)</Link></li>
+                {publicAreas.map((a) => <li key={a.slug}><Link href={`/locations/${a.slug}/`}>{a.name}</Link></li>)}
+              </ul>
             </div>
           </div>
         </div>

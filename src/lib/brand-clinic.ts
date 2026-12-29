@@ -42,7 +42,7 @@ export const brandClinic = {
     lng: 77.5712319,
     placeUrl: 'https://www.google.com/maps?cid=13339308734151430524',
     directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=12.8943407,77.5712319',
-    embedUrl: 'https://www.google.com/maps?q=12.8943407,77.5712319&z=17&output=embed',
+    embedUrl: 'https://www.google.com/maps?cid=13339308734151430524&z=17&output=embed',
   },
   timeZone: 'Asia/Kolkata',
   /** 0 = Sunday ... 6 = Saturday, 24-hour "HH:MM". Empty list = closed. */

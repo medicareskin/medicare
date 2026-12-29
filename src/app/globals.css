@@ -4,7 +4,7 @@
   --orchid-plum: #8D096E;
   --champagne-gold: #B8976A;
   --champagne-ink: #8A6A3F;
-  --ivory: #FFFFFF;
+  --ivory: #FAF6F1;
   --porcelain: #FFFFFF;
   --cashmere-sand: #EFE7DD;
   --orchid-mist: #F3E6EE;
@@ -131,7 +131,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-width: 0 !important;
 }
 .section { padding: 76px 0; }
-.section.soft { background: var(--bg-page); }
+.section.soft { background: var(--bg-soft); }
 .center { text-align: center; }
 .space-top { margin-top: 32px; }
 .align-center { align-items: center; }
@@ -9251,27 +9251,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .google-reviews-link:focus-visible { color: #22123a; }
 
 /* Fix Kit (12 Dec 2026): map on tap, enquiry form labels, no iPhone zoom on inputs */
-.map-on-tap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #F3ECF5;
-}
-.map-on-tap-btn {
-  min-height: 48px;
-  padding: 0 28px;
-  border: 0;
-  border-radius: 9999px;
-  background: #7A1E60;
-  color: #FFFFFF;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-.map-on-tap-btn:focus-visible { outline: 3px solid #2B1B4D; outline-offset: 3px; }
-.map-on-tap-note { font-size: 0.875rem; color: #4A4353; }
 .issue-field-label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
 .issue-text-input,
 .issue-textarea-input { font-size: 16px; min-height: 48px; }
