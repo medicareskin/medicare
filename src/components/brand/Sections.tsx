@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { brandClinic, hoursSummary } from '@/lib/brand-clinic';
 import { publicAreas } from '@/lib/areas';
+import { locationsHub, publicRoutes } from '@/lib/content/routes';
 import { approvedFeeLabel } from '@/lib/pricing';
 import { BrandBookingForm } from './BrandBookingForm';
 
@@ -127,6 +128,8 @@ export function BrandFooter() {
               <ul>
                 <li><Link href="/locations/yelachenahalli/">Yelachenahalli (clinic)</Link></li>
                 {publicAreas.map((a) => <li key={a.slug}><Link href={`/locations/${a.slug}/`}>{a.name}</Link></li>)}
+                {publicRoutes.map((r) => <li key={r.path}><Link href={r.path}>{r.label}</Link></li>)}
+                {locationsHub.live && <li><Link href={locationsHub.path}>{locationsHub.label}</Link></li>}
               </ul>
             </div>
           </div>

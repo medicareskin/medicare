@@ -1,4 +1,5 @@
 import { guidesForTreatment } from '@/lib/content/guides/related';
+import {NearbyAreas} from '@/components/brand/NearbyAreas';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
@@ -333,6 +334,8 @@ export default async function CategoryTreatmentPage({
                 </div>
               </section>
             )}
+
+            <NearbyAreas />
 
             {relatedLinks.length > 0 && (
               <section className="internal-cluster-box">

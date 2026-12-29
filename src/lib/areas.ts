@@ -25,13 +25,48 @@ export type Area = {
   guides: { label: string; path: string }[];
   faqs: AreaFaq[];
   nearby: string[];
-  /** true hides the page in production until the clinic confirms the route. */
-  draft?: boolean;
+  /** Page heading, when it is not "Dermatologist near <name>, Bengaluru". */
+  h1?: string;
+  /** What the clinic must still check. The page is hidden in production until this is empty. */
+  confirm?: string[];
 };
 
 const CLINIC = 'Medicare Skin & Cosmetic Clinic';
 
 export const AREAS_LAST_UPDATED = '2026-12-23';
+
+type UnconfirmedArea = Pick<Area, 'slug' | 'name' | 'title' | 'h1' | 'description' | 'byMetro' | 'nearby'> & {
+  byMetroInShort?: string;
+  branchAnswer: string;
+  confirm: string[];
+};
+
+/** An area page from the location pack: shared text here, only true local facts per area. */
+const unconfirmedArea = ({ byMetroInShort, branchAnswer, title, ...a }: UnconfirmedArea): Area => ({
+  ...a,
+  title: `${title} | Medicare Skin Clinic`,
+  quickAnswer: [
+    `${CLINIC} has one clinic, in Jyothi Layout, Yelachenahalli, about 2 minutes’ walk from Yelachenahalli Metro. There is no branch in ${a.name}.`,
+    byMetroInShort,
+  ].filter(Boolean).join(' '),
+  localities: [],
+  treatments: [
+    { label: 'Acne treatment', path: '/treatments/skin/acne-treatment/' },
+    { label: 'Skin allergy and itching', path: '/treatments/medical-dermatology/skin-allergies/' },
+    { label: 'Pigmentation and melasma', path: '/treatments/skin/pigmentation-treatment/' },
+    { label: 'Hair loss assessment', path: '/treatments/hair/hair-loss-treatment/' },
+    { label: 'Laser hair reduction', path: '/treatments/laser/laser-hair-reduction/' },
+  ],
+  guides: [
+    { label: 'What to ask before laser treatment', path: '/blog/what-to-ask-before-laser-treatment/' },
+    { label: 'Eczema, psoriasis or fungal infection', path: '/blog/eczema-psoriasis-or-fungal-infection/' },
+  ],
+  faqs: [
+    { question: `Is there a Medicare Skin clinic in ${a.name}?`, answer: branchAnswer },
+    { question: `What are the clinic's hours for patients from ${a.name}?`, answer: 'Monday to Saturday, 10 am to 6 pm. The clinic is closed on Sunday.' },
+    { question: 'How much is a consultation?', answer: '₹700. Procedures and medicines are charged separately, and you are given the cost in writing first.' },
+  ],
+});
 
 export const areas: Area[] = [
   {
@@ -205,92 +240,155 @@ export const areas: Area[] = [
     ],
     nearby: ['jp-nagar', 'banashankari', 'jayanagar'],
   },
-  {
-    // To confirm before removing `draft`: road route, travel time, bus routes, localities.
+  // Location pack, December 2026. To publish one, check its `confirm` list, then empty it.
+  unconfirmedArea({
     slug: 'konanakunte',
     name: 'Konanakunte',
-    title: 'Dermatologist near Konanakunte | Medicare Skin Clinic',
+    title: 'Dermatologist near Konanakunte, Bengaluru',
     description: 'Medicare Skin & Cosmetic Clinic is one metro stop from Konanakunte Cross, near Yelachenahalli Metro. Directions, hours and consultation fee.',
-    quickAnswer: `${CLINIC} has one clinic, in Jyothi Layout, Yelachenahalli, about 2 minutes’ walk from Yelachenahalli Metro. There is no branch in Konanakunte. From Konanakunte Cross Metro it is one stop north on the Green Line.`,
-    byMetro:
-      'Board the Green Line at Konanakunte Cross towards the city and get off at the next station, Yelachenahalli. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
-    localities: [],
-    treatments: [
-      { label: 'Acne treatment', path: '/treatments/skin/acne-treatment/' },
-      { label: 'Skin allergy and itching', path: '/treatments/medical-dermatology/skin-allergies/' },
-      { label: 'Pigmentation and melasma', path: '/treatments/skin/pigmentation-treatment/' },
-      { label: 'Hair loss assessment', path: '/treatments/hair/hair-loss-treatment/' },
-      { label: 'Laser hair reduction', path: '/treatments/laser/laser-hair-reduction/' },
-    ],
-    guides: [
-      { label: 'What to ask before laser treatment', path: '/blog/what-to-ask-before-laser-treatment/' },
-      { label: 'Eczema, psoriasis or fungal infection', path: '/blog/eczema-psoriasis-or-fungal-infection/' },
-    ],
-    faqs: [
-      { question: 'Is there a Medicare Skin clinic in Konanakunte?', answer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, one Green Line stop north of Konanakunte Cross.' },
-      { question: "What are the clinic's hours for patients from Konanakunte?", answer: 'Monday to Saturday, 10 am to 6 pm. The clinic is closed on Sunday.' },
-      { question: 'How much is a consultation?', answer: '₹700. Procedures and medicines are charged separately, and you are given the cost in writing first.' },
-    ],
+    byMetroInShort: 'From Konanakunte Cross Metro it is one stop north on the Green Line.',
+    byMetro: 'Board the Green Line at Konanakunte Cross towards the city and get off at the next station, Yelachenahalli. Leave the station towards Jyothi Layout. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, one Green Line stop north of Konanakunte Cross.',
     nearby: ['kanakapura-road', 'jp-nagar'],
-    draft: true,
-  },
-  {
-    // To confirm before removing `draft`: road route, travel time, metro or bus connection, localities.
+    confirm: [
+      'Road directions from Konanakunte Cross to the clinic, with the turn into Jyothi Layout.',
+      'Travel time by road, off-peak.',
+      'BMTC bus routes that stop near the clinic, if patients use them.',
+      'Localities patients come from (for example Vasanthapura, Chunchaghatta) to list on the page.',
+      'Parking: the site says "ample parking"; say where.',
+    ],
+  }),
+  unconfirmedArea({
     slug: 'uttarahalli',
     name: 'Uttarahalli',
-    title: 'Dermatologist near Uttarahalli | Medicare Skin Clinic',
+    title: 'Dermatologist near Uttarahalli, Bengaluru',
     description: 'Medicare Skin & Cosmetic Clinic sees patients from Uttarahalli at its clinic near Yelachenahalli Metro, Kanakapura Road. Directions, hours and fee.',
-    quickAnswer: `${CLINIC} has one clinic, in Jyothi Layout, Yelachenahalli, about 2 minutes’ walk from Yelachenahalli Metro. There is no branch in Uttarahalli.`,
-    localities: [],
-    treatments: [
-      { label: 'Acne treatment', path: '/treatments/skin/acne-treatment/' },
-      { label: 'Skin allergy and itching', path: '/treatments/medical-dermatology/skin-allergies/' },
-      { label: 'Pigmentation and melasma', path: '/treatments/skin/pigmentation-treatment/' },
-      { label: 'Hair loss assessment', path: '/treatments/hair/hair-loss-treatment/' },
-      { label: 'Laser hair reduction', path: '/treatments/laser/laser-hair-reduction/' },
-    ],
-    guides: [
-      { label: 'What to ask before laser treatment', path: '/blog/what-to-ask-before-laser-treatment/' },
-      { label: 'Eczema, psoriasis or fungal infection', path: '/blog/eczema-psoriasis-or-fungal-infection/' },
-    ],
-    faqs: [
-      { question: 'Is there a Medicare Skin clinic in Uttarahalli?', answer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.' },
-      { question: "What are the clinic's hours for patients from Uttarahalli?", answer: 'Monday to Saturday, 10 am to 6 pm. The clinic is closed on Sunday.' },
-      { question: 'How much is a consultation?', answer: '₹700. Procedures and medicines are charged separately, and you are given the cost in writing first.' },
-    ],
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.',
     nearby: ['banashankari', 'kanakapura-road'],
-    draft: true,
-  },
-  {
-    // To confirm before removing `draft`: road route, travel time, metro or bus connection, localities.
+    confirm: [
+      'The road route from Uttarahalli that the clinic recommends, and the travel time.',
+      'Whether a metro or bus connection is practical, and which.',
+      'Localities patients come from to list on the page.',
+    ],
+  }),
+  unconfirmedArea({
     slug: 'kumaraswamy-layout',
     name: 'Kumaraswamy Layout',
-    title: 'Dermatologist near Kumaraswamy Layout | Medicare Skin Clinic',
+    title: 'Dermatologist near Kumaraswamy Layout',
     description: 'Medicare Skin & Cosmetic Clinic sees patients from Kumaraswamy Layout at its clinic near Yelachenahalli Metro, Kanakapura Road. Directions, hours and fee.',
-    quickAnswer: `${CLINIC} has one clinic, in Jyothi Layout, Yelachenahalli, about 2 minutes’ walk from Yelachenahalli Metro. There is no branch in Kumaraswamy Layout.`,
-    localities: [],
-    treatments: [
-      { label: 'Acne treatment', path: '/treatments/skin/acne-treatment/' },
-      { label: 'Skin allergy and itching', path: '/treatments/medical-dermatology/skin-allergies/' },
-      { label: 'Pigmentation and melasma', path: '/treatments/skin/pigmentation-treatment/' },
-      { label: 'Hair loss assessment', path: '/treatments/hair/hair-loss-treatment/' },
-      { label: 'Laser hair reduction', path: '/treatments/laser/laser-hair-reduction/' },
-    ],
-    guides: [
-      { label: 'What to ask before laser treatment', path: '/blog/what-to-ask-before-laser-treatment/' },
-      { label: 'Eczema, psoriasis or fungal infection', path: '/blog/eczema-psoriasis-or-fungal-infection/' },
-    ],
-    faqs: [
-      { question: 'Is there a Medicare Skin clinic in Kumaraswamy Layout?', answer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.' },
-      { question: "What are the clinic's hours for patients from Kumaraswamy Layout?", answer: 'Monday to Saturday, 10 am to 6 pm. The clinic is closed on Sunday.' },
-      { question: 'How much is a consultation?', answer: '₹700. Procedures and medicines are charged separately, and you are given the cost in writing first.' },
-    ],
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.',
     nearby: ['banashankari', 'kanakapura-road'],
-    draft: true,
-  },
+    confirm: [
+      'The road route from Kumaraswamy Layout that the clinic recommends, and the travel time.',
+      'Whether a metro or bus connection is practical, and which.',
+      'Localities patients come from (1st Stage, 2nd Stage) to list on the page.',
+    ],
+  }),
+  unconfirmedArea({
+    slug: 'padmanabhanagar',
+    name: 'Padmanabhanagar',
+    title: 'Dermatologist near Padmanabhanagar',
+    description: 'Medicare Skin & Cosmetic Clinic sees patients from Padmanabhanagar at its clinic near Yelachenahalli Metro, Kanakapura Road. Directions, hours and fee.',
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.',
+    nearby: ['banashankari', 'uttarahalli', 'kumaraswamy-layout'],
+    confirm: [
+      'The road route from Padmanabhanagar that the clinic recommends, and the travel time off-peak.',
+      'The nearest metro station for Padmanabhanagar patients (Banashankari is two stops north of Yelachenahalli) and whether patients use it.',
+      'Localities patients come from to name on the page, for example Chikkalasandra or Kadirenahalli, if true.',
+    ],
+  }),
+  unconfirmedArea({
+    slug: 'vasanthapura',
+    name: 'Vasanthapura',
+    title: 'Dermatologist near Vasanthapura, Bengaluru',
+    h1: 'Dermatologist near Vasanthapura and Subramanyapura, Bengaluru',
+    description: 'Medicare Skin & Cosmetic Clinic sees patients from Vasanthapura and Subramanyapura at its clinic near Yelachenahalli Metro. Directions, hours and fee.',
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.',
+    nearby: ['kanakapura-road', 'uttarahalli', 'konanakunte'],
+    confirm: [
+      'The road route from Vasanthapura and from Subramanyapura to the clinic, and the travel time off-peak.',
+      'The nearest metro station for these patients, if any use the metro.',
+      'Whether enough patients come from Subramanyapura to name it in the heading. If not, remove it from the H1 and description.',
+    ],
+  }),
+  unconfirmedArea({
+    slug: 'talaghattapura',
+    name: 'Talaghattapura',
+    title: 'Dermatologist near Talaghattapura',
+    h1: 'Dermatologist near Talaghattapura and Vajarahalli, Bengaluru',
+    description: 'Medicare Skin & Cosmetic Clinic is four Green Line stops from Thalaghattapura, near Yelachenahalli Metro on Kanakapura Road. Directions, hours and fee.',
+    byMetroInShort: 'From Thalaghattapura Metro it is four stops north on the Green Line.',
+    byMetro: 'Board the Green Line at Thalaghattapura towards Madavara and get off at Yelachenahalli, the fourth stop. From Vajarahalli it is the third stop, and from Doddakallasandra the second. Leave the station towards Jyothi Layout. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, four Green Line stops north of Thalaghattapura.',
+    nearby: ['kanakapura-road', 'konanakunte'],
+    confirm: [
+      'Check the stop counts on the Namma Metro map: Thalaghattapura 4, Vajarahalli 3, Doddakallasandra 2.',
+      'Road directions along Kanakapura Main Road from Talaghattapura, with the turn into Jyothi Layout, and the travel time.',
+      'Localities patients come from to name on the page.',
+    ],
+  }),
+  unconfirmedArea({
+    slug: 'anjanapura',
+    name: 'Anjanapura',
+    title: 'Dermatologist near Anjanapura, Bengaluru',
+    description: 'Medicare Skin & Cosmetic Clinic sees patients from Anjanapura at its clinic near Yelachenahalli Metro, Kanakapura Road. Directions, hours and fee.',
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road.',
+    nearby: ['kanakapura-road', 'konanakunte'],
+    confirm: [
+      'The road route from Anjanapura to the clinic, and the travel time off-peak.',
+      'Which metro station Anjanapura patients use (Silk Institute or Konanakunte Cross) and the stop count to Yelachenahalli.',
+      'Localities patients come from to name on the page.',
+    ],
+  }),
+  unconfirmedArea({
+    slug: 'bannerghatta-road',
+    name: 'Bannerghatta Road',
+    title: 'Dermatologist near Bannerghatta Road',
+    h1: 'Dermatologist for Arekere, Hulimavu and Bannerghatta Road, Bengaluru',
+    description: 'Medicare Skin & Cosmetic Clinic sees patients from Arekere, Hulimavu and Bannerghatta Road at its clinic near Yelachenahalli Metro. Directions and hours.',
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, off Kanakapura Main Road. It is not on Bannerghatta Road.',
+    nearby: ['jp-nagar'],
+    confirm: [
+      'The road route from Arekere and from Hulimavu to the clinic, and the travel time off-peak.',
+      'Has the Pink Line (Kalena Agrahara to Tavarekere) opened? If so, give the metro route via Jayadeva Hospital and RV Road, with stop counts.',
+      'Whether patients really come from Bannerghatta Road. If few do, leave this page switched off.',
+    ],
+  }),
+  unconfirmedArea({
+    slug: 'basavanagudi',
+    name: 'Basavanagudi',
+    title: 'Dermatologist by Metro from Basavanagudi',
+    h1: 'Dermatologist by metro from Basavanagudi: seven stops on the Green Line',
+    description: 'Medicare Skin & Cosmetic Clinic is seven Green Line stops from National College station, near Yelachenahalli Metro. Directions, hours and consultation fee.',
+    byMetroInShort: 'From National College Metro it is seven stops south on the Green Line.',
+    byMetro: 'Board the Green Line at National College towards Silk Institute and get off at Yelachenahalli, the seventh stop. Leave the station towards Jyothi Layout. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, seven Green Line stops south of National College.',
+    nearby: ['jayanagar', 'banashankari'],
+    confirm: [
+      'Check the stop count from National College on the Namma Metro map.',
+      'Usual journey time by metro from National College.',
+      'Whether patients really come from Basavanagudi. If few do, leave this page switched off.',
+    ],
+  }),
+  unconfirmedArea({
+    slug: 'btm-layout',
+    name: 'BTM Layout',
+    title: 'Dermatologist by Metro from BTM Layout',
+    h1: 'Dermatologist by metro from BTM Layout: one change at RV Road',
+    description: 'Medicare Skin & Cosmetic Clinic is reached from BTM Layout by the Yellow Line and Green Line, with one change at RV Road. Directions, hours and fee.',
+    byMetroInShort: 'By metro it is one change, at RV Road.',
+    byMetro: 'Take the Yellow Line from BTM Layout towards RV Road, three stops. Change there to the Green Line towards Silk Institute and get off at Yelachenahalli, the third stop. Leave the station towards Jyothi Layout. The clinic is near the back gate of Jyothi Kendriya Vidyalaya.',
+    branchAnswer: 'No. The only clinic is in Jyothi Layout, Yelachenahalli, reached from BTM Layout with one change of metro at RV Road.',
+    nearby: ['jp-nagar', 'jayanagar'],
+    confirm: [
+      'Check both stop counts on the Namma Metro map: BTM Layout to RV Road 3, RV Road to Yelachenahalli 3.',
+      'The road route along the Outer Ring Road that the clinic recommends, and the travel time off-peak.',
+      'Whether patients really come from BTM Layout. If few do, leave this page switched off.',
+    ],
+  }),
 ];
 
-/** Areas whose page is public. Drafts are visible only outside production. */
-export const publicAreas = areas.filter((a) => !a.draft);
+/** Areas whose page is public. The others are visible only outside production. */
+export const publicAreas = areas.filter((a) => !a.confirm?.length);
 
 export const findArea = (slug: string) => areas.find((a) => a.slug === slug);

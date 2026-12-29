@@ -6,6 +6,7 @@ import { breadcrumbs, jsonLd, longDate } from '@/lib/metadata';
 import { site } from '@/lib/site';
 import type { Faq, GuideSection } from '@/lib/content/guides/types';
 import { anchor, ContentSections } from './ContentSections';
+import { NearbyAreas } from './NearbyAreas';
 import { DraftNotice } from './DraftNotice';
 import { Icon, WhatsAppIcon } from './Icon';
 import { BookingBand, ConsultationFee, FaqList, faqSchema } from './Sections';
@@ -94,6 +95,7 @@ export function ContentPage(p: Props) {
             {p.children}
             <h2 id="questions">Questions patients ask</h2>
             <FaqList items={faqs} />
+            <NearbyAreas />
             {p.references.length > 0 && (
               <section aria-labelledby="references">
                 <h2 id="references">References</h2>

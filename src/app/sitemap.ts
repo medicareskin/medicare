@@ -4,6 +4,7 @@ import { treatments, categoryToSlug } from '@/lib/treatments';
 import { articles, articleModified } from '@/lib/articles';
 import { guidePath, liveGuidePosts } from '@/lib/content/guides';
 import { draftTreatments, isPublished } from '@/lib/content/treatments';
+import { locationsHub, publicRoutes } from '@/lib/content/routes';
 import { kn } from '@/lib/content/kn';
 import { publicAreas, AREAS_LAST_UPDATED } from '@/lib/areas';
 
@@ -50,10 +51,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModifiedFor = (p: string) =>
     (p === '/' ? '2026-12-29' : undefined) ??
     draftTreatments.find((t) => t.path === p)?.lastReviewed ??
+    publicRoutes.find((r) => r.path === p)?.lastReviewed ??
     (areaUrls.includes(p) ? AREAS_LAST_UPDATED : undefined) ??
     articleLastModified.get(p) ?? (p === '/blog/' || p === '/journal/' ? newestArticle : SITE_LAST_MODIFIED);
 
   if (kn.live) paths.push('/kn/');
+  if (locationsHub.live) paths.push(locationsHub.path);
+  paths.push(...publicRoutes.map((r) => r.path));
   const newTreatmentUrls = draftTreatments.filter(isPublished).map((t) => t.path);
 
   return [...paths, ...areaUrls, ...treatmentUrls, ...newTreatmentUrls, ...articleLastModified.keys()].map((p) => ({

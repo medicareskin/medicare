@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ area: string }> }): Promise<Metadata> {
   const { area } = await params;
   const a = findArea(area);
-  return a ? meta(a.title, a.description, `/locations/${a.slug}/`, !a.draft) : {};
+  return a ? meta(a.title, a.description, `/locations/${a.slug}/`, !a.confirm?.length) : {};
 }
 
 export default async function AreaPage({ params }: { params: Promise<{ area: string }> }) {
@@ -27,7 +27,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
   if (!area) notFound();
 
   const pageUrl = `${site.url}/locations/${area.slug}/`;
-  const nearby = area.nearby.map(findArea).filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const nearby = (indexingEnabled() ? publicAreas : areas).filter((a) => area.nearby.includes(a.slug));
 
   const graph = [
     {
@@ -76,10 +76,10 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
         <span>Patients from {area.name}</span>
       </nav>
 
-      {area.draft && <DraftNotice reason="the clinic confirms the route from this area" />}
+      {area.confirm?.length ? <DraftNotice reason="the clinic confirms these points" items={area.confirm} /> : null}
       <span className="eyebrow-pill">FOR PATIENTS FROM {area.name.toUpperCase()}</span>
       <h1 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', color: 'var(--purple)', margin: '12px 0 16px' }}>
-        Dermatologist near {area.name}, Bengaluru
+        {area.h1 ?? `Dermatologist near ${area.name}, Bengaluru`}
       </h1>
 
       <div

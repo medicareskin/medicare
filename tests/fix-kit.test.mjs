@@ -51,6 +51,13 @@ test('Google Maps is embedded from one component and loads lazily', () => {
   for (const f of live.filter((x) => !x.endsWith('ClinicMap.tsx'))) assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /<iframe/, f);
 });
 
+test('Unconfirmed location pages stay out of production', () => {
+  assert.match(fs.readFileSync('src/lib/areas.ts', 'utf8'), /publicAreas = areas\.filter\(\(a\) => !a\.confirm\?\.length\)/);
+  assert.match(fs.readFileSync('src/lib/content/routes.ts', 'utf8'), /publicRoutes = routes\.filter\(\(r\) => r\.confirm\.length === 0\)/);
+  assert.match(fs.readFileSync('src/components/brand/RoutePage.tsx', 'utf8'), /confirm\.length > 0 && indexingEnabled\(\)\) notFound\(\)/);
+  assert.match(fs.readFileSync('src/app/locations/page.tsx', 'utf8'), /!locationsHub\.live && indexingEnabled\(\)\) notFound\(\)/);
+});
+
 test('Unapproved guides and treatment pages carry no approval', () => {
   const dir = 'src/lib/content/guides';
   for (const f of fs.readdirSync(dir)) {
